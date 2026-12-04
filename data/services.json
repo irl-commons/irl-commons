@@ -14,7 +14,7 @@
       "open_source": true,
       "licence": "AGPL-3.0",
       "status": null,
-      "description": "Android app that takes an SRT stream from another app on the phone and sends it to an SRTLA receiver over several connections; from LifeStreamer's developer.",
+      "description": "Sends an SRT stream from another app on the same Android phone to an SRTLA receiver over several connections; made by LifeStreamer's developer.",
       "platforms": [
         "android"
       ],
@@ -338,7 +338,7 @@
       "open_source": true,
       "licence": "MIT",
       "status": null,
-      "description": "A free, open-source iPhone app for IRL streaming, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once, picture-in-picture, and its ingests (RTMP, SRT(LA), RIST and WHIP servers) take streams from other phones and cameras into a scene. Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it takes UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
+      "description": "A free, open-source iPhone app for IRL streaming, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
       "platforms": [
         "ios"
       ],
@@ -1300,7 +1300,7 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Satellite internet; joins a backpack as one more link. Best with a clear view of the sky. Using it while moving needs a Roam or Priority plan, used where Starlink allows it, and a dish made for motion (Mini, Standard or Performance), fixed in place.",
+      "description": "Satellite internet that you can add to a backpack as one more connection. Best with a clear view of the sky. Using it while moving needs a Roam or Priority plan, used where Starlink allows it, and a dish made for motion (Mini, Standard or Performance), fixed in place.",
       "sources": [
         {
           "kind": "public primary",
@@ -1760,7 +1760,7 @@
       "open_source": true,
       "licence": "GPL-2.0-or-later",
       "status": null,
-      "description": "The open-source production software most of this plugs into.",
+      "description": "The open-source streaming software that most of the tools here work with.",
       "platforms": [
         "windows",
         "macos",
@@ -2096,7 +2096,7 @@
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "Hosted receivers that carry your stream to your own OBS, over SRT, SRTLA, RIST or RTMP, with stats a scene switcher can read. The region can change and the relay ID stays. Paid.",
+      "description": "Hosted receivers for SRT, SRTLA, RIST or RTMP that send your stream on to your own OBS, with stats a scene switcher can read. The region can change and the relay ID stays. Paid.",
       "platforms": [
         "service"
       ],
@@ -2134,7 +2134,7 @@
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "A hosted server that passes your stream on to up to three platforms without re-encoding and shows a BRB screen when the signal drops. Takes SRTLA, SRT, RIST and RTMP; H.264 only. Paid.",
+      "description": "A hosted server that passes your stream on to up to three platforms without re-encoding and shows a BRB screen when the signal drops. Accepts SRTLA, SRT, RIST and RTMP; H.264 only. Paid.",
       "platforms": [
         "service"
       ],

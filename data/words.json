@@ -1039,7 +1039,7 @@
       "tier": "more",
       "who": "both",
       "heard_when": "Setting up where your app sends; a hub or receiver showing you its ingest address",
-      "plain": "The address where a server or app takes in your stream. Your phone sends to it.",
+      "plain": "The address where a server or app receives your stream. Your phone sends to it.",
       "related": [
         "hub",
         "relay",
