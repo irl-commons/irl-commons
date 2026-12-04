@@ -173,7 +173,7 @@
     {
       "id": "second-link-idle",
       "question": "My second connection is connected, but the stream doesn't use it",
-      "summary": "Connected isn't the same as carrying. Either the sender isn't bonding over it, or that connection can't reach the receiver.",
+      "summary": "A connection can be on and still send none of your stream. Either the sender isn't bonding over it, or that connection can't reach the receiver.",
       "checks": [
         {
           "part": "sender",
