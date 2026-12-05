@@ -1,0 +1,28 @@
+{
+  "description": "The smallest useful file: one SRT ingest on a server the user runs.",
+  "service": {
+    "format": "stream-service",
+    "v": 0,
+    "id": "home-relay",
+    "name": "Home relay",
+    "published_by": "provider",
+    "updated": "2026-11-30",
+    "deployment": "self-hosted",
+    "ingest": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4001",
+        "key_in": "streamid",
+        "srt": {
+          "streamid": "live_{key}",
+          "latency_ms": {
+            "default": 1500
+          }
+        }
+      }
+    ],
+    "auth": {
+      "key": "self-chosen"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "description": "An open test ingest: auth.key is none and no template uses {key}.",
+  "service": {
+    "format": "stream-service",
+    "v": 0,
+    "id": "example-relay",
+    "name": "Example Relay",
+    "published_by": "provider",
+    "updated": "2026-11-23",
+    "docs": "https://relay.example.org/docs",
+    "deployment": "hosted",
+    "regions": [
+      {
+        "id": "fra",
+        "label": "Frankfurt",
+        "host": "fra.relay.example.org"
+      },
+      {
+        "id": "ams",
+        "label": "Amsterdam",
+        "host": "ams.relay.example.org"
+      }
+    ],
+    "ingest": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4001",
+        "key_in": "none",
+        "srt": {
+          "streamid": "test/{name}",
+          "latency_ms": {
+            "default": 2000
+          }
+        }
+      }
+    ],
+    "auth": {
+      "key": "none",
+      "note": "Open test ingest; anyone can watch."
+    },
+    "outputs": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4000",
+        "srt": {
+          "streamid": "play/{name}"
+        }
+      }
+    ],
+    "stats": [
+      {
+        "shape": "openirl",
+        "url": "https://{host}/stats/{name}"
+      }
+    ],
+    "limits": {
+      "max_bitrate_kbps": 20000,
+      "max_links": 4
+    }
+  }
+}

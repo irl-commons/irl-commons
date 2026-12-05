@@ -1,0 +1,69 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "example-rist-fallback",
+  "name": "Example RIST + RTMP Fallback",
+  "summary": "Synthetic example: RIST Main Profile with an encrypted pre-shared secret as the primary ingest, and RTMPS / RTMP as the fallback.",
+  "published_by": "irl-commons",
+  "updated": "2026-12-05",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "label": "Synthetic description for the stream-service v0 kit, not a real provider",
+      "url": "https://docs.example.org/stream-service/synthetic/example-rist-fallback"
+    }
+  ],
+  "docs": "https://help.ristfall.example.invalid/ingest",
+  "deployment": "hosted",
+  "regions": [
+    { "id": "lon", "label": "London", "host": "lon.edge.ristfall.example.invalid" },
+    { "id": "sgp", "label": "Singapore", "host": "sgp.edge.ristfall.example.invalid" }
+  ],
+  "ingest": [
+    {
+      "id": "rist",
+      "label": "RIST Main Profile",
+      "protocol": "rist",
+      "url": "rist://{host}:6000",
+      "key_in": "passphrase",
+      "rist": {
+        "profile": "main",
+        "secret": "required",
+        "encryption": "aes-256",
+        "buffer_ms": { "min": 200, "max": 5000, "default": 1000 }
+      },
+      "codecs": ["hevc", "h264", "aac"]
+    },
+    {
+      "id": "rtmps",
+      "label": "RTMPS fallback",
+      "protocol": "rtmps",
+      "url": "rtmps://{host}:443/app/{key}",
+      "key_in": "path",
+      "rtmp": { "enhanced": true },
+      "codecs": ["h264", "hevc", "aac"]
+    },
+    {
+      "id": "rtmp",
+      "label": "RTMP fallback (unencrypted)",
+      "protocol": "rtmp",
+      "url": "rtmp://{host}:1935/app/{key}",
+      "key_in": "path",
+      "codecs": ["h264", "aac"]
+    }
+  ],
+  "auth": {
+    "key": "per-account",
+    "get_key": "https://help.ristfall.example.invalid/account/stream-key"
+  },
+  "stats": [
+    {
+      "shape": "nginx",
+      "url": "https://{host}/stat",
+      "application": "app",
+      "label": "RTMP stats (nginx-rtmp shape)"
+    }
+  ],
+  "limits": { "max_bitrate_kbps": 15000 },
+  "x_example_synthetic": true
+}

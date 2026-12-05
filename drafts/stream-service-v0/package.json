@@ -1,0 +1,21 @@
+{
+  "name": "stream-service-v0",
+  "private": true,
+  "description": "stream-service v0: JSON Schema, synthetic catalog, link forge, independent parsers, .well-known discovery reader and an offline one-tap ingest workbench",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=3 \"tests/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "bun scripts/build-workbench.ts",
+    "fixtures": "node src/cli.ts fixtures test",
+    "verify": "node scripts/verify.ts"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "26.6.11"
+  }
+}

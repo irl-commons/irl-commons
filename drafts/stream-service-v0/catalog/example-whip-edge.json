@@ -1,0 +1,56 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "example-whip-edge",
+  "name": "Example WHIP Edge",
+  "summary": "Synthetic example: sub-second WHIP ingest with a bearer token, an SRT fallback, WHEP playback and a stream-status endpoint.",
+  "published_by": "provider",
+  "updated": "2026-11-28",
+  "docs": "https://docs.whip-edge.example.org/",
+  "deployment": "hosted",
+  "regions": [
+    { "id": "ord", "label": "Chicago", "host": "ord.whip-edge.example.org" },
+    { "id": "fra", "label": "Frankfurt", "host": "fra.whip-edge.example.org" }
+  ],
+  "ingest": [
+    {
+      "id": "whip",
+      "label": "WHIP (bearer token)",
+      "protocol": "whip",
+      "url": "https://{host}/v1/whip/{name}",
+      "key_in": "bearer",
+      "codecs": ["h264", "av1", "opus"],
+      "max_bitrate_kbps": 12000
+    },
+    {
+      "id": "srt",
+      "label": "SRT fallback",
+      "protocol": "srt",
+      "url": "srt://{host}:7001",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "#!::r={name},s={key},m=publish",
+        "latency_ms": { "min": 200, "max": 3000, "default": 800 },
+        "passphrase": "none"
+      },
+      "codecs": ["h264", "aac"],
+      "max_bitrate_kbps": 12000
+    }
+  ],
+  "auth": {
+    "key": "per-stream",
+    "get_key": "https://console.whip-edge.example.org/tokens"
+  },
+  "outputs": [
+    { "id": "whep", "label": "WHEP playback", "protocol": "whep", "url": "https://{host}/v1/whep/{name}" }
+  ],
+  "stats": [
+    { "shape": "x_whipedge_json", "url": "https://{host}/v1/stats/{name}", "label": "Edge stats (own shape)" }
+  ],
+  "status": { "url": "https://{host}/v1/status/{name}", "format": "stream-status" },
+  "control": [
+    { "kind": "openapi", "name": "Edge API (OpenAPI)", "docs": "https://docs.whip-edge.example.org/openapi.json" }
+  ],
+  "limits": { "max_bitrate_kbps": 12000 },
+  "x_example_synthetic": true
+}
