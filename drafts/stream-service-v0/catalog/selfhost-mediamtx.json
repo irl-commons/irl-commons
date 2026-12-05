@@ -1,0 +1,78 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "selfhost-mediamtx",
+  "name": "MediaMTX multi-protocol box",
+  "summary": "Synthetic example: one self-hosted MediaMTX server taking SRT, RTMP and WHIP on the same path names, with WHEP, HLS and RTSP for playback.",
+  "published_by": "irl-commons",
+  "updated": "2026-12-05",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "label": "Synthetic description for the stream-service v0 kit; ports follow common defaults, check your own config",
+      "url": "https://docs.example.org/stream-service/synthetic/selfhost-mediamtx"
+    }
+  ],
+  "docs": "https://docs.example.org/mediamtx-box",
+  "deployment": "self-hosted",
+  "ingest": [
+    {
+      "id": "srt",
+      "label": "SRT (access-control stream ID)",
+      "protocol": "srt",
+      "url": "srt://{host}:8890",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "#!::r=live/{key},m=publish",
+        "latency_ms": { "min": 120, "max": 6000, "default": 1000 },
+        "passphrase": "optional",
+        "pbkeylen": 16
+      },
+      "codecs": ["h264", "hevc", "av1", "aac", "opus"]
+    },
+    {
+      "id": "rtmp",
+      "label": "RTMP / Enhanced RTMP",
+      "protocol": "rtmp",
+      "url": "rtmp://{host}:1935/live/{key}",
+      "key_in": "path",
+      "rtmp": { "enhanced": true },
+      "codecs": ["h264", "hevc", "av1", "aac", "opus"]
+    },
+    {
+      "id": "whip",
+      "label": "WHIP (WebRTC) on the LAN",
+      "protocol": "whip",
+      "url": "http://{host}:8889/live/{key}/whip",
+      "key_in": "path",
+      "codecs": ["h264", "opus"]
+    }
+  ],
+  "auth": {
+    "key": "self-chosen",
+    "note": "The key is the path name under live/; add MediaMTX auth in its own config if the box is reachable from the internet."
+  },
+  "outputs": [
+    {
+      "id": "srt-play",
+      "label": "SRT for OBS",
+      "protocol": "srt",
+      "url": "srt://{host}:8890",
+      "srt": { "streamid": "#!::r=live/{key},m=request" }
+    },
+    { "id": "whep", "label": "WHEP preview", "protocol": "whep", "url": "http://{host}:8889/live/{key}/whep" },
+    { "id": "hls", "label": "HLS", "protocol": "hls", "url": "http://{host}:8888/live/{key}/index.m3u8" },
+    { "id": "rtsp", "label": "RTSP", "protocol": "rtsp", "url": "rtsp://{host}:8554/live/{key}" }
+  ],
+  "stats": [
+    {
+      "shape": "mediamtx",
+      "url": "http://{host}:9997/v3/paths/get/live/{key}",
+      "label": "MediaMTX control API"
+    }
+  ],
+  "control": [
+    { "kind": "rest", "name": "MediaMTX control API", "docs": "https://docs.example.org/mediamtx-box/api" }
+  ],
+  "x_example_synthetic": true
+}
