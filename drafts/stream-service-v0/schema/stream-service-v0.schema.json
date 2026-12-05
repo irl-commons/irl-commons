@@ -1,0 +1,1194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://irlcommons.org/schemas/stream-service/v0.json",
+  "title": "stream-service description, v0 (draft)",
+  "description": "What an ingest or relay service takes in, how its stream IDs and keys are shaped, where its stats are and which regions it has. Producer schema: unknown fields are errors and extensions must start with x_<owner>_; readers must also accept unknown fields. Never a stream key: key positions are only the {key} template variable, filled on the user's device. Templates are RFC 6570 URI templates over the variables host, key, name and region.",
+  "type": "object",
+  "required": [
+    "format",
+    "v",
+    "id",
+    "name",
+    "published_by",
+    "updated",
+    "deployment",
+    "ingest",
+    "auth"
+  ],
+  "properties": {
+    "format": {
+      "const": "stream-service"
+    },
+    "v": {
+      "const": 0
+    },
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "Stable id, matching the services.json id where one exists."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "published_by": {
+      "description": "Who wrote this file: the provider itself, or IRL Commons from the provider's public docs.",
+      "enum": [
+        "provider",
+        "irl-commons"
+      ]
+    },
+    "updated": {
+      "$ref": "#/$defs/date"
+    },
+    "checked_on": {
+      "$ref": "#/$defs/date",
+      "description": "When the facts were last checked against the sources. Required for irl-commons descriptions."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "docs": {
+      "$ref": "#/$defs/https_url"
+    },
+    "deployment": {
+      "description": "hosted: the provider runs it and lists regions. self-hosted: the user runs it and supplies {host}.",
+      "enum": [
+        "hosted",
+        "self-hosted"
+      ]
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "ingest": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/ingest"
+      }
+    },
+    "auth": {
+      "$ref": "#/$defs/auth"
+    },
+    "outputs": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/output"
+      }
+    },
+    "stats": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/stats"
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "control": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "limits": {
+      "$ref": "#/$defs/limits"
+    }
+  },
+  "patternProperties": {
+    "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+    "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$comment": "IRL Commons descriptions say when and from what they were written.",
+      "if": {
+        "properties": {
+          "published_by": {
+            "const": "irl-commons"
+          }
+        },
+        "required": [
+          "published_by"
+        ]
+      },
+      "then": {
+        "required": [
+          "checked_on",
+          "sources"
+        ]
+      }
+    },
+    {
+      "$comment": "Hosted services list their regions; self-hosted ones take {host} from the user.",
+      "if": {
+        "properties": {
+          "deployment": {
+            "const": "hosted"
+          }
+        },
+        "required": [
+          "deployment"
+        ]
+      },
+      "then": {
+        "required": [
+          "regions"
+        ]
+      },
+      "else": {
+        "properties": {
+          "regions": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "https_url": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?(?:[/?#][^\\s\"'<>\\\\^`{|}]*)?$",
+      "allOf": [
+        {
+          "$comment": "No user:password@ in links.",
+          "not": {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*@"
+          }
+        },
+        {
+          "$comment": "No credential-named parameter with a literal value in links; use a template variable.",
+          "not": {
+            "pattern": "(?:[?&;,#]|#!::)[A-Za-z0-9_.-]*(?:[Kk][Ee][Yy]|[Tt][Oo][Kk][Ee][Nn]|[Ss][Ee][Cc][Rr][Ee][Tt]|[Pp][Aa][Ss][Ss]|[Pp][Aa][Ss][Ss][Ww][Dd]|[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]|[Pp][Aa][Ss][Ss][Pp][Hh][Rr][Aa][Ss][Ee]|[Pp][Ww][Dd]|[Ss][Ii][Gg]|[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee]|[Aa][Uu][Tt][Hh]|[Aa][Uu][Tt][Hh][Oo][Rr][Ii][Zz][Aa][Tt][Ii][Oo][Nn]|[Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll]|[Cc][Rr][Ee][Dd]|[Bb][Ee][Aa][Rr][Ee][Rr]|[Cc][Oo][Oo][Kk][Ii][Ee])[Ss]?=(?!\\{)"
+          }
+        }
+      ]
+    },
+    "hostname": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "$ref": "#/$defs/https_url"
+        }
+      },
+      "additionalProperties": false
+    },
+    "region": {
+      "type": "object",
+      "description": "A place to send to. Apps may probe RTT to each host and pick.",
+      "required": [
+        "id",
+        "label",
+        "host"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "host": {
+          "$ref": "#/$defs/hostname"
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false
+    },
+    "template_url": {
+      "type": "string",
+      "maxLength": 512,
+      "allOf": [
+        {
+          "$comment": "No user:password@ in templates.",
+          "not": {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*@"
+          }
+        },
+        {
+          "$comment": "No credential-named parameter with a literal value in templates; use a template variable.",
+          "not": {
+            "pattern": "(?:[?&;,#]|#!::)[A-Za-z0-9_.-]*(?:[Kk][Ee][Yy]|[Tt][Oo][Kk][Ee][Nn]|[Ss][Ee][Cc][Rr][Ee][Tt]|[Pp][Aa][Ss][Ss]|[Pp][Aa][Ss][Ss][Ww][Dd]|[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]|[Pp][Aa][Ss][Ss][Pp][Hh][Rr][Aa][Ss][Ee]|[Pp][Ww][Dd]|[Ss][Ii][Gg]|[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee]|[Aa][Uu][Tt][Hh]|[Aa][Uu][Tt][Hh][Oo][Rr][Ii][Zz][Aa][Tt][Ii][Oo][Nn]|[Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll]|[Cc][Rr][Ee][Dd]|[Bb][Ee][Aa][Rr][Ee][Rr]|[Cc][Oo][Oo][Kk][Ii][Ee])[Ss]?=(?!\\{)"
+          }
+        }
+      ]
+    },
+    "streamid_template": {
+      "type": "string",
+      "description": "SRT stream ID template: the receiver's own convention (live_{key}, uplive.sls/live/{key}) or Haivision's #!:: key=value form.",
+      "maxLength": 512,
+      "pattern": "^(?:[\\x21-\\x7a|~]|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*$",
+      "allOf": [
+        {
+          "$comment": "No user:password@ in stream IDs.",
+          "not": {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*@"
+          }
+        },
+        {
+          "$comment": "No credential-named parameter with a literal value in stream IDs; use a template variable.",
+          "not": {
+            "pattern": "(?:[?&;,#]|#!::)[A-Za-z0-9_.-]*(?:[Kk][Ee][Yy]|[Tt][Oo][Kk][Ee][Nn]|[Ss][Ee][Cc][Rr][Ee][Tt]|[Pp][Aa][Ss][Ss]|[Pp][Aa][Ss][Ss][Ww][Dd]|[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]|[Pp][Aa][Ss][Ss][Pp][Hh][Rr][Aa][Ss][Ee]|[Pp][Ww][Dd]|[Ss][Ii][Gg]|[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee]|[Aa][Uu][Tt][Hh]|[Aa][Uu][Tt][Hh][Oo][Rr][Ii][Zz][Aa][Tt][Ii][Oo][Nn]|[Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll]|[Cc][Rr][Ee][Dd]|[Bb][Ee][Aa][Rr][Ee][Rr]|[Cc][Oo][Oo][Kk][Ii][Ee])[Ss]?=(?!\\{)"
+          }
+        }
+      ]
+    },
+    "srt": {
+      "type": "object",
+      "properties": {
+        "streamid": {
+          "$ref": "#/$defs/streamid_template"
+        },
+        "latency_ms": {
+          "type": "object",
+          "description": "SRT receive latency in milliseconds. min <= default <= max is checked by the rules layer.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 60000
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "default"
+          ],
+          "additionalProperties": false
+        },
+        "passphrase": {
+          "description": "Whether the receiver needs an SRT passphrase. Never the passphrase itself.",
+          "enum": [
+            "none",
+            "optional",
+            "required"
+          ]
+        },
+        "pbkeylen": {
+          "enum": [
+            16,
+            24,
+            32
+          ]
+        },
+        "mode": {
+          "const": "caller"
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false
+    },
+    "rist": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "enum": [
+            "simple",
+            "main",
+            "advanced"
+          ]
+        },
+        "buffer_ms": {
+          "type": "object",
+          "description": "RIST receive buffer in milliseconds. min <= default <= max is checked by the rules layer.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 30000
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 30000
+            },
+            "default": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 30000
+            }
+          },
+          "required": [
+            "default"
+          ],
+          "additionalProperties": false
+        },
+        "secret": {
+          "description": "Whether the receiver needs a RIST pre-shared secret. Never the secret itself.",
+          "enum": [
+            "none",
+            "optional",
+            "required"
+          ]
+        },
+        "encryption": {
+          "enum": [
+            "aes-128",
+            "aes-256"
+          ]
+        }
+      },
+      "required": [
+        "profile"
+      ],
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false
+    },
+    "ingest": {
+      "type": "object",
+      "description": "One way to send a stream in.",
+      "required": [
+        "protocol",
+        "url",
+        "key_in"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "protocol": {
+          "enum": [
+            "srt",
+            "srtla",
+            "rtmp",
+            "rtmps",
+            "rist",
+            "whip"
+          ]
+        },
+        "generation": {
+          "description": "SRTLA generation: srtla2 is incompatible with the original (srtla1).",
+          "enum": [
+            "srtla1",
+            "srtla2"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/template_url"
+        },
+        "key_in": {
+          "description": "Where the user's key goes: the SRT stream ID, the URL path, the URL query, a WHIP bearer token, the SRT/RIST passphrase, or nowhere.",
+          "enum": [
+            "streamid",
+            "path",
+            "query",
+            "bearer",
+            "passphrase",
+            "none"
+          ]
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "srt": {
+          "$ref": "#/$defs/srt"
+        },
+        "rist": {
+          "$ref": "#/$defs/rist"
+        },
+        "rtmp": {
+          "type": "object",
+          "properties": {
+            "enhanced": {
+              "type": "boolean",
+              "description": "Accepts Enhanced RTMP (HEVC, AV1, Opus)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Accepted codecs, preferred first.",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "h264",
+              "hevc",
+              "av1",
+              "aac",
+              "opus"
+            ]
+          }
+        },
+        "max_bitrate_kbps": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1000000
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "srt"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:srt)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              }
+            },
+            "required": [
+              "srt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "srtla"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:srtla)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              }
+            },
+            "required": [
+              "srt",
+              "generation"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "rtmp"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:rtmp)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "rtmps"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:rtmps)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "rist"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:rist)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              }
+            },
+            "required": [
+              "rist"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "whip"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^(?:https?)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+              },
+              "key_in": {
+                "enum": [
+                  "bearer",
+                  "path",
+                  "query",
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$comment": "SRT parameters and the SRTLA generation only make sense for SRT and SRTLA.",
+          "if": {
+            "properties": {
+              "protocol": {
+                "enum": [
+                  "srt",
+                  "srtla"
+                ]
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "else": {
+            "properties": {
+              "srt": false,
+              "generation": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "rist"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "else": {
+            "properties": {
+              "rist": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "enum": [
+                  "rtmp",
+                  "rtmps"
+                ]
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "else": {
+            "properties": {
+              "rtmp": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "srtla"
+              }
+            },
+            "required": [
+              "protocol"
+            ]
+          },
+          "else": {
+            "properties": {
+              "generation": false
+            }
+          }
+        },
+        {
+          "$comment": "A key in the stream ID must be the {key} variable, never a literal.",
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "streamid"
+              }
+            },
+            "required": [
+              "key_in"
+            ]
+          },
+          "then": {
+            "required": [
+              "srt"
+            ],
+            "properties": {
+              "protocol": {
+                "enum": [
+                  "srt",
+                  "srtla"
+                ]
+              },
+              "srt": {
+                "required": [
+                  "streamid"
+                ],
+                "properties": {
+                  "streamid": {
+                    "pattern": "\\{key\\}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "A key in the URL path must be the {key} variable in the path.",
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "path"
+              }
+            },
+            "required": [
+              "key_in"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^[a-z]+://\\{host\\}(?::[0-9]{1,5})?/[^?]*\\{[./;?&]?(?:(?:host|key|name|region),)*key[,}]"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "A key in the URL query must be the {key} variable after the '?' (or a {?key} expression).",
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "query"
+              }
+            },
+            "required": [
+              "key_in"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "(?:\\?[^#]*\\{key\\}|\\{[?&](?:(?:host|key|name|region),)*key[,}])"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "When the key goes elsewhere (bearer token, passphrase, nowhere), the URL must not carry it.",
+          "if": {
+            "properties": {
+              "key_in": {
+                "enum": [
+                  "bearer",
+                  "passphrase",
+                  "none"
+                ]
+              }
+            },
+            "required": [
+              "key_in"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "not": {
+                  "pattern": "\\{[./;?&]?(?:(?:host|key|name|region),)*key[,}]"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "passphrase"
+              },
+              "protocol": {
+                "enum": [
+                  "srt",
+                  "srtla"
+                ]
+              }
+            },
+            "required": [
+              "key_in",
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "srt": {
+                "required": [
+                  "passphrase"
+                ],
+                "properties": {
+                  "passphrase": {
+                    "const": "required"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "passphrase"
+              },
+              "protocol": {
+                "const": "rist"
+              }
+            },
+            "required": [
+              "key_in",
+              "protocol"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rist": {
+                "required": [
+                  "secret"
+                ],
+                "properties": {
+                  "secret": {
+                    "const": "required"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key_in": {
+                "const": "passphrase"
+              }
+            },
+            "required": [
+              "key_in"
+            ]
+          },
+          "then": {
+            "properties": {
+              "protocol": {
+                "enum": [
+                  "srt",
+                  "srtla",
+                  "rist"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "description": "A play or pull URL, for OBS or a preview. May use {key} (play_{key}); filled on the user's device like ingest.",
+      "required": [
+        "protocol",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "protocol": {
+          "enum": [
+            "srt",
+            "rtmp",
+            "rtsp",
+            "whep",
+            "hls",
+            "rist"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/template_url",
+          "pattern": "^(?:srt|rtmps?|rtsps?|https?|rist)://\\{host\\}(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+        },
+        "srt": {
+          "type": "object",
+          "properties": {
+            "streamid": {
+              "$ref": "#/$defs/streamid_template"
+            }
+          },
+          "additionalProperties": false
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "description": "A stats endpoint and its shape, named the way NOALBS names its stream server types, so a switcher knows which parser to use.",
+      "required": [
+        "shape",
+        "url"
+      ],
+      "properties": {
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "openirl",
+                "srt-live-server",
+                "belabox",
+                "mediamtx",
+                "nginx",
+                "node-media-server",
+                "xiu",
+                "rist"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x_[a-z0-9]+_[a-z0-9_]+$"
+            }
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/template_url",
+          "pattern": "^(?:https?)://(?:\\{host\\}|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+        },
+        "publisher": {
+          "$ref": "#/$defs/streamid_template",
+          "description": "The publisher name the stats are keyed by (SRT Live Server and BELABOX shapes)."
+        },
+        "application": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "description": "RTMP application name (nginx, node-media-server and xiu shapes)."
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "enum": [
+                  "srt-live-server",
+                  "belabox"
+                ]
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "required": [
+              "publisher"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "enum": [
+                  "nginx",
+                  "node-media-server",
+                  "xiu"
+                ]
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "required": [
+              "application"
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "type": "object",
+      "description": "A stream-status endpoint for this service.",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/template_url",
+          "pattern": "^(?:https)://(?:\\{host\\}|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)(?::[0-9]{1,5})?(?:[/?](?:[^\\s{}\"'<>\\\\^`|%]|%[0-9A-Fa-f]{2}|\\{[./;?&]?(?:host|key|name|region)(?:,(?:host|key|name|region))*\\})*)?$"
+        },
+        "format": {
+          "const": "stream-status"
+        }
+      },
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "description": "A way to control the stream through the service. Name and docs link only.",
+      "required": [
+        "kind",
+        "name",
+        "docs"
+      ],
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "obs-websocket",
+                "rest",
+                "openapi",
+                "belabox-cloud-remote"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x_[a-z0-9]+_[a-z0-9_]+$"
+            }
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "docs": {
+          "$ref": "#/$defs/https_url"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "description": "Limits and plan names with a docs link. No prices.",
+      "properties": {
+        "max_bitrate_kbps": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1000000
+        },
+        "max_links": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "plans": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "docs"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/label"
+              },
+              "docs": {
+                "$ref": "#/$defs/https_url"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": {
+        "^x_[a-z0-9]+_[a-z0-9_]+$": true,
+        "^x_[a-z0-9]+_(?:[a-z0-9_]*_)?(?:key|keys|stream_?key|secret|secrets|token|tokens|password|passwd|passphrase|pass|pwd|credential|credentials|bearer|auth|authorization|api_?key|private_?key|cookie)(?:_[a-z0-9_]*)?$": false
+      },
+      "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "description": "How a user gets a key. Never the key.",
+      "required": [
+        "key"
+      ],
+      "properties": {
+        "key": {
+          "description": "per-stream and per-account keys are issued by the service; self-chosen means the user picks a stream name; none means no key.",
+          "enum": [
+            "per-stream",
+            "per-account",
+            "self-chosen",
+            "none"
+          ]
+        },
+        "get_key": {
+          "$ref": "#/$defs/https_url",
+          "description": "Where a user gets a key."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "per-stream",
+                  "per-account"
+                ]
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "then": {
+            "required": [
+              "get_key"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
