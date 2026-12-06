@@ -747,7 +747,7 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         },
         {
           "label": "Larix Grove",
@@ -864,10 +864,158 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         }
       ],
       "notes": "An Internet-Draft (draft-05, October 2026) in IESG evaluation; not an RFC yet."
+    },
+    {
+      "id": "moq",
+      "checked_on": "2026-12-06",
+      "name": "MoQ (Media over QUIC)",
+      "group": "shared",
+      "kind": "protocol",
+      "status": "proposed",
+      "openness": "open",
+      "licence": null,
+      "maker": "IETF (MoQ working group)",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/",
+      "description": "Low-delay live video and audio over QUIC. One protocol covers both sending a stream in and delivering it to viewers, directly or through relays.",
+      "service_ids": [
+        "mediamtx"
+      ],
+      "other_users": [
+        "Cloudflare",
+        "moq-dev"
+      ],
+      "sources": [
+        {
+          "label": "MoQ Transport Internet-Draft",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+        },
+        {
+          "label": "IETF MoQ working group documents",
+          "url": "https://datatracker.ietf.org/wg/moq/documents/"
+        },
+        {
+          "label": "MediaMTX supported specifications",
+          "url": "https://mediamtx.org/docs/misc/specifications"
+        },
+        {
+          "label": "MediaMTX docs: Media-over-QUIC clients",
+          "url": "https://mediamtx.org/docs/publish/moq-clients"
+        },
+        {
+          "label": "MediaMTX v1.19.0 release",
+          "url": "https://github.com/bluenviron/mediamtx/releases/tag/v1.19.0"
+        },
+        {
+          "label": "Cloudflare docs: Media over QUIC",
+          "url": "https://developers.cloudflare.com/moq/"
+        },
+        {
+          "label": "moq-dev docs: standards",
+          "url": "https://doc.moq.dev/concept/standard"
+        }
+      ],
+      "notes": "An Internet-Draft (draft-23, November 2026), still a working group document; no MoQ document is an RFC yet. Products support named draft versions, not all the same ones.",
+      "transport": {
+        "bonding": {
+          "value": "no",
+          "text": "No; draft-23 has no way to send over several links at once. QUIC has a multipath extension (RFC 10069, November 2026), which the draft does not mention.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "RFC 10069 (multipath QUIC)",
+              "url": "https://datatracker.ietf.org/doc/rfc10069/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "latency": {
+          "value": "real-time",
+          "text": "Low latency by design, with no buffer setting in the protocol. Optional delivery timeouts, in milliseconds, let a sender drop media that is too late.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "loss_recovery": {
+          "value": "resend",
+          "text": "QUIC streams resend lost data. A sender can cancel a stream once its media is too late, and datagrams that time out are dropped.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "licensing": {
+          "value": "open-spec",
+          "text": "IETF Internet-Draft under the IETF Trust's terms, not an RFC yet. Open code includes MediaMTX (MIT) and moq-dev (MIT or Apache-2.0).",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "MediaMTX licence",
+              "url": "https://mediamtx.org/docs/misc/license"
+            },
+            {
+              "label": "moq-dev README",
+              "url": "https://github.com/moq-dev/moq#license"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "ingest": {
+          "twitch": {
+            "value": "no",
+            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "sources": [
+              {
+                "label": "OBS services.json (Twitch, YouTube entries)",
+                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          },
+          "youtube": {
+            "value": "no",
+            "text": "Not listed; YouTube takes RTMP/RTMPS and HLS.",
+            "sources": [
+              {
+                "label": "YouTube Help: live encoder settings",
+                "url": "https://support.google.com/youtube/answer/2853702"
+              },
+              {
+                "label": "YouTube Help: set up an HLS stream",
+                "url": "https://support.google.com/youtube/answer/10349430"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          },
+          "kick": {
+            "value": "no",
+            "text": "Not listed; Kick's help gives an RTMPS address.",
+            "sources": [
+              {
+                "label": "Kick Help: how to stream on Kick",
+                "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          }
+        }
+      }
     },
     {
       "id": "enhanced-rtmp",
