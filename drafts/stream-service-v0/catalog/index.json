@@ -1,0 +1,55 @@
+{
+  "format": "stream-service-catalog",
+  "v": 0,
+  "about": "Synthetic stream-service v0 descriptions for the link-forge kit. Every host is under example.org or example.invalid; none of these services exist.",
+  "entries": [
+    {
+      "id": "selfhost-sls-srtla",
+      "file": "selfhost-sls-srtla.json",
+      "name": "Self-hosted SLS + SRTLA relay",
+      "published_by": "irl-commons",
+      "deployment": "self-hosted",
+      "description_url": null
+    },
+    {
+      "id": "selfhost-mediamtx",
+      "file": "selfhost-mediamtx.json",
+      "name": "MediaMTX multi-protocol box",
+      "published_by": "irl-commons",
+      "deployment": "self-hosted",
+      "description_url": null
+    },
+    {
+      "id": "example-srt-cloud",
+      "file": "example-srt-cloud.json",
+      "name": "Example SRT Cloud",
+      "published_by": "provider",
+      "deployment": "hosted",
+      "description_url": "https://srtcloud.example.org/.well-known/stream-service"
+    },
+    {
+      "id": "example-rist-fallback",
+      "file": "example-rist-fallback.json",
+      "name": "Example RIST + RTMP Fallback",
+      "published_by": "irl-commons",
+      "deployment": "hosted",
+      "description_url": null
+    },
+    {
+      "id": "example-whip-edge",
+      "file": "example-whip-edge.json",
+      "name": "Example WHIP Edge",
+      "published_by": "provider",
+      "deployment": "hosted",
+      "description_url": "https://whip-edge.example.org/.well-known/stream-service"
+    },
+    {
+      "id": "community-test-relay",
+      "file": "community-test-relay.json",
+      "name": "Community test relay",
+      "published_by": "irl-commons",
+      "deployment": "hosted",
+      "description_url": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Header rules for static hosts that read a _headers file. The reader
+# (src/discovery.ts) fetches https://<origin>/.well-known/stream-service:
+# serve this directory's .well-known/stream-service.json at that path
+# (a rewrite or an extensionless copy), with these headers.
+/.well-known/stream-service
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *

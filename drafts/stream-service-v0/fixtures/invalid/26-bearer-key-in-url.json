@@ -1,0 +1,57 @@
+{
+  "description": "WHIP with a bearer token must not also put {key} in the URL.",
+  "error": "should not be valid under",
+  "layer": "schema",
+  "service": {
+    "format": "stream-service",
+    "v": 0,
+    "id": "example-relay",
+    "name": "Example Relay",
+    "published_by": "provider",
+    "updated": "2026-11-23",
+    "docs": "https://relay.example.org/docs",
+    "deployment": "hosted",
+    "regions": [
+      {
+        "id": "fra",
+        "label": "Frankfurt",
+        "host": "fra.relay.example.org"
+      },
+      {
+        "id": "ams",
+        "label": "Amsterdam",
+        "host": "ams.relay.example.org"
+      }
+    ],
+    "ingest": [
+      {
+        "protocol": "whip",
+        "url": "https://{host}/whip/{key}",
+        "key_in": "bearer"
+      }
+    ],
+    "auth": {
+      "key": "per-stream",
+      "get_key": "https://relay.example.org/account/keys"
+    },
+    "outputs": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4000",
+        "srt": {
+          "streamid": "play_{key}"
+        }
+      }
+    ],
+    "stats": [
+      {
+        "shape": "openirl",
+        "url": "https://{host}/stats/play_{key}"
+      }
+    ],
+    "limits": {
+      "max_bitrate_kbps": 20000,
+      "max_links": 4
+    }
+  }
+}

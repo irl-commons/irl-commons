@@ -1,0 +1,71 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "selfhost-sls-srtla",
+  "name": "Self-hosted SLS + SRTLA relay",
+  "summary": "Synthetic example: a home or VPS relay with SRTLA bonding in front of an SRT Live Server-style receiver. You run it; apps ask for your server's address.",
+  "published_by": "irl-commons",
+  "updated": "2026-12-05",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "label": "Synthetic description for the stream-service v0 kit, not a real deployment",
+      "url": "https://docs.example.org/stream-service/synthetic/selfhost-sls-srtla"
+    }
+  ],
+  "docs": "https://docs.example.org/selfhost-relay",
+  "deployment": "self-hosted",
+  "ingest": [
+    {
+      "id": "srtla",
+      "label": "SRTLA bonded",
+      "protocol": "srtla",
+      "generation": "srtla1",
+      "url": "srtla://{host}:5000",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "uplive.sls/live/{key}",
+        "latency_ms": { "min": 500, "max": 8000, "default": 2000 },
+        "passphrase": "none",
+        "mode": "caller"
+      },
+      "codecs": ["hevc", "h264", "aac"]
+    },
+    {
+      "id": "srt",
+      "label": "Plain SRT, one link",
+      "protocol": "srt",
+      "url": "srt://{host}:8282",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "uplive.sls/live/{key}",
+        "latency_ms": { "min": 200, "max": 8000, "default": 1500 },
+        "passphrase": "optional"
+      },
+      "codecs": ["hevc", "h264", "aac"]
+    }
+  ],
+  "auth": {
+    "key": "self-chosen",
+    "note": "Pick a stream name; the relay accepts whatever its own config allows."
+  },
+  "outputs": [
+    {
+      "id": "obs-srt",
+      "label": "OBS media source",
+      "protocol": "srt",
+      "url": "srt://{host}:8282",
+      "srt": { "streamid": "live.sls/live/{key}" }
+    }
+  ],
+  "stats": [
+    {
+      "shape": "srt-live-server",
+      "url": "http://{host}:8181/stats",
+      "publisher": "uplive.sls/live/{key}",
+      "label": "SLS stats"
+    }
+  ],
+  "limits": { "max_links": 6 },
+  "x_example_synthetic": true
+}

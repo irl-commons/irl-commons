@@ -1,0 +1,130 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "example-srt-cloud",
+  "name": "Example SRT Cloud",
+  "summary": "Synthetic example: a hosted SRT ingest in two regions with an encrypted stream, SRTLA bonding in one region, and stats in two shapes.",
+  "published_by": "provider",
+  "updated": "2026-12-01",
+  "docs": "https://docs.srtcloud.example.org/ingest",
+  "deployment": "hosted",
+  "regions": [
+    {
+      "id": "eu-west",
+      "label": "EU West (Amsterdam)",
+      "host": "euw.srtcloud.example.org"
+    },
+    {
+      "id": "us-east",
+      "label": "US East (Virginia)",
+      "host": "use.srtcloud.example.org"
+    }
+  ],
+  "ingest": [
+    {
+      "id": "srt",
+      "label": "SRT, encrypted",
+      "protocol": "srt",
+      "url": "srt://{host}:9000",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "#!::r=ingest/{key},m=publish",
+        "latency_ms": {
+          "min": 400,
+          "max": 5000,
+          "default": 1200
+        },
+        "passphrase": "required",
+        "pbkeylen": 32,
+        "mode": "caller"
+      },
+      "codecs": [
+        "hevc",
+        "h264",
+        "aac"
+      ],
+      "max_bitrate_kbps": 25000
+    },
+    {
+      "id": "srtla",
+      "label": "SRTLA bonded (EU West only)",
+      "protocol": "srtla",
+      "generation": "srtla2",
+      "url": "srtla://{host}:9010",
+      "key_in": "streamid",
+      "regions": [
+        "eu-west"
+      ],
+      "srt": {
+        "streamid": "#!::r=ingest/{key},m=publish",
+        "latency_ms": {
+          "min": 1000,
+          "max": 8000,
+          "default": 2500
+        },
+        "passphrase": "required",
+        "pbkeylen": 32
+      },
+      "codecs": [
+        "hevc",
+        "h264",
+        "aac"
+      ],
+      "max_bitrate_kbps": 25000
+    }
+  ],
+  "auth": {
+    "key": "per-stream",
+    "get_key": "https://dash.srtcloud.example.org/streams",
+    "note": "Each stream has a key and an SRT passphrase; both are shown once on the dashboard."
+  },
+  "outputs": [
+    {
+      "id": "srt-play",
+      "label": "SRT pull for OBS",
+      "protocol": "srt",
+      "url": "srt://{host}:9001",
+      "srt": {
+        "streamid": "#!::r=play/{key},m=request"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "shape": "x_srtcloud_metrics",
+      "url": "https://api.srtcloud.example.org/v1/{region}/metrics/{key}",
+      "label": "Native metrics"
+    },
+    {
+      "shape": "openirl",
+      "url": "https://{host}/stats/play_{key}",
+      "label": "OpenIRL-shaped stats"
+    }
+  ],
+  "status": {
+    "url": "https://{host}/status/{key}",
+    "format": "stream-status"
+  },
+  "control": [
+    {
+      "kind": "rest",
+      "name": "Stream API",
+      "docs": "https://docs.srtcloud.example.org/api"
+    }
+  ],
+  "limits": {
+    "max_bitrate_kbps": 25000,
+    "max_links": 6,
+    "plans": [
+      {
+        "name": "Creator",
+        "docs": "https://docs.srtcloud.example.org/plans#creator"
+      },
+      {
+        "name": "Studio",
+        "docs": "https://docs.srtcloud.example.org/plans#studio"
+      }
+    ]
+  },
+  "x_example_synthetic": true
+}
