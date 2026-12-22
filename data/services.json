@@ -788,7 +788,7 @@
     },
     {
       "id": "openirl-srtla-receiver",
-      "name": "OpenIRL srtla-receiver",
+      "name": "OpenIRL Relay",
       "kind": "relay",
       "role": "relay",
       "class": "bonding",
@@ -798,13 +798,17 @@
       "links": [
         {
           "label": "GitHub",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "url": "https://github.com/OpenIRL/openirl-relay"
+        },
+        {
+          "label": "OpenIRL Console on GitHub",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
-      "open_source": true,
-      "licence": "GPL-3.0",
+      "open_source": false,
+      "licence": "PolyForm Perimeter 1.0.1 (source-available); the licence-check files are under the Elastic License 2.0",
       "status": null,
-      "description": "A self-hosted SRTLA receiver, the core of the OpenIRL toolkit: several streams with their own publish and play keys, set up in the browser, with a stats endpoint per stream that NOALBS supports. A different project from Halveknots' OpenIRL under Production.",
+      "description": "A self-hosted relay server that takes SRTLA and SRT in and serves SRT out to OBS. Each stream has its own publish and play keys, managed in OpenIRL Console in the browser, and a stats address that NOALBS 2.14 or newer reads. Version 2 replaces the earlier srtla-receiver stack. Plugins that need a licence key add RTMP, RIST and webhooks. A different project from Halveknots' OpenIRL under Production.",
       "platforms": [
         "linux"
       ],
@@ -815,25 +819,26 @@
       "support": [
         {
           "label": "GitHub issues",
-          "url": "https://github.com/OpenIRL/srtla-receiver/issues",
+          "url": "https://github.com/OpenIRL/openirl-relay/issues",
           "kind": "github",
-          "checked_on": "2026-11-15",
-          "source": "https://github.com/OpenIRL/srtla-receiver/issues"
+          "checked_on": "2026-12-06",
+          "source": "https://www.openirl.net/setup/"
         },
         {
           "kind": "docs",
-          "label": "README and setup",
-          "url": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "source": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "checked_on": "2026-11-16"
+          "label": "Setup guide",
+          "url": "https://www.openirl.net/setup/",
+          "source": "https://www.openirl.net/setup/",
+          "checked_on": "2026-12-06"
         }
       ],
       "tags": [],
       "words": [
+        "srt",
         "srtla",
         "relay"
       ],
-      "checked_on": "2026-11-15"
+      "checked_on": "2026-12-06"
     },
     {
       "id": "speedify",
@@ -1815,7 +1820,7 @@
       "open_source": true,
       "licence": "MIT OR Apache-2.0",
       "status": null,
-      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from the OpenIRL srtla-receiver under Bonding.",
+      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from OpenIRL Relay under Bonding.",
       "platforms": [
         "linux"
       ],

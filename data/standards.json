@@ -151,8 +151,8 @@
           "url": "https://github.com/eerimoq/moblin#readme"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         },
         {
           "label": "IRLhosting tools",
@@ -191,8 +191,8 @@
           "url": "https://github.com/irlserver/irl-srt-server"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Console README",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
       "notes": "The field is shared; the convention is not. Haivision recommends an optional '#!::' key=value syntax, while IRL receivers use their own keys (SRT Live Server style 'uplive.sls/live/<name>', OpenIRL 'live_<key>' and 'play_<key>')."
@@ -238,8 +238,8 @@
           "url": "https://github.com/e04/go-irl"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         }
       ],
       "notes": "The reference code and its README describe it; there is no separate spec. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
