@@ -270,6 +270,60 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "lols-irl",
+      "name": "LOLS IRL",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "LOLS",
+      "url": "https://irl.lols.gg/",
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=gg.lols.irl"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "Android app for streamers who go live on the move. It bonds Wi-Fi and cellular with SRTLA, also sends over SRT, RTMP and RTMPS, films with the front and rear cameras at once, draws scenes, overlays and Twitch, Kick and YouTube chat into the video, and uses its maker's hosted bonding relays, which have a monthly allowance, or a self-hosted receiver.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "LOLS IRL Discord",
+          "url": "https://irl.lols.gg/discord",
+          "kind": "discord",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        },
+        {
+          "label": "LOLS IRL FAQ",
+          "url": "https://irl.lols.gg/faq",
+          "kind": "help",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        }
+      ],
+      "tags": [
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla",
+        "srt",
+        "adaptive-bitrate",
+        "scene"
+      ],
+      "checked_on": "2026-11-30"
+    },
+    {
       "id": "mediasrvr",
       "name": "MediaSrvr",
       "kind": "app",
