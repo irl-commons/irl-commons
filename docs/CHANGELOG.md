@@ -14,6 +14,8 @@ never change.
   doesn't list its ports, so read them from this field. `wrappers` lists
   Docker images, install scripts and packages that only install the product,
   each with its own maker, page and `checked_on`.
+- `standards.json`: a new protocol, MoQ (Media over QUIC), with the same
+  comparison facts as the other transports.
 
 ## 0.3.0 — 16 November 2026
 
