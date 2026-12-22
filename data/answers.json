@@ -380,6 +380,277 @@
           "url": "https://kb.irltoolkit.com/cloudobs/1-Troubleshooting/NoDestEnabled"
         }
       ]
+    },
+    {
+      "id": "picture-blocky",
+      "question": "The picture goes blocky when I move",
+      "summary": "Movement needs more data than a still picture. Either the bitrate can't carry the picture, or pieces get lost on the way and aren't repaired in time.",
+      "checks": [
+        {
+          "part": "sender",
+          "text": "Lower the resolution or frame rate before you raise the bitrate. Fast movement needs data the connection may not have."
+        },
+        {
+          "part": "receiver",
+          "text": "Watch the receiver's lost and dropped packets during a test. Dropped ones were never repaired: raise the latency setting."
+        },
+        {
+          "part": "sender",
+          "text": "Use a steady bitrate (CBR) with a cap, so busy scenes don't send peaks the connection can't carry."
+        }
+      ],
+      "words": [
+        "bitrate",
+        "packet-loss",
+        "srt-latency",
+        "adaptive-bitrate"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "YouTube: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
+        },
+        {
+          "label": "Haivision: SRT latency",
+          "url": "https://doc.haivision.com/SRT/1.5.3/Haivision/latency"
+        }
+      ]
+    },
+    {
+      "id": "picture-judder",
+      "question": "The picture hitches every few seconds",
+      "summary": "Usually a frame-rate mismatch. The camera sends one rate and the sender runs at another, so frames get repeated at a steady rhythm.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Set the camera and the sender to the same frame rate: 59.94 with 59.94, 60 with 60, 50 with 50."
+        },
+        {
+          "part": "sender",
+          "text": "Count the rhythm. A hitch every half minute means 29.97 against 30; one frame in six repeated means 25 against 30."
+        },
+        {
+          "part": "camera",
+          "text": "Check the rate the capture device really delivers. Some send fewer frames than they report."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Apple: HLS authoring specification",
+          "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices"
+        },
+        {
+          "label": "YouTube: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
+        }
+      ]
+    },
+    {
+      "id": "colours-washed-out",
+      "question": "The colours look grey or the shadows are black",
+      "summary": "The picture's brightness range is read differently along the way: full range taken as limited or the other way round, or the camera sends a flat profile.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Use a standard picture profile (SDR, Rec.709) on the camera, not a log or HDR profile."
+        },
+        {
+          "part": "camera",
+          "text": "Set the same range, full or limited, on the camera's output and on the capture input."
+        },
+        {
+          "part": "sender",
+          "text": "Test with a picture that has pure black and pure white. Grey blacks mean the range is read wrong."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "YouTube: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
+        }
+      ]
+    },
+    {
+      "id": "sound-robotic",
+      "question": "The sound turns robotic or crunchy after a dropout",
+      "summary": "Pieces of the stream went missing. The receiver or OBS then stretches or speeds up the sound to fill the gap and catch up.",
+      "checks": [
+        {
+          "part": "receiver",
+          "text": "Look at the receiver's numbers after a dropout. Packets it gave up on mean the latency setting is too short."
+        },
+        {
+          "part": "connections",
+          "text": "On lossy connections, set the latency to at least four times the round trip."
+        },
+        {
+          "part": "obs",
+          "text": "Play the feed with a source made for live feeds over weak networks; it recovers by itself."
+        }
+      ],
+      "words": [
+        "packet-loss",
+        "srt-latency",
+        "source"
+      ],
+      "services": [
+        "obs-irl-source",
+        "smooth-media-source"
+      ],
+      "sources": [
+        {
+          "label": "SRT: statistics reference",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/API/statistics.md"
+        },
+        {
+          "label": "Haivision: SRT latency",
+          "url": "https://doc.haivision.com/SRT/1.5.3/Haivision/latency"
+        },
+        {
+          "label": "BELABOX: OBS media source audio glitching",
+          "url": "https://belabox.net/obs-audio-glitching.html"
+        }
+      ]
+    },
+    {
+      "id": "sound-out-of-sync",
+      "question": "Lips and voice are apart",
+      "summary": "Sound and picture take different roads. A separate mic adds its own delay, or runs on its own clock and drifts away over time.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Plug the mic receiver into the device that sends the stream, not into a second device."
+        },
+        {
+          "part": "camera",
+          "text": "Avoid Bluetooth audio for the stream's mic; it adds a delay of its own."
+        },
+        {
+          "part": "obs",
+          "text": "In sync at the start but not after a dropout? Refresh the source in OBS, then check again."
+        }
+      ],
+      "words": [
+        "latency",
+        "source"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Bluetooth SIG: Hands-Free Profile",
+          "url": "https://www.bluetooth.com/specifications/specs/hands-free-profile/"
+        }
+      ]
+    },
+    {
+      "id": "alerts-overlay-gone",
+      "question": "My alerts or overlay disappeared",
+      "summary": "Alerts and overlays are web pages inside OBS. A page that fails to load shows nothing, with no error on screen, and a hidden page may be unloaded.",
+      "checks": [
+        {
+          "part": "obs",
+          "text": "Check that the overlay's source is in the live scene and visible, not only in the preview."
+        },
+        {
+          "part": "obs",
+          "text": "Open the overlay's address in a normal browser. Blank there too means the overlay service is the problem."
+        },
+        {
+          "part": "obs",
+          "text": "Refresh the source. If it keeps vanishing, turn off the option that shuts it down when not visible."
+        }
+      ],
+      "words": [
+        "browser-source",
+        "scene",
+        "source"
+      ],
+      "services": [
+        "obs-studio"
+      ],
+      "sources": [
+        {
+          "label": "OBS: Browser Source",
+          "url": "https://obsproject.com/kb/browser-source"
+        },
+        {
+          "label": "obs-browser README",
+          "url": "https://github.com/obsproject/obs-browser"
+        }
+      ]
+    },
+    {
+      "id": "hdmi-black",
+      "question": "The camera works, but the box shows black over HDMI",
+      "summary": "The capture input gets no picture it can use: copy protection on the source, a mode it can't take, or the camera's own settings.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Turn off copy protection (HDCP) on phones, laptops and players. Capture devices can't show a protected picture."
+        },
+        {
+          "part": "camera",
+          "text": "Pick a resolution and frame rate the capture input supports."
+        },
+        {
+          "part": "camera",
+          "text": "Turn off the camera's auto power-off and its on-screen info on the HDMI output."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Linux kernel: query DV timings",
+          "url": "https://docs.kernel.org/userspace-api/media/v4l/vidioc-query-dv-timings.html"
+        }
+      ]
+    },
+    {
+      "id": "stream-delay-high",
+      "question": "Chat says I'm far behind",
+      "summary": "Most of the delay is added after the sender: the latency setting, buffers in the receiver and OBS, and the platform's own player.",
+      "checks": [
+        {
+          "part": "platform",
+          "text": "Use the platform's low-latency mode if it has one."
+        },
+        {
+          "part": "connections",
+          "text": "Keep the latency setting no higher than your connections need. Each extra second is a second behind."
+        },
+        {
+          "part": "obs",
+          "text": "If the delay grows after each dropout, refresh the source in OBS to empty its buffer."
+        }
+      ],
+      "words": [
+        "latency",
+        "srt-latency",
+        "source"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "YouTube Live API: liveBroadcasts",
+          "url": "https://developers.google.com/youtube/v3/live/docs/liveBroadcasts"
+        },
+        {
+          "label": "Apple: HLS authoring specification",
+          "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices"
+        }
+      ]
     }
   ]
 }
