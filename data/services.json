@@ -2865,6 +2865,117 @@
         }
       ],
       "checked_on": "2026-12-21"
+    },
+    {
+      "id": "streamer-tools-ingest",
+      "name": "Streamer Tools Ingest",
+      "kind": "relay",
+      "role": "relay",
+      "class": "bonding",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/ingest",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Hosted receiver for SRT, or SRTLA over several connections, that your own OBS plays the stream from. You choose the server location and can watch the bitrate live. Paid monthly.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "receiver"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "relay",
+        "srtla",
+        "bitrate"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/ingest",
+          "read_on": "2026-12-25",
+          "note": "Protocols, playback to OBS, choice of location, bitrate viewer, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Video passes through its servers"
+        }
+      ],
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": "streamer-tools-obs-remote",
+      "name": "Streamer Tools OBS Remote",
+      "kind": "app",
+      "role": "remote-control",
+      "class": "helper-app",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/remote",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Controls OBS from a browser on a phone or computer: switch scenes, watch the bitrate from one or more stats URLs, and share access with a link. The OBS WebSocket address and password you enter are stored with your account. Paid monthly.",
+      "platforms": [
+        "web"
+      ],
+      "part": [
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "scene",
+        "stats-url"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/remote",
+          "read_on": "2026-12-25",
+          "note": "Scene switching, several stats URLs, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/terms",
+          "read_on": "2026-12-25",
+          "note": "Share links"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Stored settings include the OBS WebSocket address and password"
+        }
+      ],
+      "checked_on": "2026-12-25"
     }
   ]
 }
