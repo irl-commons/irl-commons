@@ -223,11 +223,15 @@
         "openirl-srtla-receiver",
         "irl-srt-server",
         "irlrelays",
-        "simplestreamer"
+        "simplestreamer",
+        "go-irl",
+        "srtla-send",
+        "brix",
+        "pocketsrt",
+        "irl4you-box",
+        "irl4you-pip"
       ],
-      "other_users": [
-        "go-irl"
-      ],
+      "other_users": [],
       "sources": [
         {
           "label": "BELABOX srtla README",
@@ -353,10 +357,10 @@
         "moblink",
         "moblin",
         "lifestreamer",
-        "irlplus-cast"
+        "irlplus-cast",
+        "moblink-rust"
       ],
       "other_users": [
-        "Moblink Rust",
         "moblink-openwrt"
       ],
       "sources": [
@@ -1198,14 +1202,14 @@
         "irl-srt-server",
         "openirl-srtla-receiver",
         "mediamtx",
-        "librtmp2-server"
+        "librtmp2-server",
+        "go-irl"
       ],
       "other_users": [
         "NGINX RTMP",
         "Nimble Streamer",
         "Node-Media-Server",
-        "Xiu",
-        "go-irl"
+        "Xiu"
       ],
       "sources": [
         {
@@ -1328,11 +1332,11 @@
       "description": "A link or QR code that adds a stream (URL, codec, OBS remote and more) to Moblin in one tap.",
       "service_ids": [
         "moblin",
-        "irlhosting"
+        "irlhosting",
+        "brix"
       ],
       "other_users": [
-        "IAR1",
-        "Brix"
+        "IAR1"
       ],
       "sources": [
         {
