@@ -151,8 +151,8 @@
           "url": "https://github.com/eerimoq/moblin#readme"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         },
         {
           "label": "IRLhosting tools",
@@ -191,15 +191,15 @@
           "url": "https://github.com/irlserver/irl-srt-server"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Console README",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
       "notes": "The field is shared; the convention is not. Haivision recommends an optional '#!::' key=value syntax, while IRL receivers use their own keys (SRT Live Server style 'uplive.sls/live/<name>', OpenIRL 'live_<key>' and 'play_<key>')."
     },
     {
       "id": "srtla",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "SRTLA (SRT link aggregation)",
       "group": "shared",
       "kind": "protocol",
@@ -238,15 +238,19 @@
           "url": "https://github.com/BELABOX/srtla"
         },
         {
+          "label": "SRTLA version 2, an independent draft by IRL Commons",
+          "url": "https://srtla2.irlcommons.org/"
+        },
+        {
           "label": "go-irl README",
           "url": "https://github.com/e04/go-irl"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         }
       ],
-      "notes": "The reference code and its README describe it; there is no separate spec. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
+      "notes": "The reference code and its README describe it; BELABOX has no separate spec. IRL Commons publishes an independent draft description of version 2, with a comparison of implementations. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
       "transport": {
         "bonding": {
           "value": "built-in",
@@ -283,26 +287,30 @@
         },
         "licensing": {
           "value": "open-code",
-          "text": "AGPL-3.0 reference code from BELABOX; no separate spec.",
+          "text": "AGPL-3.0 reference code from BELABOX, which has no separate spec. An independent draft describes version 2.",
           "sources": [
             {
               "label": "BELABOX srtla README",
               "url": "https://github.com/BELABOX/srtla"
+            },
+            {
+              "label": "SRTLA version 2, an independent draft by IRL Commons",
+              "url": "https://srtla2.irlcommons.org/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -751,7 +759,7 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         },
         {
           "label": "Larix Grove",
@@ -868,10 +876,158 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         }
       ],
       "notes": "An Internet-Draft (draft-05, October 2026) in IESG evaluation; not an RFC yet."
+    },
+    {
+      "id": "moq",
+      "checked_on": "2026-12-06",
+      "name": "MoQ (Media over QUIC)",
+      "group": "shared",
+      "kind": "protocol",
+      "status": "proposed",
+      "openness": "open",
+      "licence": null,
+      "maker": "IETF (MoQ working group)",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/",
+      "description": "Low-delay live video and audio over QUIC. One protocol covers both sending a stream in and delivering it to viewers, directly or through relays.",
+      "service_ids": [
+        "mediamtx"
+      ],
+      "other_users": [
+        "Cloudflare",
+        "moq-dev"
+      ],
+      "sources": [
+        {
+          "label": "MoQ Transport Internet-Draft",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+        },
+        {
+          "label": "IETF MoQ working group documents",
+          "url": "https://datatracker.ietf.org/wg/moq/documents/"
+        },
+        {
+          "label": "MediaMTX supported specifications",
+          "url": "https://mediamtx.org/docs/misc/specifications"
+        },
+        {
+          "label": "MediaMTX docs: Media-over-QUIC clients",
+          "url": "https://mediamtx.org/docs/publish/moq-clients"
+        },
+        {
+          "label": "MediaMTX v1.19.0 release",
+          "url": "https://github.com/bluenviron/mediamtx/releases/tag/v1.19.0"
+        },
+        {
+          "label": "Cloudflare docs: Media over QUIC",
+          "url": "https://developers.cloudflare.com/moq/"
+        },
+        {
+          "label": "moq-dev docs: standards",
+          "url": "https://doc.moq.dev/concept/standard"
+        }
+      ],
+      "notes": "An Internet-Draft (draft-23, November 2026), still a working group document; no MoQ document is an RFC yet. Products support named draft versions, not all the same ones.",
+      "transport": {
+        "bonding": {
+          "value": "no",
+          "text": "No; draft-23 has no way to send over several links at once. QUIC has a multipath extension (RFC 10069, November 2026), which the draft does not mention.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "RFC 10069 (multipath QUIC)",
+              "url": "https://datatracker.ietf.org/doc/rfc10069/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "latency": {
+          "value": "real-time",
+          "text": "Low latency by design, with no buffer setting in the protocol. Optional delivery timeouts, in milliseconds, let a sender drop media that is too late.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "loss_recovery": {
+          "value": "resend",
+          "text": "QUIC streams resend lost data. A sender can cancel a stream once its media is too late, and datagrams that time out are dropped.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "licensing": {
+          "value": "open-spec",
+          "text": "IETF Internet-Draft under the IETF Trust's terms, not an RFC yet. Open code includes MediaMTX (MIT) and moq-dev (MIT or Apache-2.0).",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "MediaMTX licence",
+              "url": "https://mediamtx.org/docs/misc/license"
+            },
+            {
+              "label": "moq-dev README",
+              "url": "https://github.com/moq-dev/moq#license"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "ingest": {
+          "twitch": {
+            "value": "no",
+            "text": "Not listed; Twitch takes streams over RTMP.",
+            "sources": [
+              {
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
+              }
+            ],
+            "checked_on": "2026-12-27"
+          },
+          "youtube": {
+            "value": "no",
+            "text": "Not listed; YouTube takes RTMP/RTMPS and HLS.",
+            "sources": [
+              {
+                "label": "YouTube Help: live encoder settings",
+                "url": "https://support.google.com/youtube/answer/2853702"
+              },
+              {
+                "label": "YouTube Help: set up an HLS stream",
+                "url": "https://support.google.com/youtube/answer/10349430"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          },
+          "kick": {
+            "value": "no",
+            "text": "Not listed; Kick's help gives an RTMPS address.",
+            "sources": [
+              {
+                "label": "Kick Help: how to stream on Kick",
+                "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          }
+        }
+      }
     },
     {
       "id": "enhanced-rtmp",
@@ -1264,7 +1420,7 @@
     },
     {
       "id": "irlwhatever-import",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "IRLwhatever import link",
       "group": "app-formats",
       "kind": "settings",
@@ -1272,8 +1428,8 @@
       "openness": "undocumented",
       "licence": null,
       "maker": "IRLwhatever",
-      "url": "https://irlhosting.com/tools/moblin-qr-code/",
-      "description": "An irlwhatever://import/ link carrying a stream's name, URL and SRT latency.",
+      "url": "https://irlwhatever.com/deeplink/",
+      "description": "An irlwhatever:// link or QR code that adds a stream destination to IRLwhatever: name, URL, SRT latency and passphrase.",
       "service_ids": [
         "irlwhatever",
         "irlhosting"
@@ -1281,11 +1437,15 @@
       "other_users": [],
       "sources": [
         {
+          "label": "IRLwhatever preset builder",
+          "url": "https://irlwhatever.com/deeplink/"
+        },
+        {
           "label": "IRLhosting setup QR code",
           "url": "https://irlhosting.com/tools/moblin-qr-code/"
         }
       ],
-      "notes": "No description from the maker was found; IRLhosting documents what its links carry."
+      "notes": "The maker's preset builder makes the links in the browser; it doesn't describe the format. Version 2 of the app imports connection details only."
     },
     {
       "id": "noalbs-config",
@@ -2223,8 +2383,34 @@
       "notes": "A v0 draft; field names can still change. No app writes or reads it yet."
     },
     {
+      "id": "srtla2",
+      "checked_on": "2026-12-27",
+      "name": "SRTLA version 2: description and tests",
+      "group": "steward-projects",
+      "kind": "data",
+      "status": "proposed",
+      "openness": "open",
+      "licence": "CC BY 4.0 (text); MIT (code)",
+      "maker": "IRL Commons",
+      "url": "https://srtla2.irlcommons.org/",
+      "description": "A description of SRTLA version 2 as current programs use it, a page comparing the implementations, and automated tests of senders and receivers.",
+      "service_ids": [],
+      "other_users": [],
+      "sources": [
+        {
+          "label": "srtla2 README",
+          "url": "https://github.com/irl-commons/srtla2"
+        },
+        {
+          "label": "srtla2-tests README",
+          "url": "https://github.com/irl-commons/srtla2-tests"
+        }
+      ],
+      "notes": "An individual draft, open for comments, with no formal standing in a standards body. SRTLA itself was created by the BELABOX project and has its own entry."
+    },
+    {
       "id": "irl-commons",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "irl-commons",
       "group": "steward-projects",
       "kind": "data",
@@ -2242,7 +2428,7 @@
           "url": "https://github.com/irl-commons/irl-commons"
         }
       ],
-      "notes": "A v0 catalogue. No outside users are named yet, and the npm package is not published."
+      "notes": "A v0 catalogue, published on npm as @irl-commons/data. No outside users are named yet."
     }
   ]
 }
