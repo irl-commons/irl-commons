@@ -1,7 +1,5 @@
 name: Governance evidence
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, labeled, unlabeled]
   workflow_run:
     workflows: [Governance review trigger]
     types: [completed]
@@ -10,7 +8,7 @@ on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: governance-${{ github.event.pull_request.number || 'all' }}
+  group: governance
   cancel-in-progress: false
 jobs:
   evaluate:
@@ -31,7 +29,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ -f scripts/governance.py ]; then
             python3 scripts/governance.py
@@ -54,7 +51,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REPORTS: ${{ needs.evaluate.outputs.reports }}
           EVALUATION: ${{ needs.evaluate.result }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           node --input-type=module <<'JS'
           let reports = JSON.parse(process.env.REPORTS || '[]');
@@ -68,8 +64,7 @@ jobs:
           }
           if (process.env.EVALUATION !== 'success') {
             const prs = [];
-            if (process.env.PR_NUMBER) prs.push(await api(`pulls/${process.env.PR_NUMBER}`));
-            else for (let page = 1; ; page++) {
+            for (let page = 1; ; page++) {
               const rows = await api(`pulls?state=open&per_page=100&page=${page}`);
               prs.push(...rows);
               if (rows.length < 100) break;
