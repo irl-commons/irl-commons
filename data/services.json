@@ -338,9 +338,10 @@
       "open_source": true,
       "licence": "MIT",
       "status": null,
-      "description": "A free, open-source app for IRL streaming on iPhone and iPad, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
+      "description": "A free, open-source app for IRL streaming on iPhone, iPad and Mac, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
       "platforms": [
-        "ios"
+        "ios",
+        "macos"
       ],
       "part": [
         "sender",
@@ -352,14 +353,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/eerimoq/moblin/issues",
           "kind": "github",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin/issues"
         },
         {
           "label": "Moblin Discord",
           "url": "https://discord.moblin.app",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin#readme"
         }
       ],
@@ -374,7 +375,7 @@
         "adaptive-bitrate",
         "scene"
       ],
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "moblink",
