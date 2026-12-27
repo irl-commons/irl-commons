@@ -541,7 +541,7 @@
       "open_source": true,
       "licence": "MIT",
       "status": null,
-      "description": "Command-line programs for Linux that do Moblink's job on other devices: the relay adds a device's internet connection to a stream as an extra SRTLA link, and a service version does that for every network on a router. The streamer side runs on an encoder and has an installer for BELABOX.",
+      "description": "Command-line programs for Linux that do Moblink's job on other devices. One adds a device's internet connection to a stream as an extra SRTLA link, and a service version does that for every network on a router. Another runs on the encoder and has an installer for BELABOX.",
       "platforms": [
         "linux"
       ],
