@@ -7,7 +7,7 @@ has them, with their sources.
 The data is v0. Fields can still change before the first npm release. Ids
 never change.
 
-## Unreleased
+## 0.4.0 (27 December 2026)
 
 - `services.json`: two optional fields. `port_of` marks a port or fork of a
   listed product, with `state` `follows` or `diverged`; the original's entry
@@ -16,6 +16,9 @@ never change.
   each with its own maker, page and `checked_on`.
 - `standards.json`: a new protocol, MoQ (Media over QUIC), with the same
   comparison facts as the other transports.
+- `standards.json`: a new steward project, SRTLA version 2: an independent
+  description of the protocol, with tests for senders and receivers.
+- `words.json`: a new word, streaming setup.
 
 ## 0.3.0 — 16 November 2026
 
