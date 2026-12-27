@@ -39,8 +39,13 @@
         {
           "label": "IRLToolkit: NoDrop quick start",
           "url": "https://kb.irltoolkit.com/nodrop/0-QuickStart"
+        },
+        {
+          "label": "YouTube Help: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
         }
-      ]
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "feed-into-obs",
@@ -168,7 +173,8 @@
           "label": "Smooth Media Source README",
           "url": "https://github.com/sniffingpickles/obs-smooth-media"
         }
-      ]
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "second-link-idle",
@@ -277,6 +283,10 @@
         {
           "label": "Android: change app permissions",
           "url": "https://support.google.com/android/answer/9431959"
+        },
+        {
+          "label": "MediaSrvr README",
+          "url": "https://github.com/dimadesu/MediaSrvr"
         }
       ]
     },
@@ -378,8 +388,13 @@
         {
           "label": "IRLToolkit: No Dest Enabled",
           "url": "https://kb.irltoolkit.com/cloudobs/1-Troubleshooting/NoDestEnabled"
+        },
+        {
+          "label": "Twitch Help: stream key",
+          "url": "https://help.twitch.tv/s/article/twitch-stream-key-faq"
         }
-      ]
+      ],
+      "checked_on": "2026-12-27"
     }
   ]
 }
