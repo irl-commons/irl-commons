@@ -979,14 +979,14 @@
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-12-06"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
