@@ -153,7 +153,7 @@
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "Android app for IRL streaming, with SRTLA bonding and a free bonding service.",
+      "description": "Android app for IRL streaming with SRTLA bonding. IRL Pro lists a free bonding service, with no usage limits shown on the product page.",
       "platforms": [
         "android"
       ],
@@ -175,7 +175,7 @@
         "bonding",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-11-21"
     },
     {
       "id": "larix-broadcaster",
@@ -392,9 +392,10 @@
       "open_source": true,
       "licence": "MIT",
       "status": null,
-      "description": "A free, open-source iPhone app for IRL streaming, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
+      "description": "A free, open-source app for IRL streaming on iPhone, iPad and Mac, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
       "platforms": [
-        "ios"
+        "ios",
+        "macos"
       ],
       "part": [
         "sender",
@@ -406,14 +407,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/eerimoq/moblin/issues",
           "kind": "github",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin/issues"
         },
         {
           "label": "Moblin Discord",
           "url": "https://discord.moblin.app",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin#readme"
         }
       ],
@@ -428,7 +429,7 @@
         "adaptive-bitrate",
         "scene"
       ],
-      "checked_on": "2026-11-16"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "moblink",
@@ -1664,12 +1665,16 @@
         {
           "label": "knowledge base",
           "url": "https://kb.irltoolkit.com/"
+        },
+        {
+          "label": "pricing",
+          "url": "https://irltoolkit.com/pricing"
         }
       ],
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Cloud production with overlays and drop protection; several inputs on the bigger plan.",
+      "description": "Cloud production with overlays and drop protection, with more than one input on request on the Advanced plan ($179/month).",
       "platforms": [
         "service"
       ],
@@ -1702,7 +1707,7 @@
         "cloud-obs",
         "drop-protection"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-11-21"
     },
     {
       "id": "noalbs-tool",
