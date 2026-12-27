@@ -270,6 +270,60 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "lols-irl",
+      "name": "LOLS IRL",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "LOLS",
+      "url": "https://irl.lols.gg/",
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=gg.lols.irl"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "Android app for streamers who go live on the move. It bonds Wi-Fi and cellular with SRTLA, also sends over SRT, RTMP and RTMPS, films with the front and rear cameras at once, draws scenes, overlays and Twitch, Kick and YouTube chat into the video, and uses its maker's hosted bonding relays, which have a monthly allowance, or a self-hosted receiver.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "LOLS IRL Discord",
+          "url": "https://irl.lols.gg/discord",
+          "kind": "discord",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        },
+        {
+          "label": "LOLS IRL FAQ",
+          "url": "https://irl.lols.gg/faq",
+          "kind": "help",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        }
+      ],
+      "tags": [
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla",
+        "srt",
+        "adaptive-bitrate",
+        "scene"
+      ],
+      "checked_on": "2026-11-30"
+    },
+    {
       "id": "mediasrvr",
       "name": "MediaSrvr",
       "kind": "app",
@@ -788,7 +842,7 @@
     },
     {
       "id": "openirl-srtla-receiver",
-      "name": "OpenIRL srtla-receiver",
+      "name": "OpenIRL Relay",
       "kind": "relay",
       "role": "relay",
       "class": "bonding",
@@ -798,13 +852,17 @@
       "links": [
         {
           "label": "GitHub",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "url": "https://github.com/OpenIRL/openirl-relay"
+        },
+        {
+          "label": "OpenIRL Console on GitHub",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
-      "open_source": true,
-      "licence": "GPL-3.0",
+      "open_source": false,
+      "licence": "PolyForm Perimeter 1.0.1 (source-available); the licence-check files are under the Elastic License 2.0",
       "status": null,
-      "description": "A self-hosted SRTLA receiver, the core of the OpenIRL toolkit: several streams with their own publish and play keys, set up in the browser, with a stats endpoint per stream that NOALBS supports. A different project from Halveknots' OpenIRL under Production.",
+      "description": "A self-hosted receiver that takes SRTLA and SRT in and serves SRT out to OBS. Each stream has its own publish and play keys, managed in OpenIRL Console in the browser, and a stats address that NOALBS 2.14 or newer reads. Version 2 replaces the earlier srtla-receiver stack. Plugins that need a licence key add RTMP, RIST and webhooks. A different project from Halveknots' OpenIRL under Production.",
       "platforms": [
         "linux"
       ],
@@ -815,25 +873,26 @@
       "support": [
         {
           "label": "GitHub issues",
-          "url": "https://github.com/OpenIRL/srtla-receiver/issues",
+          "url": "https://github.com/OpenIRL/openirl-relay/issues",
           "kind": "github",
-          "checked_on": "2026-11-15",
-          "source": "https://github.com/OpenIRL/srtla-receiver/issues"
+          "checked_on": "2026-12-06",
+          "source": "https://www.openirl.net/setup/"
         },
         {
           "kind": "docs",
-          "label": "README and setup",
-          "url": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "source": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "checked_on": "2026-11-16"
+          "label": "Setup guide",
+          "url": "https://www.openirl.net/setup/",
+          "source": "https://www.openirl.net/setup/",
+          "checked_on": "2026-12-06"
         }
       ],
       "tags": [],
       "words": [
+        "srt",
         "srtla",
         "relay"
       ],
-      "checked_on": "2026-11-15"
+      "checked_on": "2026-12-06"
     },
     {
       "id": "speedify",
@@ -1815,7 +1874,7 @@
       "open_source": true,
       "licence": "MIT OR Apache-2.0",
       "status": null,
-      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from the OpenIRL srtla-receiver under Bonding.",
+      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from OpenIRL Relay under Bonding.",
       "platforms": [
         "linux"
       ],
@@ -2865,6 +2924,117 @@
         }
       ],
       "checked_on": "2026-12-21"
+    },
+    {
+      "id": "streamer-tools-ingest",
+      "name": "Streamer Tools Ingest",
+      "kind": "relay",
+      "role": "relay",
+      "class": "bonding",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/ingest",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Hosted receiver for SRT, or SRTLA over several connections, that your own OBS plays the stream from. You choose the server location and can watch the bitrate live. Paid monthly.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "receiver"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "relay",
+        "srtla",
+        "bitrate"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/ingest",
+          "read_on": "2026-12-25",
+          "note": "Protocols, playback to OBS, choice of location, bitrate viewer, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Video passes through its servers"
+        }
+      ],
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": "streamer-tools-obs-remote",
+      "name": "Streamer Tools OBS Remote",
+      "kind": "app",
+      "role": "remote-control",
+      "class": "helper-app",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/remote",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Controls OBS from a browser on a phone or computer: switch scenes, watch the bitrate from one or more stats URLs, and share access with a link. The OBS WebSocket address and password you enter are stored with your account. Paid monthly.",
+      "platforms": [
+        "web"
+      ],
+      "part": [
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "scene",
+        "stats-url"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/remote",
+          "read_on": "2026-12-25",
+          "note": "Scene switching, several stats URLs, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/terms",
+          "read_on": "2026-12-25",
+          "note": "Share links"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Stored settings include the OBS WebSocket address and password"
+        }
+      ],
+      "checked_on": "2026-12-25"
     }
   ]
 }
