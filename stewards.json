@@ -24,6 +24,9 @@
     "standards/stream-session": {
       "maker": "irl-commons"
     },
+    "standards/srtla2": {
+      "maker": "irl-commons"
+    },
     "standards/irl-commons": {
       "maker": "irl-commons"
     }

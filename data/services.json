@@ -28,14 +28,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/dimadesu/bond-bunny/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/bond-bunny/issues"
         },
         {
           "label": "Developer Discord",
           "url": "https://discord.gg/2UzEkU2AJW",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/bond-bunny"
         }
       ],
@@ -45,7 +45,107 @@
         "srtla",
         "srt"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "brix",
+      "name": "Brix",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "0rb1ta",
+      "url": "https://github.com/0rb1ta/Brix",
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/app.brix/"
+        }
+      ],
+      "open_source": true,
+      "licence": "GPL-3.0",
+      "status": "beta",
+      "description": "An Android app for IRL streaming that bonds Wi-Fi and mobile data into one stream over SRTLA, and also sends plain SRT and RTMP. It has scenes, donation overlays, and a chat view only the streamer sees. Bonding needs your own SRTLA receiver, and the maker has tested it on one phone, a Samsung S21.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/0rb1ta/Brix/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/0rb1ta/Brix/issues"
+        },
+        {
+          "label": "GitHub discussions",
+          "url": "https://github.com/0rb1ta/Brix/discussions",
+          "kind": "forum",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/0rb1ta/Brix/discussions"
+        },
+        {
+          "label": "README and setup",
+          "url": "https://github.com/0rb1ta/Brix#readme",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/0rb1ta/Brix#readme"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "bonding",
+        "srtla",
+        "srt",
+        "adaptive-bitrate",
+        "scene"
+      ],
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "easy-irl",
+      "name": "Easy IRL",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "Vectorsoft",
+      "url": "https://www.beytekin.net/project/easyirl/",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/easy-irl-live-stream/id6758772858"
+        }
+      ],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "An iPhone app that streams to Kick and Twitch, with a chat overlay, adaptive bitrate and a screen lock against accidental taps. 1080p, 60 fps, custom RTMP addresses and streaming on after you leave the app need a subscription.",
+      "platforms": [
+        "ios"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Easy IRL support (Turkish)",
+          "url": "https://www.beytekin.net/project/easyirl/pages/support.html",
+          "kind": "help",
+          "checked_on": "2026-12-27",
+          "source": "https://www.beytekin.net/project/easyirl/"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "adaptive-bitrate"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-cast",
@@ -74,14 +174,14 @@
           "label": "IRL+ Discord",
           "url": "https://discord.gg/GCrKZNj5VA",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.irlplus.uk/cast/"
         },
         {
           "label": "IRL+ contact",
           "url": "https://www.irlplus.uk/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.irlplus.uk/"
         }
       ],
@@ -93,7 +193,7 @@
         "srt",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-chat",
@@ -153,7 +253,7 @@
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "Android app for IRL streaming, with SRTLA bonding and a free bonding service.",
+      "description": "Android app for IRL streaming with SRTLA bonding. IRL Pro lists a free bonding service, with no usage limits shown on the product page.",
       "platforms": [
         "android"
       ],
@@ -175,7 +275,7 @@
         "bonding",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-11-21"
     },
     {
       "id": "larix-broadcaster",
@@ -204,22 +304,25 @@
           "label": "Larix help",
           "url": "https://softvelum.com/mobile/help/",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://softvelum.com/mobile/help/"
         },
         {
           "label": "Larix docs",
           "url": "https://softvelum.com/larix/docs/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://softvelum.com/larix/docs/"
         }
       ],
-      "tags": [],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
       "words": [
         "srt"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "lifestreamer",
@@ -248,14 +351,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/dimadesu/LifeStreamer/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/LifeStreamer/issues"
         },
         {
           "label": "Developer Discord",
           "url": "https://discord.gg/2UzEkU2AJW",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/LifeStreamer"
         }
       ],
@@ -268,6 +371,60 @@
         "local-ingest"
       ],
       "checked_on": "2026-11-14"
+    },
+    {
+      "id": "lols-irl",
+      "name": "LOLS IRL",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "LOLS",
+      "url": "https://irl.lols.gg/",
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=gg.lols.irl"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "Android app for streamers who go live on the move. It bonds Wi-Fi and cellular with SRTLA, also sends over SRT, RTMP and RTMPS, films with the front and rear cameras at once, draws scenes, overlays and Twitch, Kick and YouTube chat into the video, and uses its maker's hosted bonding relays, which have a monthly allowance, or a self-hosted receiver.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "LOLS IRL Discord",
+          "url": "https://irl.lols.gg/discord",
+          "kind": "discord",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        },
+        {
+          "label": "LOLS IRL FAQ",
+          "url": "https://irl.lols.gg/faq",
+          "kind": "help",
+          "checked_on": "2026-11-30",
+          "source": "https://irl.lols.gg/"
+        }
+      ],
+      "tags": [
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla",
+        "srt",
+        "adaptive-bitrate",
+        "scene"
+      ],
+      "checked_on": "2026-11-30"
     },
     {
       "id": "mediasrvr",
@@ -338,9 +495,10 @@
       "open_source": true,
       "licence": "MIT",
       "status": null,
-      "description": "A free, open-source iPhone app for IRL streaming, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
+      "description": "A free, open-source app for IRL streaming on iPhone, iPad and Mac, with SRTLA and RIST bonding. It can film with several of the phone's cameras at once as picture-in-picture. You can also add streams from other phones and cameras to a scene through its ingests (RTMP, SRT(LA), RIST and WHIP servers). Mobcam makes the phone a low-latency webcam over USB, for example as a camera in OBS. On iPad it works with UVC (USB-C) cameras. Its OBS remote control changes scenes, starts and stops the stream and mutes inputs.",
       "platforms": [
-        "ios"
+        "ios",
+        "macos"
       ],
       "part": [
         "sender",
@@ -352,14 +510,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/eerimoq/moblin/issues",
           "kind": "github",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin/issues"
         },
         {
           "label": "Moblin Discord",
           "url": "https://discord.moblin.app",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin#readme"
         }
       ],
@@ -374,7 +532,7 @@
         "adaptive-bitrate",
         "scene"
       ],
-      "checked_on": "2026-11-16"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "moblink",
@@ -429,6 +587,54 @@
       "checked_on": "2026-11-21"
     },
     {
+      "id": "moblink-rust",
+      "name": "moblink-rust",
+      "kind": "app",
+      "role": "extra-connections",
+      "class": "connections",
+      "hosting": null,
+      "maker": "datagutt",
+      "url": "https://github.com/datagutt/moblink-rust",
+      "links": [],
+      "open_source": true,
+      "licence": "MIT",
+      "status": null,
+      "description": "Command-line programs for Linux that do Moblink's job on other devices. One adds a device's internet connection to a stream as an extra SRTLA link, and a service version does that for every network on a router. Another runs on the encoder and has an installer for BELABOX.",
+      "platforms": [
+        "linux"
+      ],
+      "part": [
+        "connections"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/datagutt/moblink-rust/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/datagutt/moblink-rust/issues"
+        },
+        {
+          "label": "README and setup",
+          "url": "https://github.com/datagutt/moblink-rust#readme",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/datagutt/moblink-rust#readme"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "bonding",
+        "srtla"
+      ],
+      "port_of": {
+        "service": "moblink",
+        "state": "diverged"
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
       "id": "obs-blade",
       "name": "OBS Blade",
       "kind": "app",
@@ -460,14 +666,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/Kounex/obs_blade/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/Kounex/obs_blade/issues"
         },
         {
           "label": "GitHub discussions",
           "url": "https://github.com/Kounex/obs_blade/discussions",
           "kind": "forum",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/Kounex/obs_blade/discussions"
         }
       ],
@@ -477,7 +683,131 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "pocketchat",
+      "name": "pocketChat",
+      "kind": "app",
+      "role": "chat-overlays",
+      "class": "helper-app",
+      "hosting": null,
+      "maker": "romestylez",
+      "url": "https://pocketchat.romestylez.dev/",
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=dev.romestylez.pocketchat"
+        },
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/de/app/pocketchat/id6760356504"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/romestylez/pocketChat"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "A phone app that puts Twitch, Kick and YouTube chat and events in one feed, with replies, moderation and text-to-speech. It also switches scenes and starts the stream in OBS, shows live figures from a BELABOX or SRT server, and controls Moblin over the local network. A browser version exists too.",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "part": [
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "romestylez Discord",
+          "url": "https://discord.gg/h89JeFHm6n",
+          "kind": "discord",
+          "checked_on": "2026-12-27",
+          "source": "https://pocketchat.romestylez.dev/"
+        },
+        {
+          "label": "pocketChat knowledge base",
+          "url": "https://pocketchat.romestylez.dev/kb/",
+          "kind": "help",
+          "checked_on": "2026-12-27",
+          "source": "https://pocketchat.romestylez.dev/"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "scene",
+        "stats-url"
+      ],
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "pocketsrt",
+      "name": "pocketSRT",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "romestylez",
+      "url": "https://pocketsrt.romestylez.dev/",
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=dev.romestylez.pocketsrt"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/romestylez/pocketSRT"
+        },
+        {
+          "label": "pocketBond",
+          "url": "https://github.com/romestylez/pocketBond"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "An Android app that takes the phone's camera, or RTMP from an action camera or OBS, and sends it on over SRT, SRTLA or RIST. It can show two sources as picture-in-picture and swap them live, and bonds mobile data, Wi-Fi and Ethernet. Its helper app pocketBond adds the mobile data of other Android phones.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender",
+        "camera"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "romestylez Discord",
+          "url": "https://discord.gg/h89JeFHm6n",
+          "kind": "discord",
+          "checked_on": "2026-12-27",
+          "source": "https://pocketsrt.romestylez.dev/"
+        },
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/romestylez/pocketSRT/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/romestylez/pocketSRT/issues"
+        }
+      ],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla",
+        "srt",
+        "adaptive-bitrate"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "realtimeirl",
@@ -512,12 +842,121 @@
           "label": "RealtimeIRL Discord",
           "url": "https://discord.gg/UKHJMQs74u",
           "source": "https://rtirl.com/",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
       "words": [],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "streamlabs-mobile",
+      "name": "Streamlabs Mobile",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "Streamlabs",
+      "url": "https://streamlabs.com/mobile-app",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/streamlabs-irl-live-streaming/id1294578643"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.streamlabs"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "A phone app that streams the camera or a mobile game to Twitch, YouTube, Kick and other platforms, with scenes, alerts and chat. Its paid Ultra plan adds streaming to several platforms at once, bonding of Wi-Fi and mobile data (Network Boost), and a stream that stays up when the connection drops.",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamlabs Discord",
+          "url": "https://discord.com/invite/stream",
+          "kind": "discord",
+          "checked_on": "2026-12-27",
+          "source": "https://streamlabs.com/mobile-app"
+        },
+        {
+          "label": "Streamlabs help",
+          "url": "https://streamlabs.com/content-hub/support",
+          "kind": "help",
+          "checked_on": "2026-12-27",
+          "source": "https://streamlabs.com/mobile-app"
+        }
+      ],
+      "tags": [
+        "camera-in"
+      ],
+      "words": [
+        "bonding",
+        "drop-protection",
+        "scene"
+      ],
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "swae",
+      "name": "Swae",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "Suhail Saqan",
+      "url": "https://swae.live/",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/swae-pro-irl-live-streaming/id6741397463"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/suhailsaqan/swae"
+        }
+      ],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "An iPhone app that streams to several platforms at once over RTMP, SRT or RIST, with scenes, chat and alerts drawn into the picture. It takes video from GoPro and DJI cameras, Meta glasses and other cameras that send RTMP. Its optional paid Swae Relay bonds Wi-Fi and mobile data and shows viewers a waiting screen when the signal drops.",
+      "platforms": [
+        "ios"
+      ],
+      "part": [
+        "sender",
+        "camera"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Swae support",
+          "url": "https://swae.live/support",
+          "kind": "help",
+          "checked_on": "2026-12-27",
+          "source": "https://swae.live/support"
+        }
+      ],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla",
+        "drop-protection",
+        "scene"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "tvu-go",
@@ -527,12 +966,12 @@
       "class": "phone-app",
       "hosting": null,
       "maker": "TVU Networks",
-      "url": "https://tvugo.app/",
+      "url": "https://www.tvunetworks.com/creators/tvugo/",
       "links": [],
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "One phone app combining cellular, Wi-Fi and tethered phones, by subscription.",
+      "description": "A phone app that bonds cellular, Wi-Fi and tethered phones, by subscription. It films with the front and rear cameras at once or takes an external camera, and plays a backup clip when the connection drops.",
       "platforms": [
         "android",
         "ios"
@@ -547,29 +986,91 @@
           "label": "TVU support contact",
           "url": "https://www.tvunetworks.com/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://www.tvunetworks.com/contact-us/"
         },
         {
           "label": "TVU Go Discord",
           "url": "https://discord.com/invite/NYemJf98A5",
           "kind": "discord",
-          "checked_on": "2026-11-16",
-          "source": "https://tvugo.app/"
+          "checked_on": "2026-12-27",
+          "source": "https://www.tvunetworks.com/creators/tvugo/"
         },
         {
           "label": "TVU Go guide",
-          "url": "https://tvugo.app/guide",
+          "url": "https://www.tvunetworks.com/creators/guides/how-to-use-tvu-go/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
-          "source": "https://tvugo.app/"
+          "checked_on": "2026-12-27",
+          "source": "https://www.tvunetworks.com/creators/tvugo/"
         }
       ],
-      "tags": [],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
       "words": [
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "vivid",
+      "name": "Vivid",
+      "kind": "app",
+      "role": "streaming-app",
+      "class": "phone-app",
+      "hosting": null,
+      "maker": "thoser666",
+      "url": "https://github.com/thoser666/Vivid",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://thoser666.github.io/Vivid/"
+        }
+      ],
+      "open_source": true,
+      "licence": "MIT",
+      "status": "beta",
+      "description": "An open-source Android app for IRL streaming over RTMP, RTMPS and SRT, with scenes, a chat overlay and remote control of OBS. It is written from scratch with the aim of matching Moblin's features; bonding is planned but not in it yet. Installed from GitHub or the maker's own F-Droid repository, not from Google Play.",
+      "platforms": [
+        "android"
+      ],
+      "part": [
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/thoser666/Vivid/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/thoser666/Vivid/issues"
+        },
+        {
+          "label": "GitHub discussions",
+          "url": "https://github.com/thoser666/Vivid/discussions",
+          "kind": "forum",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/thoser666/Vivid/discussions"
+        },
+        {
+          "label": "Vivid user guide",
+          "url": "https://github.com/thoser666/Vivid/blob/develop/docs/user-guide.en.md",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/thoser666/Vivid#readme"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "srt",
+        "scene",
+        "adaptive-bitrate"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "belabox-cloud",
@@ -628,12 +1129,13 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "A free service with drop protection and connection bonding.",
+      "description": "A free service with connection bonding and drop protection that sends your stream on to two platforms at once, or six on the paid plan.",
       "platforms": [
         "service"
       ],
       "part": [
-        "receiver"
+        "receiver",
+        "platform"
       ],
       "covers": [],
       "support": [
@@ -641,8 +1143,8 @@
           "kind": "discord",
           "label": "doink! Discord",
           "url": "https://discord.gg/ujuMmTZASf",
-          "source": "https://everything.doink.tv/socials",
-          "checked_on": "2026-11-16"
+          "source": "https://doink.tv/socials",
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -650,7 +1152,64 @@
         "bonding",
         "drop-protection"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "go-irl",
+      "name": "go-irl",
+      "kind": "relay",
+      "role": "relay",
+      "class": "bonding",
+      "hosting": "self",
+      "maker": "e04",
+      "url": "https://github.com/e04/go-irl",
+      "links": [
+        {
+          "label": "go-srtla, the receiver on its own",
+          "url": "https://github.com/e04/go-srtla"
+        }
+      ],
+      "open_source": true,
+      "licence": "AGPL-3.0",
+      "status": null,
+      "description": "An SRTLA receiver you run yourself on Windows, macOS or Linux, on the OBS computer or on a rented server. A browser source shows the connection's live figures in OBS and switches to an offline scene when too many packets are lost, then back again.",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "part": [
+        "receiver",
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/e04/go-irl/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/e04/go-irl/issues"
+        },
+        {
+          "label": "README and setup",
+          "url": "https://github.com/e04/go-irl#readme",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/e04/go-irl#readme"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "srtla",
+        "relay",
+        "scene",
+        "packet-loss",
+        "browser-source"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-bond",
@@ -768,14 +1327,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/bluenviron/mediamtx/issues",
           "kind": "github",
-          "checked_on": "2026-11-20",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/bluenviron/mediamtx/issues"
         },
         {
           "label": "GitHub discussions",
           "url": "https://github.com/bluenviron/mediamtx/discussions",
           "kind": "forum",
-          "checked_on": "2026-11-20",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/bluenviron/mediamtx/discussions"
         }
       ],
@@ -784,11 +1343,11 @@
         "srt",
         "relay"
       ],
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "openirl-srtla-receiver",
-      "name": "OpenIRL srtla-receiver",
+      "name": "OpenIRL Relay",
       "kind": "relay",
       "role": "relay",
       "class": "bonding",
@@ -798,13 +1357,17 @@
       "links": [
         {
           "label": "GitHub",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "url": "https://github.com/OpenIRL/openirl-relay"
+        },
+        {
+          "label": "OpenIRL Console on GitHub",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
-      "open_source": true,
-      "licence": "GPL-3.0",
+      "open_source": false,
+      "licence": "PolyForm Perimeter 1.0.1 (source-available); the licence-check files are under the Elastic License 2.0",
       "status": null,
-      "description": "A self-hosted SRTLA receiver, the core of the OpenIRL toolkit: several streams with their own publish and play keys, set up in the browser, with a stats endpoint per stream that NOALBS supports. A different project from Halveknots' OpenIRL under Production.",
+      "description": "A self-hosted receiver that takes SRTLA and SRT in and serves SRT out to OBS. Each stream has its own publish and play keys, managed in OpenIRL Console in the browser, and a stats address that NOALBS 2.14 or newer reads. Version 2 replaces the earlier srtla-receiver stack. Plugins that need a licence key add RTMP, RIST and webhooks. A different project from Halveknots' OpenIRL under Production.",
       "platforms": [
         "linux"
       ],
@@ -815,25 +1378,26 @@
       "support": [
         {
           "label": "GitHub issues",
-          "url": "https://github.com/OpenIRL/srtla-receiver/issues",
+          "url": "https://github.com/OpenIRL/openirl-relay/issues",
           "kind": "github",
-          "checked_on": "2026-11-15",
-          "source": "https://github.com/OpenIRL/srtla-receiver/issues"
+          "checked_on": "2026-12-06",
+          "source": "https://www.openirl.net/setup/"
         },
         {
           "kind": "docs",
-          "label": "README and setup",
-          "url": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "source": "https://github.com/OpenIRL/srtla-receiver#readme",
-          "checked_on": "2026-11-16"
+          "label": "Setup guide",
+          "url": "https://www.openirl.net/setup/",
+          "source": "https://www.openirl.net/setup/",
+          "checked_on": "2026-12-06"
         }
       ],
       "tags": [],
       "words": [
+        "srt",
         "srtla",
         "relay"
       ],
-      "checked_on": "2026-11-15"
+      "checked_on": "2026-12-06"
     },
     {
       "id": "speedify",
@@ -865,7 +1429,7 @@
           "label": "Speedify support",
           "url": "https://speedify.com/support/",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://speedify.com/support/"
         }
       ],
@@ -873,7 +1437,7 @@
       "words": [
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "srt-protocol",
@@ -972,6 +1536,58 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "srtla-send",
+      "name": "srtla_send",
+      "kind": "relay",
+      "role": "relay",
+      "class": "building-block",
+      "hosting": null,
+      "maker": "irlserver",
+      "url": "https://github.com/irlserver/srtla_send",
+      "links": [],
+      "open_source": true,
+      "licence": "MIT",
+      "status": null,
+      "description": "The sending side of SRTLA bonding, rewritten in Rust: it spreads one SRT stream over several modems or networks. A classic mode works like BELABOX's original sender; the default mode favours the better links. Its README calls it experimental.",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "part": [
+        "connections",
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/irlserver/srtla_send/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/irlserver/srtla_send/issues"
+        },
+        {
+          "label": "README and setup",
+          "url": "https://github.com/irlserver/srtla_send#readme",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/irlserver/srtla_send#readme"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "srtla",
+        "bonding",
+        "srt"
+      ],
+      "port_of": {
+        "service": "srtla",
+        "state": "diverged"
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
       "id": "belabox",
       "name": "BELABOX",
       "kind": "hardware",
@@ -1044,10 +1660,10 @@
           "url": "https://github.com/CERALIVE"
         }
       ],
-      "open_source": null,
-      "licence": null,
+      "open_source": true,
+      "licence": "GPL-3.0-or-later (streaming engine and control panel); the other parts have their own licences",
       "status": "pre-release",
-      "description": "\"a live-streaming system you build yourself\", built on open source. Its control panel, bonding sender and receivers are public on GitHub; the streaming engine on the device isn't.",
+      "description": "\"a live-streaming system you build yourself\", from open-source software and a small board such as the ROCK 5B+ or Orange Pi 5+. The streaming engine, control panel, bonding sender, receivers and image builder are public on GitHub.",
       "platforms": [
         "hardware"
       ],
@@ -1060,14 +1676,14 @@
           "label": "CeraLive docs",
           "url": "https://docs.ceralive.tv/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.ceralive.tv/"
         },
         {
           "label": "CeraLive Discord",
           "url": "https://discord.gg/Q2bvU49yx2",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://ceralive.tv/"
         }
       ],
@@ -1076,7 +1692,7 @@
         "backpack",
         "encoder"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "dejero-engo",
@@ -1229,7 +1845,7 @@
           "label": "IRLbox docs",
           "url": "https://irlbox.com/#/docs/README",
           "source": "https://irlbox.com/docs/README.md",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -1237,7 +1853,56 @@
         "encoder",
         "backpack"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "irl4you-box",
+      "name": "IRL4YOU Box",
+      "kind": "hardware",
+      "role": "hardware",
+      "class": "hardware",
+      "hosting": null,
+      "maker": "IRL4YOU",
+      "url": "https://github.com/IRL4YOU/IRL4YOU-BOX",
+      "links": [],
+      "open_source": false,
+      "licence": "CC BY-ND 4.0 (own code; changes only with the makers' permission)",
+      "status": "alpha",
+      "description": "A system image that turns an Orange Pi 5 Plus or ROCK 5B+ into a streaming encoder. It takes HDMI, USB and DJI cameras, phones, and RTMP or SRT streams, mixes them as picture-in-picture and sends over several networks with SRTLA. A different project from IRL4YOU PIP, the add-on for a BELABOX.",
+      "platforms": [
+        "hardware"
+      ],
+      "part": [
+        "sender",
+        "camera"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/IRL4YOU/IRL4YOU-BOX/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/IRL4YOU/IRL4YOU-BOX/issues"
+        },
+        {
+          "label": "README (German and English)",
+          "url": "https://github.com/IRL4YOU/IRL4YOU-BOX#readme",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/IRL4YOU/IRL4YOU-BOX#readme"
+        }
+      ],
+      "tags": [
+        "multi-camera"
+      ],
+      "words": [
+        "encoder",
+        "backpack",
+        "bonding",
+        "srtla"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "liveu-solo",
@@ -1378,7 +2043,7 @@
       "class": "hardware",
       "hosting": null,
       "maker": "TVU Networks",
-      "url": "https://www.tvunetworks.com/products/tvu-one/",
+      "url": "https://www.tvunetworks.com/products/one-4k-live-video-encoder/",
       "links": [],
       "open_source": null,
       "licence": null,
@@ -1394,17 +2059,10 @@
       "covers": [],
       "support": [
         {
-          "label": "TVU community",
-          "url": "https://community.tvunetworks.com/",
-          "kind": "forum",
-          "checked_on": "2026-11-14",
-          "source": "https://community.tvunetworks.com/"
-        },
-        {
           "label": "TVU support contact",
           "url": "https://www.tvunetworks.com/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://www.tvunetworks.com/contact-us/"
         }
       ],
@@ -1413,7 +2071,7 @@
         "bonding",
         "encoder"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "unlimitedirl",
@@ -1483,7 +2141,7 @@
           "label": "YoloLiv Discord",
           "url": "https://discord.gg/UtdFmhS3J5",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.yololiv.com/yoloboxUltra"
         }
       ],
@@ -1494,7 +2152,7 @@
         "encoder",
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-video-mixer",
@@ -1522,7 +2180,7 @@
           "label": "IRL+ Discord",
           "url": "https://discord.gg/GCrKZNj5VA",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://video-mixer.irlplus.uk/"
         }
       ],
@@ -1532,7 +2190,70 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "irl4you-pip",
+      "name": "IRL4YOU PIP",
+      "kind": "production",
+      "role": "production",
+      "class": "parts",
+      "hosting": null,
+      "maker": "IRL4YOU",
+      "url": "https://irl4you.de/en/irl4you-box.html",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/IRL4YOU/irl4you-pip"
+        },
+        {
+          "label": "Version for the Jetson Nano 2GB",
+          "url": "https://github.com/IRL4YOU/irl4you-jetson-2gb-pip"
+        }
+      ],
+      "open_source": true,
+      "licence": "MIT (srtla AGPL-3.0, belacoder GPL-3.0, Bluetooth sources GPL-2.0; the optional blurring module has its own non-commercial licence)",
+      "status": null,
+      "description": "An add-on for a BELABOX on a ROCK 5B+ or Orange Pi 5 Plus that mixes up to four cameras into one picture and sends it over several networks, with its own page in the browser. The website calls it IRL4YOU BOX; the system image called IRL4YOU Box is a different project. Not made by BELABOX.",
+      "platforms": [
+        "hardware"
+      ],
+      "part": [
+        "camera",
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "IRL4YOU Discord",
+          "url": "https://discord.gg/nrBCEarMup",
+          "kind": "discord",
+          "checked_on": "2026-12-27",
+          "source": "https://irl4you.de/en/irl4you-box.html"
+        },
+        {
+          "label": "Installation guide",
+          "url": "https://irl4you.de/en/irl4you-box-installieren.html",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://irl4you.de/en/irl4you-box.html"
+        },
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/IRL4YOU/irl4you-pip/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/IRL4YOU/irl4you-pip/issues"
+        }
+      ],
+      "tags": [
+        "multi-camera"
+      ],
+      "words": [
+        "bonding",
+        "srtla"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlhosting",
@@ -1571,14 +2292,14 @@
           "label": "IRLhosting Discord",
           "url": "https://discord.gg/IRltools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/"
         },
         {
           "label": "IRLhosting guides",
           "url": "https://irlhosting.com/guides/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/"
         }
       ],
@@ -1590,7 +2311,7 @@
         "drop-protection",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irltoolkit",
@@ -1605,12 +2326,16 @@
         {
           "label": "knowledge base",
           "url": "https://kb.irltoolkit.com/"
+        },
+        {
+          "label": "pricing",
+          "url": "https://irltoolkit.com/pricing"
         }
       ],
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Cloud production with overlays and drop protection; several inputs on the bigger plan.",
+      "description": "Cloud production with overlays and drop protection, with more than one input on request on the Advanced plan ($179/month).",
       "platforms": [
         "service"
       ],
@@ -1643,7 +2368,63 @@
         "cloud-obs",
         "drop-protection"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-11-21"
+    },
+    {
+      "id": "loopy-srt-stats-monitor",
+      "name": "Loopy SRT Stats Monitor",
+      "kind": "production",
+      "role": "production",
+      "class": "production",
+      "hosting": null,
+      "maker": "loopy750",
+      "url": "https://github.com/loopy750/SRT-Stats-Monitor",
+      "links": [],
+      "open_source": true,
+      "licence": "GPL-3.0",
+      "status": null,
+      "description": "Switches OBS to a low-bitrate scene when the connection is weak and to a fallback scene when it is lost, then back again. It can watch one or two streams, over SRT or RIST. Last release in September 2024.",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "part": [
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/loopy750/SRT-Stats-Monitor/issues",
+          "kind": "github",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/loopy750/SRT-Stats-Monitor/issues"
+        },
+        {
+          "label": "Quick start guide",
+          "url": "https://github.com/loopy750/SRT-Stats-Monitor/blob/main/modifications/resources/quick_start_guide.md",
+          "kind": "docs",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/loopy750/SRT-Stats-Monitor/releases/latest"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://github.com/loopy750/SRT-Stats-Monitor/blob/main/modifications/resources/faq.md",
+          "kind": "help",
+          "checked_on": "2026-12-27",
+          "source": "https://github.com/loopy750/SRT-Stats-Monitor/releases/latest"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "brb",
+        "scene",
+        "srt"
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "noalbs-tool",
@@ -1673,21 +2454,21 @@
           "label": "GitHub issues",
           "url": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/issues"
         },
         {
           "label": "NOALBS Discord",
           "url": "https://discord.gg/efWu5HWM2u",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching"
         },
         {
-          "label": "NOALBS docs",
-          "url": "https://docs.noalbs.com",
+          "label": "NOALBS README",
+          "url": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching#readme",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching"
         }
       ],
@@ -1699,7 +2480,15 @@
         "brb",
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "wrappers": [
+        {
+          "label": "Static Linux builds",
+          "maker": "AlexanderWagnerDev",
+          "url": "https://github.com/AlexanderWagnerDev/noalbs-linux",
+          "checked_on": "2026-12-27"
+        }
+      ],
+      "checked_on": "2026-12-27"
     },
     {
       "id": "obs-irl-source",
@@ -1729,7 +2518,7 @@
           "label": "GitHub issues",
           "url": "https://github.com/irlserver/obs-irl-source/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/irlserver/obs-irl-source/issues"
         },
         {
@@ -1737,7 +2526,7 @@
           "label": "README and setup",
           "url": "https://github.com/irlserver/obs-irl-source#readme",
           "source": "https://github.com/irlserver/obs-irl-source#readme",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -1745,7 +2534,7 @@
         "srt",
         "relay"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "obs-studio",
@@ -1775,21 +2564,21 @@
           "label": "OBS help",
           "url": "https://obsproject.com/help",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/help"
         },
         {
           "label": "OBS forum",
           "url": "https://obsproject.com/forum/",
           "kind": "forum",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/forum/"
         },
         {
           "label": "OBS Discord",
           "url": "https://discord.gg/obsproject",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/"
         }
       ],
@@ -1800,7 +2589,7 @@
         "scene",
         "browser-source"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "openirl-halveknots",
@@ -1815,7 +2604,7 @@
       "open_source": true,
       "licence": "MIT OR Apache-2.0",
       "status": null,
-      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from the OpenIRL srtla-receiver under Bonding.",
+      "description": "\"Local-first Rust control plane for IRL streaming\": OBS automation, ingest, fallback and self-hosted relay workflows. A different project from OpenIRL Relay under Bonding.",
       "platforms": [
         "linux"
       ],
@@ -2025,13 +2814,13 @@
           "label": "Moblin Discord",
           "url": "https://discord.moblin.app",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin#readme"
         }
       ],
       "tags": [],
       "words": [],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlwhatever",
@@ -2045,8 +2834,8 @@
       "links": [],
       "open_source": null,
       "licence": null,
-      "status": "open beta",
-      "description": "An all-in-one Android app for streaming IRL from one phone. It has phone and USB cameras, scenes with picture-in-picture, and SRTLA, RIST and SRT with adaptive bitrate. It can use spare phones as extra connections through Moblink. It also has Twitch and Kick chat with text-to-speech, overlays and alerts, OBS scene switching and a browser remote. Licence not stated.",
+      "status": "open testing",
+      "description": "An all-in-one Android app for streaming IRL from one phone. It takes the phone's cameras, DJI, USB and RTMP cameras, shows two of them as picture-in-picture or side by side, and sends over SRTLA, RIST, SRT or RTMP with adaptive bitrate. It can use spare phones as extra connections through Moblink. It also has scenes, overlays, Twitch, Kick and YouTube chat that can be read aloud, and a browser remote for moderators. Licence not stated.",
       "platforms": [
         "android"
       ],
@@ -2060,14 +2849,13 @@
           "label": "IRLtools Discord",
           "url": "https://discord.gg/IRLtools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlwhatever.com/"
         }
       ],
       "tags": [
         "camera-in",
-        "multi-camera",
-        "scene-control"
+        "multi-camera"
       ],
       "words": [
         "bonding",
@@ -2076,7 +2864,7 @@
         "adaptive-bitrate",
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlrelays",
@@ -2148,14 +2936,14 @@
           "label": "IRLhosting Discord",
           "url": "https://discord.gg/IRltools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/plans/simplestreamer/"
         },
         {
           "label": "IRLhosting guides",
           "url": "https://irlhosting.com/guides/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/plans/simplestreamer/"
         }
       ],
@@ -2165,7 +2953,7 @@
         "ingest-and-output",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "nodrop",
@@ -2230,7 +3018,7 @@
       "open_source": true,
       "licence": "AGPL-3.0",
       "status": null,
-      "description": "The hosted NOALBS: reads your receiver's stats URL and switches OBS through one browser source, with a phone dashboard and chat commands. Paid plans; can also be self-hosted.",
+      "description": "The hosted NOALBS: reads your receiver's stats URL and switches OBS through one browser source, with a phone dashboard and chat commands. Free plan and a paid Pro plan; can also be self-hosted.",
       "platforms": [
         "service"
       ],
@@ -2243,21 +3031,21 @@
           "label": "NOALBS Cloud docs",
           "url": "https://docs.noalbs.com/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.noalbs.com/"
         },
         {
           "label": "GitHub issues",
           "url": "https://github.com/NOALBS/noalbs-cloud/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/noalbs-cloud/issues"
         },
         {
           "label": "NOALBS Discord",
           "url": "https://discord.gg/efWu5HWM2u",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://noalbs.com/"
         }
       ],
@@ -2271,7 +3059,7 @@
         "fix-feed",
         "brb"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "smooth-media-source",
@@ -2285,8 +3073,8 @@
       "links": [],
       "open_source": true,
       "licence": "GPL-2.0",
-      "status": "beta",
-      "description": "An OBS source for remote RTMP, SRT and RIST feeds that rebuilds its audio buffer after a dropout and reconnects when the feed drops. Windows, OBS 32.0 to 32.2.",
+      "status": null,
+      "description": "An OBS source for remote SRT, RTMP and RIST feeds. It keeps audio and video in sync, adjusts its buffer to the connection, catches up after a lag spike and reconnects when the feed drops. 64-bit Windows, OBS 32 or newer.",
       "platforms": [
         "windows"
       ],
@@ -2299,14 +3087,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/sniffingpickles/obs-smooth-media/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/sniffingpickles/obs-smooth-media/issues"
         },
         {
           "label": "IRLtools Discord",
           "url": "https://discord.gg/IRLtools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/sniffingpickles/obs-smooth-media"
         }
       ],
@@ -2315,7 +3103,7 @@
         "relay",
         "fix-feed"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "moo-rist-receiver",
@@ -2396,21 +3184,21 @@
           "label": "GitHub issues",
           "url": "https://github.com/OpenRTMP/librtmp2-server/issues",
           "kind": "github",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/OpenRTMP/librtmp2-server/issues"
         },
         {
           "label": "OpenRTMP docs",
           "url": "https://openrtmp.org/docs/",
           "kind": "docs",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://openrtmp.org/"
         },
         {
           "label": "OpenRTMP discussions",
           "url": "https://github.com/OpenRTMP/community/discussions",
           "kind": "forum",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://openrtmp.org/"
         }
       ],
@@ -2419,7 +3207,7 @@
         "relay",
         "stats-url"
       ],
-      "checked_on": "2026-12-21"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "vdo-ninja",
@@ -2456,21 +3244,21 @@
           "label": "VDO.Ninja docs",
           "url": "https://docs.vdo.ninja/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.vdo.ninja/"
         },
         {
           "label": "GitHub issues",
           "url": "https://github.com/steveseguin/vdo.ninja/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/steveseguin/vdo.ninja/issues"
         },
         {
           "label": "VDO.Ninja Discord",
           "url": "https://discord.vdo.ninja",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://vdo.ninja/"
         }
       ],
@@ -2480,7 +3268,7 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "belabot",
@@ -2722,7 +3510,7 @@
       "open_source": true,
       "licence": "MIT (Open Live and Studio); MIT OR Apache-2.0 (Strom)",
       "status": null,
-      "description": "Browser-controlled vision and audio mixing with a multiviewer. Takes up to 16 SRT, EFP or WebRTC sources, with SRT and WebRTC (WHEP) output; free software to self-host on Kubernetes, or managed on Open Source Cloud plans.",
+      "description": "Browser-controlled vision and audio mixing with a multiviewer. Takes up to 16 SRT, EFP or WebRTC sources and sends the programme out over SRT, RTMP or WebRTC (WHEP); free software to self-host on Kubernetes, or managed on Liivo Cloud plans (formerly Open Source Cloud).",
       "platforms": [
         "web"
       ],
@@ -2735,14 +3523,14 @@
           "label": "Setup guide",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://openlive.apps.osaas.io/"
         },
         {
           "label": "Studio user guide",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://openlive.apps.osaas.io/"
         }
       ],
@@ -2750,55 +3538,61 @@
       "words": [
         "srt"
       ],
-      "checked_on": "2026-11-16",
+      "checked_on": "2026-12-27",
       "sources": [
         {
           "kind": "public primary",
           "url": "https://openlive.apps.osaas.io/",
-          "read_on": "2026-11-16",
-          "note": "Lists browser controls, up to 16 SRT, EFP and WebRTC inputs, SRT/WebRTC output and WHEP egress; free self-hosting on Kubernetes and managed OSC plans. Release stage unknown."
+          "read_on": "2026-12-27",
+          "note": "Lists browser controls, up to 16 SRT, EFP and WebRTC inputs and programme output over SRT or WebRTC; free self-hosting on Kubernetes and managed Liivo Cloud plans. Release stage unknown."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/open-live/blob/main/LICENSE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence for the API server."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/open-live-studio/blob/main/LICENSE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence for the studio."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/Cargo.toml",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "Strom declares MIT OR Apache-2.0; both licence files are present in the repository."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/LICENSE-MIT",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence option for Strom."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/LICENSE-APACHE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "Apache-2.0 licence option for Strom."
         },
         {
           "kind": "public primary",
+          "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup",
+          "read_on": "2026-12-27",
+          "note": "Says that Liivo Cloud is the new name of Open Source Cloud (OSC), and covers managed and self-hosted setup."
+        },
+        {
+          "kind": "public primary",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio",
-          "read_on": "2026-11-16",
-          "note": "Documents MPEG-TS/SRT and EFP/SRT inputs and outputs, WHIP WebRTC ingest and automatic WHEP programme monitoring."
+          "read_on": "2026-12-27",
+          "note": "Documents MPEG-TS/SRT and EFP/SRT inputs and outputs, RTMP and recording outputs, WHIP WebRTC ingest and automatic WHEP programme monitoring."
         },
         {
           "kind": "public primary",
           "url": "https://openlive.apps.osaas.io/#pricing",
-          "read_on": "2026-11-16",
-          "note": "Managed OSC plans include production hours. No prices copied into the catalogue; software self-hosting and managed hosting are separate options."
+          "read_on": "2026-12-27",
+          "note": "Managed Liivo Cloud plans include production hours. No prices copied into the catalogue; software self-hosting and managed hosting are separate options."
         }
       ]
     },
@@ -2815,7 +3609,7 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Free stream relays over SRT, SRTLA, RTMP and RTMPS, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
+      "description": "Free receivers for SRT, SRTLA, RTMP and RTMPS streams, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
       "platforms": [
         "service"
       ],
@@ -2865,6 +3659,117 @@
         }
       ],
       "checked_on": "2026-12-21"
+    },
+    {
+      "id": "streamer-tools-ingest",
+      "name": "Streamer Tools Ingest",
+      "kind": "relay",
+      "role": "relay",
+      "class": "bonding",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/ingest",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Hosted receiver for SRT, or SRTLA over several connections, that your own OBS plays the stream from. You choose the server location and can watch the bitrate live. Paid monthly.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "receiver"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "relay",
+        "srtla",
+        "bitrate"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/ingest",
+          "read_on": "2026-12-25",
+          "note": "Protocols, playback to OBS, choice of location, bitrate viewer, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Video passes through its servers"
+        }
+      ],
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": "streamer-tools-obs-remote",
+      "name": "Streamer Tools OBS Remote",
+      "kind": "app",
+      "role": "remote-control",
+      "class": "helper-app",
+      "hosting": "service",
+      "maker": "Streamer Tools",
+      "url": "https://streamertools.org/remote",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Controls OBS from a browser on a phone or computer: switch scenes, watch the bitrate from one or more stats URLs, and share access with a link. The OBS WebSocket address and password you enter are stored with your account. Paid monthly.",
+      "platforms": [
+        "web"
+      ],
+      "part": [
+        "obs"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Streamer Tools Discord",
+          "url": "https://streamertools.org/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-25",
+          "source": "https://streamertools.org/"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "scene",
+        "stats-url"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/remote",
+          "read_on": "2026-12-25",
+          "note": "Scene switching, several stats URLs, monthly plan"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/terms",
+          "read_on": "2026-12-25",
+          "note": "Share links"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://streamertools.org/privacy",
+          "read_on": "2026-12-25",
+          "note": "Stored settings include the OBS WebSocket address and password"
+        }
+      ],
+      "checked_on": "2026-12-25"
     }
   ]
 }
