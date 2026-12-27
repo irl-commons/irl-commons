@@ -199,7 +199,7 @@
     },
     {
       "id": "srtla",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "SRTLA (SRT link aggregation)",
       "group": "shared",
       "kind": "protocol",
@@ -234,6 +234,10 @@
           "url": "https://github.com/BELABOX/srtla"
         },
         {
+          "label": "SRTLA version 2, an independent draft by IRL Commons",
+          "url": "https://srtla2.irlcommons.org/"
+        },
+        {
           "label": "go-irl README",
           "url": "https://github.com/e04/go-irl"
         },
@@ -242,7 +246,7 @@
           "url": "https://github.com/OpenIRL/openirl-relay"
         }
       ],
-      "notes": "The reference code and its README describe it; there is no separate spec. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
+      "notes": "The reference code and its README describe it; BELABOX has no separate spec. IRL Commons publishes an independent draft description of version 2, with a comparison of implementations. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
       "transport": {
         "bonding": {
           "value": "built-in",
@@ -279,26 +283,30 @@
         },
         "licensing": {
           "value": "open-code",
-          "text": "AGPL-3.0 reference code from BELABOX; no separate spec.",
+          "text": "AGPL-3.0 reference code from BELABOX, which has no separate spec. An independent draft describes version 2.",
           "sources": [
             {
               "label": "BELABOX srtla README",
               "url": "https://github.com/BELABOX/srtla"
+            },
+            {
+              "label": "SRTLA version 2, an independent draft by IRL Commons",
+              "url": "https://srtla2.irlcommons.org/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -1408,7 +1416,7 @@
     },
     {
       "id": "irlwhatever-import",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "IRLwhatever import link",
       "group": "app-formats",
       "kind": "settings",
@@ -1416,8 +1424,8 @@
       "openness": "undocumented",
       "licence": null,
       "maker": "IRLwhatever",
-      "url": "https://irlhosting.com/tools/moblin-qr-code/",
-      "description": "An irlwhatever://import/ link carrying a stream's name, URL and SRT latency.",
+      "url": "https://irlwhatever.com/deeplink/",
+      "description": "An irlwhatever:// link or QR code that adds a stream destination to IRLwhatever: name, URL, SRT latency and passphrase.",
       "service_ids": [
         "irlwhatever",
         "irlhosting"
@@ -1425,11 +1433,15 @@
       "other_users": [],
       "sources": [
         {
+          "label": "IRLwhatever preset builder",
+          "url": "https://irlwhatever.com/deeplink/"
+        },
+        {
           "label": "IRLhosting setup QR code",
           "url": "https://irlhosting.com/tools/moblin-qr-code/"
         }
       ],
-      "notes": "No description from the maker was found; IRLhosting documents what its links carry."
+      "notes": "The maker's preset builder makes the links in the browser; it doesn't describe the format. Version 2 of the app imports connection details only."
     },
     {
       "id": "noalbs-config",
@@ -2367,8 +2379,34 @@
       "notes": "A v0 draft; field names can still change. No app writes or reads it yet."
     },
     {
+      "id": "srtla2",
+      "checked_on": "2026-12-27",
+      "name": "SRTLA version 2: description and tests",
+      "group": "steward-projects",
+      "kind": "data",
+      "status": "proposed",
+      "openness": "open",
+      "licence": "CC BY 4.0 (text); MIT (code)",
+      "maker": "IRL Commons",
+      "url": "https://srtla2.irlcommons.org/",
+      "description": "A description of SRTLA version 2 as current programs use it, a page comparing the implementations, and automated tests of senders and receivers.",
+      "service_ids": [],
+      "other_users": [],
+      "sources": [
+        {
+          "label": "srtla2 README",
+          "url": "https://github.com/irl-commons/srtla2"
+        },
+        {
+          "label": "srtla2-tests README",
+          "url": "https://github.com/irl-commons/srtla2-tests"
+        }
+      ],
+      "notes": "An individual draft, open for comments, with no formal standing in a standards body. SRTLA itself was created by the BELABOX project and has its own entry."
+    },
+    {
       "id": "irl-commons",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "irl-commons",
       "group": "steward-projects",
       "kind": "data",
@@ -2386,7 +2424,7 @@
           "url": "https://github.com/irl-commons/irl-commons"
         }
       ],
-      "notes": "A v0 catalogue. No outside users are named yet, and the npm package is not published."
+      "notes": "A v0 catalogue, published on npm as @irl-commons/data. No outside users are named yet."
     }
   ]
 }

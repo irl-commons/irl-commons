@@ -74,14 +74,14 @@
           "label": "IRL+ Discord",
           "url": "https://discord.gg/GCrKZNj5VA",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.irlplus.uk/cast/"
         },
         {
           "label": "IRL+ contact",
           "url": "https://www.irlplus.uk/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.irlplus.uk/"
         }
       ],
@@ -93,7 +93,7 @@
         "srt",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-chat",
@@ -582,12 +582,12 @@
       "class": "phone-app",
       "hosting": null,
       "maker": "TVU Networks",
-      "url": "https://tvugo.app/",
+      "url": "https://www.tvunetworks.com/creators/tvugo/",
       "links": [],
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "One phone app combining cellular, Wi-Fi and tethered phones, by subscription.",
+      "description": "A phone app that bonds cellular, Wi-Fi and tethered phones, by subscription. It films with the front and rear cameras at once or takes an external camera, and plays a backup clip when the connection drops.",
       "platforms": [
         "android",
         "ios"
@@ -602,29 +602,32 @@
           "label": "TVU support contact",
           "url": "https://www.tvunetworks.com/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://www.tvunetworks.com/contact-us/"
         },
         {
           "label": "TVU Go Discord",
           "url": "https://discord.com/invite/NYemJf98A5",
           "kind": "discord",
-          "checked_on": "2026-11-16",
-          "source": "https://tvugo.app/"
+          "checked_on": "2026-12-27",
+          "source": "https://www.tvunetworks.com/creators/tvugo/"
         },
         {
           "label": "TVU Go guide",
-          "url": "https://tvugo.app/guide",
+          "url": "https://www.tvunetworks.com/creators/guides/how-to-use-tvu-go/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
-          "source": "https://tvugo.app/"
+          "checked_on": "2026-12-27",
+          "source": "https://www.tvunetworks.com/creators/tvugo/"
         }
       ],
-      "tags": [],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
       "words": [
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "belabox-cloud",
@@ -1104,10 +1107,10 @@
           "url": "https://github.com/CERALIVE"
         }
       ],
-      "open_source": null,
-      "licence": null,
+      "open_source": true,
+      "licence": "GPL-3.0-or-later (streaming engine and control panel); the other parts have their own licences",
       "status": "pre-release",
-      "description": "\"a live-streaming system you build yourself\", built on open source. Its control panel, bonding sender and receivers are public on GitHub; the streaming engine on the device isn't.",
+      "description": "\"a live-streaming system you build yourself\", from open-source software and a small board such as the ROCK 5B+ or Orange Pi 5+. The streaming engine, control panel, bonding sender, receivers and image builder are public on GitHub.",
       "platforms": [
         "hardware"
       ],
@@ -1120,14 +1123,14 @@
           "label": "CeraLive docs",
           "url": "https://docs.ceralive.tv/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.ceralive.tv/"
         },
         {
           "label": "CeraLive Discord",
           "url": "https://discord.gg/Q2bvU49yx2",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://ceralive.tv/"
         }
       ],
@@ -1136,7 +1139,7 @@
         "backpack",
         "encoder"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "dejero-engo",
@@ -1289,7 +1292,7 @@
           "label": "IRLbox docs",
           "url": "https://irlbox.com/#/docs/README",
           "source": "https://irlbox.com/docs/README.md",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -1297,7 +1300,7 @@
         "encoder",
         "backpack"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "liveu-solo",
@@ -1438,7 +1441,7 @@
       "class": "hardware",
       "hosting": null,
       "maker": "TVU Networks",
-      "url": "https://www.tvunetworks.com/products/tvu-one/",
+      "url": "https://www.tvunetworks.com/products/one-4k-live-video-encoder/",
       "links": [],
       "open_source": null,
       "licence": null,
@@ -1454,17 +1457,10 @@
       "covers": [],
       "support": [
         {
-          "label": "TVU community",
-          "url": "https://community.tvunetworks.com/",
-          "kind": "forum",
-          "checked_on": "2026-11-14",
-          "source": "https://community.tvunetworks.com/"
-        },
-        {
           "label": "TVU support contact",
           "url": "https://www.tvunetworks.com/contact-us/",
           "kind": "contact",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://www.tvunetworks.com/contact-us/"
         }
       ],
@@ -1473,7 +1469,7 @@
         "bonding",
         "encoder"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "unlimitedirl",
@@ -1582,7 +1578,7 @@
           "label": "IRL+ Discord",
           "url": "https://discord.gg/GCrKZNj5VA",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://video-mixer.irlplus.uk/"
         }
       ],
@@ -1592,7 +1588,7 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlhosting",
@@ -2109,8 +2105,8 @@
       "links": [],
       "open_source": null,
       "licence": null,
-      "status": "open beta",
-      "description": "An all-in-one Android app for streaming IRL from one phone. It has phone and USB cameras, scenes with picture-in-picture, and SRTLA, RIST and SRT with adaptive bitrate. It can use spare phones as extra connections through Moblink. It also has Twitch and Kick chat with text-to-speech, overlays and alerts, OBS scene switching and a browser remote. Licence not stated.",
+      "status": "open testing",
+      "description": "An all-in-one Android app for streaming IRL from one phone. It takes the phone's cameras, DJI, USB and RTMP cameras, shows two of them as picture-in-picture or side by side, and sends over SRTLA, RIST, SRT or RTMP with adaptive bitrate. It can use spare phones as extra connections through Moblink. It also has scenes, overlays, Twitch, Kick and YouTube chat that can be read aloud, and a browser remote for moderators. Licence not stated.",
       "platforms": [
         "android"
       ],
@@ -2124,14 +2120,13 @@
           "label": "IRLtools Discord",
           "url": "https://discord.gg/IRLtools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlwhatever.com/"
         }
       ],
       "tags": [
         "camera-in",
-        "multi-camera",
-        "scene-control"
+        "multi-camera"
       ],
       "words": [
         "bonding",
@@ -2140,7 +2135,7 @@
         "adaptive-bitrate",
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlrelays",
@@ -2349,8 +2344,8 @@
       "links": [],
       "open_source": true,
       "licence": "GPL-2.0",
-      "status": "beta",
-      "description": "An OBS source for remote RTMP, SRT and RIST feeds that rebuilds its audio buffer after a dropout and reconnects when the feed drops. Windows, OBS 32.0 to 32.2.",
+      "status": null,
+      "description": "An OBS source for remote SRT, RTMP and RIST feeds. It keeps audio and video in sync, adjusts its buffer to the connection, catches up after a lag spike and reconnects when the feed drops. 64-bit Windows, OBS 32 or newer.",
       "platforms": [
         "windows"
       ],
@@ -2363,14 +2358,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/sniffingpickles/obs-smooth-media/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/sniffingpickles/obs-smooth-media/issues"
         },
         {
           "label": "IRLtools Discord",
           "url": "https://discord.gg/IRLtools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/sniffingpickles/obs-smooth-media"
         }
       ],
@@ -2379,7 +2374,7 @@
         "relay",
         "fix-feed"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "moo-rist-receiver",
@@ -2786,7 +2781,7 @@
       "open_source": true,
       "licence": "MIT (Open Live and Studio); MIT OR Apache-2.0 (Strom)",
       "status": null,
-      "description": "Browser-controlled vision and audio mixing with a multiviewer. Takes up to 16 SRT, EFP or WebRTC sources, with SRT and WebRTC (WHEP) output; free software to self-host on Kubernetes, or managed on Open Source Cloud plans.",
+      "description": "Browser-controlled vision and audio mixing with a multiviewer. Takes up to 16 SRT, EFP or WebRTC sources and sends the programme out over SRT, RTMP or WebRTC (WHEP); free software to self-host on Kubernetes, or managed on Liivo Cloud plans (formerly Open Source Cloud).",
       "platforms": [
         "web"
       ],
@@ -2799,14 +2794,14 @@
           "label": "Setup guide",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://openlive.apps.osaas.io/"
         },
         {
           "label": "Studio user guide",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://openlive.apps.osaas.io/"
         }
       ],
@@ -2814,55 +2809,61 @@
       "words": [
         "srt"
       ],
-      "checked_on": "2026-11-16",
+      "checked_on": "2026-12-27",
       "sources": [
         {
           "kind": "public primary",
           "url": "https://openlive.apps.osaas.io/",
-          "read_on": "2026-11-16",
-          "note": "Lists browser controls, up to 16 SRT, EFP and WebRTC inputs, SRT/WebRTC output and WHEP egress; free self-hosting on Kubernetes and managed OSC plans. Release stage unknown."
+          "read_on": "2026-12-27",
+          "note": "Lists browser controls, up to 16 SRT, EFP and WebRTC inputs and programme output over SRT or WebRTC; free self-hosting on Kubernetes and managed Liivo Cloud plans. Release stage unknown."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/open-live/blob/main/LICENSE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence for the API server."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/open-live-studio/blob/main/LICENSE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence for the studio."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/Cargo.toml",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "Strom declares MIT OR Apache-2.0; both licence files are present in the repository."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/LICENSE-MIT",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "MIT licence option for Strom."
         },
         {
           "kind": "public primary",
           "url": "https://github.com/Eyevinn/strom/blob/main/LICENSE-APACHE",
-          "read_on": "2026-11-16",
+          "read_on": "2026-12-27",
           "note": "Apache-2.0 licence option for Strom."
         },
         {
           "kind": "public primary",
+          "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup",
+          "read_on": "2026-12-27",
+          "note": "Says that Liivo Cloud is the new name of Open Source Cloud (OSC), and covers managed and self-hosted setup."
+        },
+        {
+          "kind": "public primary",
           "url": "https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio",
-          "read_on": "2026-11-16",
-          "note": "Documents MPEG-TS/SRT and EFP/SRT inputs and outputs, WHIP WebRTC ingest and automatic WHEP programme monitoring."
+          "read_on": "2026-12-27",
+          "note": "Documents MPEG-TS/SRT and EFP/SRT inputs and outputs, RTMP and recording outputs, WHIP WebRTC ingest and automatic WHEP programme monitoring."
         },
         {
           "kind": "public primary",
           "url": "https://openlive.apps.osaas.io/#pricing",
-          "read_on": "2026-11-16",
-          "note": "Managed OSC plans include production hours. No prices copied into the catalogue; software self-hosting and managed hosting are separate options."
+          "read_on": "2026-12-27",
+          "note": "Managed Liivo Cloud plans include production hours. No prices copied into the catalogue; software self-hosting and managed hosting are separate options."
         }
       ]
     },
@@ -2879,7 +2880,7 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Free stream relays over SRT, SRTLA, RTMP and RTMPS, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
+      "description": "Free receivers for SRT, SRTLA, RTMP and RTMPS streams, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
       "platforms": [
         "service"
       ],
