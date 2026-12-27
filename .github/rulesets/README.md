@@ -67,10 +67,12 @@ explicit, never inferred from a broad category. Edited rows include old and new
 ownership. Services with the same maker share conflict subjects; answers and
 guides use linked services/covers too.
 
-Review events trigger a read-only no-op workflow; a default-branch `workflow_run`
-evaluates all open PRs, including forks, without trusting artifacts or the event's
-PR list. A separate job reports checks and never checks out code. PR events and
-the daily run also evaluate. API errors fail closed per PR; an outage during
+PR and review events trigger a permissionless no-op workflow; a default-branch
+`workflow_run` evaluates all open PRs, including forks, without trusting artifacts
+or the event's PR list. A separate job reports checks and never checks out code.
+The daily run also evaluates. GitHub doesn't start the trigger for a PR with merge
+conflicts, or for a new contributor's fork until a maintainer approves the run;
+the daily run covers both. API errors fail closed per PR; an outage during
 reporting can leave an old check until a successful rerun. Verify the current
 head before merging. Scheduled workflows may stop after 60 inactive days.
 
@@ -104,7 +106,7 @@ linked services and explicit competitor mappings. Conflicted approvals are ignor
 and noted; they cannot veto otherwise sufficient independent approvals. Undeclared
 interests cannot be detected. The author's own approval never counts.
 
-Fork and same-repo reviews run a permissionless no-op trigger. A `workflow_run`
+Fork and same-repo PRs and reviews run a permissionless no-op trigger. A `workflow_run`
 uses main's evaluator with read-only API access and evaluates all open PRs. It
 never trusts PR code, artifacts or the trigger's PR list. A separate check reporter
 has `checks: write` and no checkout. API failures fail closed; a failed report can
