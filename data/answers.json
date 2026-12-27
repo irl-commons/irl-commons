@@ -80,8 +80,8 @@
           "url": "https://github.com/BELABOX/srtla"
         },
         {
-          "label": "OpenIRL srtla-receiver",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         }
       ],
       "checked_on": "2026-11-14"
