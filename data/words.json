@@ -22,8 +22,9 @@
         "backpack",
         "bonding"
       ],
-      "source": "https://belabox.net/",
-      "uncertain": true
+      "source": "https://irlhosting.com/guides/what-is-irl-streaming/",
+      "uncertain": true,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "backpack",
@@ -48,8 +49,9 @@
         "encoder",
         "bonding"
       ],
-      "source": "https://www.liveu.tv/products/create/liveu-solo",
-      "uncertain": true
+      "source": "https://www.tvunetworks.com/blog/how-to-build-your-own-streaming-backpack/",
+      "uncertain": true,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "streaming-setup",
@@ -174,7 +176,8 @@
         ],
         "translation_note": "If your language has no settled word, keep \"bonding\" and explain it once in a hint. Don't translate it as a word for glue or ties.",
         "status": "draft"
-      }
+      },
+      "checked_on": "2026-12-27"
     },
     {
       "id": "relay",
@@ -1183,8 +1186,9 @@
         "srt",
         "maximize-compatibility"
       ],
-      "source": "https://github.com/eerimoq/moblin",
-      "uncertain": false
+      "source": "https://github.com/dimadesu/MediaSrvr",
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "noalbs",
@@ -1232,8 +1236,9 @@
         "encoder",
         "bitrate"
       ],
-      "source": "https://support.google.com/youtube/answer/2853702",
-      "uncertain": false
+      "source": "https://aws.amazon.com/blogs/media/part-1-back-to-basics-gops-explained/",
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "ingest-and-output",
@@ -1258,7 +1263,8 @@
         "ingest"
       ],
       "source": "https://kb.irltoolkit.com/cloudobs/0-QuickStart",
-      "uncertain": false
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "stats-url",
@@ -1286,7 +1292,8 @@
         "noalbs"
       ],
       "source": "https://docs.noalbs.com/guides/stream-servers/",
-      "uncertain": false
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "server-type",
@@ -1311,7 +1318,8 @@
         "noalbs"
       ],
       "source": "https://docs.noalbs.com/reference/stream-server-kinds/",
-      "uncertain": false
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "fix-feed",
@@ -1332,7 +1340,8 @@
         "scene"
       ],
       "source": "https://docs.noalbs.com/guides/troubleshooting/",
-      "uncertain": false
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "codec",
@@ -1356,8 +1365,9 @@
         "encoder",
         "b-frames"
       ],
-      "source": "https://support.google.com/youtube/answer/2853702",
-      "uncertain": false
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs",
+      "uncertain": false,
+      "checked_on": "2026-12-27"
     },
     {
       "id": "sim",

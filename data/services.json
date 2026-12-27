@@ -204,22 +204,25 @@
           "label": "Larix help",
           "url": "https://softvelum.com/mobile/help/",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://softvelum.com/mobile/help/"
         },
         {
           "label": "Larix docs",
           "url": "https://softvelum.com/larix/docs/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://softvelum.com/larix/docs/"
         }
       ],
-      "tags": [],
+      "tags": [
+        "camera-in",
+        "multi-camera"
+      ],
       "words": [
         "srt"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "lifestreamer",
@@ -248,14 +251,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/dimadesu/LifeStreamer/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/LifeStreamer/issues"
         },
         {
           "label": "Developer Discord",
           "url": "https://discord.gg/2UzEkU2AJW",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/LifeStreamer"
         }
       ],
@@ -460,14 +463,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/Kounex/obs_blade/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/Kounex/obs_blade/issues"
         },
         {
           "label": "GitHub discussions",
           "url": "https://github.com/Kounex/obs_blade/discussions",
           "kind": "forum",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/Kounex/obs_blade/discussions"
         }
       ],
@@ -477,7 +480,7 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "realtimeirl",
@@ -512,12 +515,12 @@
           "label": "RealtimeIRL Discord",
           "url": "https://discord.gg/UKHJMQs74u",
           "source": "https://rtirl.com/",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
       "words": [],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "tvu-go",
@@ -628,12 +631,13 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "A free service with drop protection and connection bonding.",
+      "description": "A free service with connection bonding and drop protection that sends your stream on to two platforms at once, or six on the paid plan.",
       "platforms": [
         "service"
       ],
       "part": [
-        "receiver"
+        "receiver",
+        "platform"
       ],
       "covers": [],
       "support": [
@@ -641,8 +645,8 @@
           "kind": "discord",
           "label": "doink! Discord",
           "url": "https://discord.gg/ujuMmTZASf",
-          "source": "https://everything.doink.tv/socials",
-          "checked_on": "2026-11-16"
+          "source": "https://doink.tv/socials",
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -650,7 +654,7 @@
         "bonding",
         "drop-protection"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-bond",
@@ -768,14 +772,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/bluenviron/mediamtx/issues",
           "kind": "github",
-          "checked_on": "2026-11-20",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/bluenviron/mediamtx/issues"
         },
         {
           "label": "GitHub discussions",
           "url": "https://github.com/bluenviron/mediamtx/discussions",
           "kind": "forum",
-          "checked_on": "2026-11-20",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/bluenviron/mediamtx/discussions"
         }
       ],
@@ -784,7 +788,7 @@
         "srt",
         "relay"
       ],
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "openirl-srtla-receiver",
@@ -865,7 +869,7 @@
           "label": "Speedify support",
           "url": "https://speedify.com/support/",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://speedify.com/support/"
         }
       ],
@@ -873,7 +877,7 @@
       "words": [
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "srt-protocol",
@@ -1483,7 +1487,7 @@
           "label": "YoloLiv Discord",
           "url": "https://discord.gg/UtdFmhS3J5",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://www.yololiv.com/yoloboxUltra"
         }
       ],
@@ -1494,7 +1498,7 @@
         "encoder",
         "bonding"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlplus-video-mixer",
@@ -1571,14 +1575,14 @@
           "label": "IRLhosting Discord",
           "url": "https://discord.gg/IRltools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/"
         },
         {
           "label": "IRLhosting guides",
           "url": "https://irlhosting.com/guides/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/"
         }
       ],
@@ -1590,7 +1594,7 @@
         "drop-protection",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irltoolkit",
@@ -1673,21 +1677,21 @@
           "label": "GitHub issues",
           "url": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/issues"
         },
         {
           "label": "NOALBS Discord",
           "url": "https://discord.gg/efWu5HWM2u",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching"
         },
         {
-          "label": "NOALBS docs",
-          "url": "https://docs.noalbs.com",
+          "label": "NOALBS README",
+          "url": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching#readme",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching"
         }
       ],
@@ -1729,7 +1733,7 @@
           "label": "GitHub issues",
           "url": "https://github.com/irlserver/obs-irl-source/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/irlserver/obs-irl-source/issues"
         },
         {
@@ -1737,7 +1741,7 @@
           "label": "README and setup",
           "url": "https://github.com/irlserver/obs-irl-source#readme",
           "source": "https://github.com/irlserver/obs-irl-source#readme",
-          "checked_on": "2026-11-16"
+          "checked_on": "2026-12-27"
         }
       ],
       "tags": [],
@@ -1745,7 +1749,7 @@
         "srt",
         "relay"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "obs-studio",
@@ -1775,21 +1779,21 @@
           "label": "OBS help",
           "url": "https://obsproject.com/help",
           "kind": "help",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/help"
         },
         {
           "label": "OBS forum",
           "url": "https://obsproject.com/forum/",
           "kind": "forum",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/forum/"
         },
         {
           "label": "OBS Discord",
           "url": "https://discord.gg/obsproject",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://obsproject.com/"
         }
       ],
@@ -1800,7 +1804,7 @@
         "scene",
         "browser-source"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "openirl-halveknots",
@@ -2025,13 +2029,13 @@
           "label": "Moblin Discord",
           "url": "https://discord.moblin.app",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/eerimoq/moblin#readme"
         }
       ],
       "tags": [],
       "words": [],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "irlwhatever",
@@ -2148,14 +2152,14 @@
           "label": "IRLhosting Discord",
           "url": "https://discord.gg/IRltools",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/plans/simplestreamer/"
         },
         {
           "label": "IRLhosting guides",
           "url": "https://irlhosting.com/guides/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://irlhosting.com/plans/simplestreamer/"
         }
       ],
@@ -2165,7 +2169,7 @@
         "ingest-and-output",
         "srtla"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "nodrop",
@@ -2230,7 +2234,7 @@
       "open_source": true,
       "licence": "AGPL-3.0",
       "status": null,
-      "description": "The hosted NOALBS: reads your receiver's stats URL and switches OBS through one browser source, with a phone dashboard and chat commands. Paid plans; can also be self-hosted.",
+      "description": "The hosted NOALBS: reads your receiver's stats URL and switches OBS through one browser source, with a phone dashboard and chat commands. Free plan and a paid Pro plan; can also be self-hosted.",
       "platforms": [
         "service"
       ],
@@ -2243,21 +2247,21 @@
           "label": "NOALBS Cloud docs",
           "url": "https://docs.noalbs.com/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.noalbs.com/"
         },
         {
           "label": "GitHub issues",
           "url": "https://github.com/NOALBS/noalbs-cloud/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/NOALBS/noalbs-cloud/issues"
         },
         {
           "label": "NOALBS Discord",
           "url": "https://discord.gg/efWu5HWM2u",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://noalbs.com/"
         }
       ],
@@ -2271,7 +2275,7 @@
         "fix-feed",
         "brb"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "smooth-media-source",
@@ -2396,21 +2400,21 @@
           "label": "GitHub issues",
           "url": "https://github.com/OpenRTMP/librtmp2-server/issues",
           "kind": "github",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/OpenRTMP/librtmp2-server/issues"
         },
         {
           "label": "OpenRTMP docs",
           "url": "https://openrtmp.org/docs/",
           "kind": "docs",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://openrtmp.org/"
         },
         {
           "label": "OpenRTMP discussions",
           "url": "https://github.com/OpenRTMP/community/discussions",
           "kind": "forum",
-          "checked_on": "2026-12-21",
+          "checked_on": "2026-12-27",
           "source": "https://openrtmp.org/"
         }
       ],
@@ -2419,7 +2423,7 @@
         "relay",
         "stats-url"
       ],
-      "checked_on": "2026-12-21"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "vdo-ninja",
@@ -2456,21 +2460,21 @@
           "label": "VDO.Ninja docs",
           "url": "https://docs.vdo.ninja/",
           "kind": "docs",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://docs.vdo.ninja/"
         },
         {
           "label": "GitHub issues",
           "url": "https://github.com/steveseguin/vdo.ninja/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/steveseguin/vdo.ninja/issues"
         },
         {
           "label": "VDO.Ninja Discord",
           "url": "https://discord.vdo.ninja",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://vdo.ninja/"
         }
       ],
@@ -2480,7 +2484,7 @@
       "words": [
         "scene"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "belabot",
