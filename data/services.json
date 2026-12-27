@@ -2816,7 +2816,7 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Free stream relays over SRT, SRTLA, RTMP and RTMPS, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
+      "description": "Free receivers for SRT, SRTLA, RTMP and RTMPS streams, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
       "platforms": [
         "service"
       ],
