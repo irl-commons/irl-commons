@@ -2,21 +2,23 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 const workflow = (name: string) => Bun.YAML.parse(readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8")) as any;
 
-test("fork reviews signal a default-branch reporter without executing fork code", () => {
+test("fork PRs and reviews signal a default-branch reporter without executing fork code", () => {
   const trigger = workflow("governance-review");
   expect(trigger.name).toBe("Governance review trigger");
+  expect(trigger.on.pull_request.types).toEqual(["opened", "synchronize", "reopened", "ready_for_review", "converted_to_draft", "labeled", "unlabeled"]);
   expect(trigger.on.pull_request_review.types).toEqual(["submitted", "edited", "dismissed"]);
   expect(trigger.permissions).toEqual({});
   expect(trigger.jobs.notify.steps).toEqual([{run: "true"}]);
   const report = workflow("governance");
-  expect(report.on.pull_request_review).toBeUndefined();
+  // GitHub blocks pull_request_target in public repositories by default, so no PR event starts the reporter directly.
+  expect(Object.keys(report.on)).toEqual(["workflow_run", "schedule", "workflow_dispatch"]);
   expect(report.on.workflow_run).toEqual({workflows: [trigger.name], types: ["completed"]});
   expect(report.permissions).toEqual({});
   expect(report.jobs.evaluate.permissions).toEqual({contents: "read", "pull-requests": "read", issues: "read"});
   const checkout = report.jobs.evaluate.steps.find((s: any) => s.uses?.startsWith("actions/checkout@"));
   expect(checkout.with).toEqual({ref: "${{ github.event.repository.default_branch }}", "persist-credentials": false});
-  // workflow_run has no top-level pull_request; an empty number evaluates all open PRs.
-  expect(report.jobs.evaluate.steps[1].env.PR_NUMBER).toBe("${{ github.event.pull_request.number }}");
+  // Without a number the evaluator checks all open PRs.
+  expect(JSON.stringify(report)).not.toContain("PR_NUMBER");
   expect(JSON.stringify(report)).not.toContain("workflow_run.pull_requests");
   expect(JSON.stringify(report)).not.toContain("download-artifact");
   expect(report.jobs.report.permissions).toEqual({"checks": "write", "pull-requests": "read"});
@@ -92,5 +94,5 @@ test("every action is pinned to a full commit", () => {
 
 test("drafts get the validate check once a steward marks them ready", () => {
   expect(workflow("check").on.pull_request.types).toEqual(["opened", "synchronize", "reopened", "ready_for_review"]);
-  expect(workflow("governance").on.pull_request_target.types).toContain("ready_for_review");
+  expect(workflow("governance-review").on.pull_request.types).toContain("ready_for_review");
 });
