@@ -3,7 +3,7 @@
   "standards": [
     {
       "id": "srt",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "SRT (Secure Reliable Transport)",
       "group": "shared",
       "kind": "protocol",
@@ -44,7 +44,7 @@
               "url": "https://github.com/Haivision/srt/blob/master/docs/features/socket-groups.md"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "buffer",
@@ -55,7 +55,7 @@
               "url": "https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md#SRTO_LATENCY"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "loss_recovery": {
           "value": "resend-and-fec",
@@ -66,7 +66,7 @@
               "url": "https://github.com/Haivision/srt#readme"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "licensing": {
           "value": "open-code",
@@ -77,19 +77,19 @@
               "url": "https://github.com/Haivision/srt"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -104,7 +104,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -115,14 +115,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "srt-url",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "srt:// and srtla:// stream URLs",
       "group": "shared",
       "kind": "format",
@@ -151,8 +151,8 @@
           "url": "https://github.com/eerimoq/moblin#readme"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         },
         {
           "label": "IRLhosting tools",
@@ -163,7 +163,7 @@
     },
     {
       "id": "srt-streamid",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "SRT Stream ID",
       "group": "shared",
       "kind": "format",
@@ -191,15 +191,15 @@
           "url": "https://github.com/irlserver/irl-srt-server"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Console README",
+          "url": "https://github.com/OpenIRL/openirl-console"
         }
       ],
       "notes": "The field is shared; the convention is not. Haivision recommends an optional '#!::' key=value syntax, while IRL receivers use their own keys (SRT Live Server style 'uplive.sls/live/<name>', OpenIRL 'live_<key>' and 'play_<key>')."
     },
     {
       "id": "srtla",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "SRTLA (SRT link aggregation)",
       "group": "shared",
       "kind": "protocol",
@@ -223,26 +223,34 @@
         "openirl-srtla-receiver",
         "irl-srt-server",
         "irlrelays",
-        "simplestreamer"
+        "simplestreamer",
+        "go-irl",
+        "srtla-send",
+        "brix",
+        "pocketsrt",
+        "irl4you-box",
+        "irl4you-pip"
       ],
-      "other_users": [
-        "go-irl"
-      ],
+      "other_users": [],
       "sources": [
         {
           "label": "BELABOX srtla README",
           "url": "https://github.com/BELABOX/srtla"
         },
         {
+          "label": "SRTLA version 2, an independent draft by IRL Commons",
+          "url": "https://srtla2.irlcommons.org/"
+        },
+        {
           "label": "go-irl README",
           "url": "https://github.com/e04/go-irl"
         },
         {
-          "label": "OpenIRL srtla-receiver README",
-          "url": "https://github.com/OpenIRL/srtla-receiver"
+          "label": "OpenIRL Relay README",
+          "url": "https://github.com/OpenIRL/openirl-relay"
         }
       ],
-      "notes": "The reference code and its README describe it; there is no separate spec. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
+      "notes": "The reference code and its README describe it; BELABOX has no separate spec. IRL Commons publishes an independent draft description of version 2, with a comparison of implementations. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
       "transport": {
         "bonding": {
           "value": "built-in",
@@ -279,26 +287,30 @@
         },
         "licensing": {
           "value": "open-code",
-          "text": "AGPL-3.0 reference code from BELABOX; no separate spec.",
+          "text": "AGPL-3.0 reference code from BELABOX, which has no separate spec. An independent draft describes version 2.",
           "sources": [
             {
               "label": "BELABOX srtla README",
               "url": "https://github.com/BELABOX/srtla"
+            },
+            {
+              "label": "SRTLA version 2, an independent draft by IRL Commons",
+              "url": "https://srtla2.irlcommons.org/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -331,7 +343,7 @@
     },
     {
       "id": "moblink",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Moblink",
       "group": "shared",
       "kind": "protocol",
@@ -345,10 +357,10 @@
         "moblink",
         "moblin",
         "lifestreamer",
-        "irlplus-cast"
+        "irlplus-cast",
+        "moblink-rust"
       ],
       "other_users": [
-        "Moblink Rust",
         "moblink-openwrt"
       ],
       "sources": [
@@ -380,7 +392,7 @@
               "url": "https://github.com/eerimoq/Moblink"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "buffer",
@@ -413,19 +425,19 @@
               "url": "https://github.com/eerimoq/Moblink"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -440,7 +452,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -451,7 +463,7 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
@@ -502,14 +514,14 @@
       "transport": {
         "bonding": {
           "value": "built-in",
-          "text": "Built in: the Main Profile supports several links, load-balanced or redundant (librist).",
+          "text": "Built in: the Main Profile supports several links, load-balanced or redundant.",
           "sources": [
             {
-              "label": "librist README",
-              "url": "https://code.videolan.org/rist/librist"
+              "label": "VSF TR-06-2:2026 (RIST Main Profile)",
+              "url": "https://static.vsf.tv/download/technical_recommendations/VSF_TR-06-2_2026-12-01.pdf"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "buffer",
@@ -527,11 +539,11 @@
           "text": "Resends lost packets (ARQ).",
           "sources": [
             {
-              "label": "librist README",
-              "url": "https://code.videolan.org/rist/librist"
+              "label": "VSF TR-06-1:2020 (RIST Simple Profile), section 5.3",
+              "url": "https://static.vsf.tv/download/technical_recommendations/VSF_TR-06-1_2020_06_25.pdf"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "licensing": {
           "value": "open-spec",
@@ -551,14 +563,14 @@
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -573,7 +585,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -584,14 +596,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "ndi",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "NDI (Network Device Interface)",
       "group": "shared",
       "kind": "protocol",
@@ -637,7 +649,7 @@
               "url": "https://docs.ndi.video/all/getting-started/white-paper/ndi-protocols"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "real-time",
@@ -648,7 +660,7 @@
               "url": "https://docs.ndi.video/all/getting-started/white-paper/ndi-protocols"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "loss_recovery": {
           "value": "resend-and-fec",
@@ -659,7 +671,7 @@
               "url": "https://docs.ndi.video/all/getting-started/white-paper/ndi-protocols"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "licensing": {
           "value": "proprietary",
@@ -670,19 +682,19 @@
               "url": "https://ndi.video/for-developers/ndi-sdk/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -697,7 +709,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -708,14 +720,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "whip",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "WHIP (WebRTC-HTTP Ingestion Protocol)",
       "group": "shared",
       "kind": "protocol",
@@ -747,7 +759,7 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         },
         {
           "label": "Larix Grove",
@@ -765,7 +777,7 @@
               "url": "https://datatracker.ietf.org/doc/rfc9725/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "real-time",
@@ -776,7 +788,7 @@
               "url": "https://datatracker.ietf.org/doc/rfc9725/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "loss_recovery": {
           "value": "resend",
@@ -787,7 +799,7 @@
               "url": "https://www.rfc-editor.org/rfc/rfc8834#section-6.1"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "licensing": {
           "value": "open-spec",
@@ -798,19 +810,19 @@
               "url": "https://datatracker.ietf.org/doc/rfc9725/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -825,7 +837,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -836,14 +848,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "whep",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "WHEP (WebRTC-HTTP Egress Protocol)",
       "group": "shared",
       "kind": "protocol",
@@ -864,14 +876,162 @@
         },
         {
           "label": "MediaMTX supported specifications",
-          "url": "https://github.com/bluenviron/mediamtx/blob/main/docs/8-misc/4-specifications.md"
+          "url": "https://mediamtx.org/docs/misc/specifications"
         }
       ],
-      "notes": "An Internet-Draft (draft-05, October 2026) in IESG evaluation; not an RFC yet."
+      "notes": "An Internet-Draft (draft-05, October 2026), submitted to the IESG and waiting for a revised version; not an RFC yet."
+    },
+    {
+      "id": "moq",
+      "checked_on": "2026-12-06",
+      "name": "MoQ (Media over QUIC)",
+      "group": "shared",
+      "kind": "protocol",
+      "status": "proposed",
+      "openness": "open",
+      "licence": null,
+      "maker": "IETF (MoQ working group)",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/",
+      "description": "Low-delay live video and audio over QUIC. One protocol covers both sending a stream in and delivering it to viewers, directly or through relays.",
+      "service_ids": [
+        "mediamtx"
+      ],
+      "other_users": [
+        "Cloudflare",
+        "moq-dev"
+      ],
+      "sources": [
+        {
+          "label": "MoQ Transport Internet-Draft",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+        },
+        {
+          "label": "IETF MoQ working group documents",
+          "url": "https://datatracker.ietf.org/wg/moq/documents/"
+        },
+        {
+          "label": "MediaMTX supported specifications",
+          "url": "https://mediamtx.org/docs/misc/specifications"
+        },
+        {
+          "label": "MediaMTX docs: Media-over-QUIC clients",
+          "url": "https://mediamtx.org/docs/publish/moq-clients"
+        },
+        {
+          "label": "MediaMTX v1.19.0 release",
+          "url": "https://github.com/bluenviron/mediamtx/releases/tag/v1.19.0"
+        },
+        {
+          "label": "Cloudflare docs: Media over QUIC",
+          "url": "https://developers.cloudflare.com/moq/"
+        },
+        {
+          "label": "moq-dev docs: standards",
+          "url": "https://doc.moq.dev/concept/standard"
+        }
+      ],
+      "notes": "An Internet-Draft (draft-23, November 2026), still a working group document; no MoQ document is an RFC yet. Products support named draft versions, not all the same ones.",
+      "transport": {
+        "bonding": {
+          "value": "no",
+          "text": "No; draft-23 has no way to send over several links at once. QUIC has a multipath extension (RFC 10069, November 2026), which the draft does not mention.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "RFC 10069 (multipath QUIC)",
+              "url": "https://datatracker.ietf.org/doc/rfc10069/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "latency": {
+          "value": "real-time",
+          "text": "Low latency by design, with no buffer setting in the protocol. Optional delivery timeouts, in milliseconds, let a sender drop media that is too late.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "loss_recovery": {
+          "value": "resend",
+          "text": "QUIC streams resend lost data. A sender can cancel a stream once its media is too late, and datagrams that time out are dropped.",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "licensing": {
+          "value": "open-spec",
+          "text": "IETF Internet-Draft under the IETF Trust's terms, not an RFC yet. Open code includes MediaMTX (MIT) and moq-dev (MIT or Apache-2.0).",
+          "sources": [
+            {
+              "label": "MoQ Transport Internet-Draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"
+            },
+            {
+              "label": "MediaMTX licence",
+              "url": "https://mediamtx.org/docs/misc/license"
+            },
+            {
+              "label": "moq-dev README",
+              "url": "https://github.com/moq-dev/moq#license"
+            }
+          ],
+          "checked_on": "2026-12-06"
+        },
+        "ingest": {
+          "twitch": {
+            "value": "no",
+            "text": "Not listed; Twitch takes streams over RTMP.",
+            "sources": [
+              {
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
+              }
+            ],
+            "checked_on": "2026-12-27"
+          },
+          "youtube": {
+            "value": "no",
+            "text": "Not listed; YouTube takes RTMP/RTMPS and HLS.",
+            "sources": [
+              {
+                "label": "YouTube Help: live encoder settings",
+                "url": "https://support.google.com/youtube/answer/2853702"
+              },
+              {
+                "label": "YouTube Help: set up an HLS stream",
+                "url": "https://support.google.com/youtube/answer/10349430"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          },
+          "kick": {
+            "value": "no",
+            "text": "Not listed; Kick's help gives an RTMPS address.",
+            "sources": [
+              {
+                "label": "Kick Help: how to stream on Kick",
+                "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
+              }
+            ],
+            "checked_on": "2026-12-06"
+          }
+        }
+      }
     },
     {
       "id": "enhanced-rtmp",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Enhanced RTMP (E-RTMP)",
       "group": "shared",
       "kind": "protocol",
@@ -912,7 +1072,7 @@
               "url": "https://github.com/veovera/enhanced-rtmp/blob/main/docs/enhanced/enhanced-rtmp-v2.md"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "latency": {
           "value": "tcp",
@@ -923,7 +1083,7 @@
               "url": "https://github.com/veovera/enhanced-rtmp/blob/main/docs/enhanced/enhanced-rtmp-v2.md"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "loss_recovery": {
           "value": "tcp",
@@ -934,7 +1094,7 @@
               "url": "https://github.com/veovera/enhanced-rtmp/blob/main/docs/enhanced/enhanced-rtmp-v2.md"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "licensing": {
           "value": "open-spec",
@@ -945,24 +1105,23 @@
               "url": "https://github.com/veovera/enhanced-rtmp"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "ingest": {
           "twitch": {
             "value": "some",
-            "text": "Plain RTMP, yes (Twitch's help pages need JavaScript; this follows OBS's services.json). Veovera lists Twitch as an adopter, through Enhanced Broadcasting.",
+            "text": "Plain RTMP for any stream. Enhanced RTMP comes with Enhanced Broadcasting, which Twitch requires for 2K streams.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               },
               {
-                "label": "Enhanced RTMP repository",
-                "url": "https://github.com/veovera/enhanced-rtmp"
+                "label": "Twitch Help: 2K streaming",
+                "url": "https://help.twitch.tv/s/article/stream-quality"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "yes",
@@ -973,7 +1132,7 @@
                 "url": "https://support.google.com/youtube/answer/2853702"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "some",
@@ -984,14 +1143,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "obs-websocket",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "OBS WebSocket (v5)",
       "group": "shared",
       "kind": "protocol",
@@ -1024,7 +1183,7 @@
     },
     {
       "id": "receiver-stats",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Receiver stats endpoints",
       "group": "shared",
       "kind": "format",
@@ -1042,14 +1201,14 @@
         "irl-srt-server",
         "openirl-srtla-receiver",
         "mediamtx",
-        "librtmp2-server"
+        "librtmp2-server",
+        "go-irl"
       ],
       "other_users": [
         "NGINX RTMP",
         "Nimble Streamer",
         "Node-Media-Server",
-        "Xiu",
-        "go-irl"
+        "Xiu"
       ],
       "sources": [
         {
@@ -1160,7 +1319,7 @@
     },
     {
       "id": "moblin-deeplink",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Moblin settings link (moblin://)",
       "group": "app-formats",
       "kind": "settings",
@@ -1172,11 +1331,11 @@
       "description": "A link or QR code that adds a stream (URL, codec, OBS remote and more) to Moblin in one tap.",
       "service_ids": [
         "moblin",
-        "irlhosting"
+        "irlhosting",
+        "brix"
       ],
       "other_users": [
-        "IAR1",
-        "Brix"
+        "IAR1"
       ],
       "sources": [
         {
@@ -1200,7 +1359,7 @@
     },
     {
       "id": "moblin-settings-export",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Moblin settings export",
       "group": "app-formats",
       "kind": "settings",
@@ -1229,7 +1388,7 @@
     },
     {
       "id": "larix-grove",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "Larix Grove (larix://set/v1)",
       "group": "app-formats",
       "kind": "settings",
@@ -1260,7 +1419,7 @@
     },
     {
       "id": "irlwhatever-import",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "IRLwhatever import link",
       "group": "app-formats",
       "kind": "settings",
@@ -1268,8 +1427,8 @@
       "openness": "undocumented",
       "licence": null,
       "maker": "IRLwhatever",
-      "url": "https://irlhosting.com/tools/moblin-qr-code/",
-      "description": "An irlwhatever://import/ link carrying a stream's name, URL and SRT latency.",
+      "url": "https://irlwhatever.com/deeplink/",
+      "description": "An irlwhatever:// link or QR code that adds a stream destination to IRLwhatever: name, URL, SRT latency and passphrase.",
       "service_ids": [
         "irlwhatever",
         "irlhosting"
@@ -1277,15 +1436,19 @@
       "other_users": [],
       "sources": [
         {
+          "label": "IRLwhatever preset builder",
+          "url": "https://irlwhatever.com/deeplink/"
+        },
+        {
           "label": "IRLhosting setup QR code",
           "url": "https://irlhosting.com/tools/moblin-qr-code/"
         }
       ],
-      "notes": "No description from the maker was found; IRLhosting documents what its links carry."
+      "notes": "The maker's preset builder makes the links in the browser; it doesn't describe the format. Version 2 of the app imports connection details only."
     },
     {
       "id": "noalbs-config",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-27",
       "name": "NOALBS config.json",
       "group": "app-formats",
       "kind": "settings",
@@ -1314,7 +1477,7 @@
     },
     {
       "id": "h264",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "H.264 / AVC",
       "group": "hardware-codecs",
       "kind": "codec",
@@ -1361,22 +1524,25 @@
               "url": "https://www.via-la.com/licensing-2/avc-h-264/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "efficiency": null,
         "hardware": {
           "ios": {
             "encode": "yes",
             "decode": "yes",
-            "text": "Apple's own docs read here name HEVC, not H.264; iPhones still record and stream H.264.",
+            "text": "iPhones record H.264 when the camera format is set to Most Compatible, says Apple; High Efficiency records HEVC.",
             "sources": [
               {
                 "label": "Apple Support: HEIF and HEVC on Apple devices",
                 "url": "https://support.apple.com/en-us/116944"
+              },
+              {
+                "label": "Apple: iPhone 18 Pro specs",
+                "url": "https://www.apple.com/iphone-18-pro/specs/"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "android": {
             "encode": "yes",
@@ -1388,7 +1554,7 @@
                 "url": "https://developer.android.com/media/platform/supported-formats"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           },
           "rk3588": {
@@ -1401,7 +1567,7 @@
                 "url": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "intel": {
             "encode": "yes",
@@ -1413,7 +1579,7 @@
                 "url": "https://github.com/intel/media-driver#decodingencoding-features"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "nvidia": {
             "encode": "yes",
@@ -1425,7 +1591,7 @@
                 "url": "https://developer.nvidia.com/video-encode-decode-support-matrix"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "apple_mac": {
             "encode": "yes",
@@ -1437,20 +1603,24 @@
                 "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         },
         "ingest": {
           "twitch": {
             "value": "yes",
-            "text": "Yes. Twitch's help pages need JavaScript; this follows OBS's services.json, which lists H.264 for Twitch.",
+            "text": "Yes; Twitch's guidelines give settings for x264 and NVENC, and OBS lists only H.264 for Twitch.",
             "sources": [
+              {
+                "label": "Twitch Help: broadcasting guidelines",
+                "url": "https://help.twitch.tv/s/article/broadcasting-guidelines"
+              },
               {
                 "label": "OBS services.json (Twitch, YouTube entries)",
                 "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "yes",
@@ -1465,7 +1635,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "yes",
@@ -1476,14 +1646,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "hevc",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "HEVC / H.265",
       "group": "hardware-codecs",
       "kind": "codec",
@@ -1546,7 +1716,7 @@
               "url": "https://www.via-la.com/licensing-2/hevc-vvc/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "efficiency": {
           "compared_with": [
@@ -1559,7 +1729,7 @@
               "url": "https://www.itu.int/net/pressoffice/press_releases/2013/01.aspx"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "hardware": {
           "ios": {
@@ -1572,7 +1742,7 @@
                 "url": "https://support.apple.com/en-us/116944"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "android": {
             "encode": "some",
@@ -1584,7 +1754,7 @@
                 "url": "https://developer.android.com/media/platform/supported-formats"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           },
           "rk3588": {
@@ -1597,7 +1767,7 @@
                 "url": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "intel": {
             "encode": "yes",
@@ -1609,19 +1779,19 @@
                 "url": "https://github.com/intel/media-driver#decodingencoding-features"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "nvidia": {
             "encode": "yes",
             "decode": "yes",
-            "text": "Encode from Pascal GPUs, decode from second-generation Maxwell.",
+            "text": "Encode from second-generation Maxwell GPUs; decode from Pascal, and on the GTX 950 and 960.",
             "sources": [
               {
                 "label": "NVIDIA video encode and decode support matrix",
                 "url": "https://developer.nvidia.com/video-encode-decode-support-matrix"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "apple_mac": {
             "encode": "yes",
@@ -1633,25 +1803,24 @@
                 "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         },
         "ingest": {
           "twitch": {
             "value": "some",
-            "text": "Not for a normal stream: Twitch's help pages need JavaScript; this follows OBS's services.json, which lists only H.264. Twitch said in 2024 its Enhanced Broadcasting beta was experimenting with HEVC.",
+            "text": "Not for a normal stream, where OBS lists only H.264. Partners and Affiliates can send HEVC for 2K streams through Enhanced Broadcasting, says Twitch.",
             "sources": [
+              {
+                "label": "Twitch Help: 2K streaming",
+                "url": "https://help.twitch.tv/s/article/stream-quality"
+              },
               {
                 "label": "OBS services.json (Twitch, YouTube entries)",
                 "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
-              },
-              {
-                "label": "Twitch blog: Enhanced Broadcasting beta (8 Jan 2024)",
-                "url": "https://blog.twitch.tv/en/2024/01/08/introducing-the-enhanced-broadcasting-beta/"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "yes",
@@ -1666,7 +1835,7 @@
                 "url": "https://support.google.com/youtube/answer/10349430"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -1681,14 +1850,14 @@
                 "url": "https://help.kick.com/en/articles/14994318-obs-or-streamlabs-not-connecting-to-kick"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "av1",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "AV1",
       "group": "hardware-codecs",
       "kind": "codec",
@@ -1735,7 +1904,7 @@
               "url": "https://sisvel.com/licensing-programmes/audio-and-video-coding-decoding/video-coding-platform-av1"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "efficiency": {
           "compared_with": [
@@ -1748,7 +1917,7 @@
               "url": "https://engineering.fb.com/2018/04/10/video-engineering/av1-beats-x264-and-libvpx-vp9-in-practical-use-case/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "hardware": {
           "ios": {
@@ -1761,7 +1930,7 @@
                 "url": "https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           },
           "android": {
@@ -1774,7 +1943,7 @@
                 "url": "https://developer.android.com/media/platform/supported-formats"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           },
           "rk3588": {
@@ -1787,7 +1956,7 @@
                 "url": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "intel": {
             "encode": "some",
@@ -1799,7 +1968,7 @@
                 "url": "https://github.com/intel/media-driver#decodingencoding-features"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "nvidia": {
             "encode": "some",
@@ -1811,7 +1980,7 @@
                 "url": "https://developer.nvidia.com/video-encode-decode-support-matrix"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "apple_mac": {
             "encode": "no",
@@ -1823,26 +1992,21 @@
                 "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           }
         },
         "ingest": {
           "twitch": {
-            "value": "some",
-            "text": "Not for a normal stream: Twitch's help pages need JavaScript; this follows OBS's services.json, which lists only H.264. Twitch said in 2024 its Enhanced Broadcasting beta was experimenting with AV1.",
+            "value": "no",
+            "text": "No; Twitch says it doesn't offer AV1 streaming at this time.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
-              },
-              {
-                "label": "Twitch blog: Enhanced Broadcasting beta (8 Jan 2024)",
-                "url": "https://blog.twitch.tv/en/2024/01/08/introducing-the-enhanced-broadcasting-beta/"
+                "label": "Twitch Help: 2K streaming",
+                "url": "https://help.twitch.tv/s/article/stream-quality"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "yes",
@@ -1853,7 +2017,7 @@
                 "url": "https://support.google.com/youtube/answer/2853702"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "no",
@@ -1864,14 +2028,14 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           }
         }
       }
     },
     {
       "id": "aac",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "AAC (Advanced Audio Coding)",
       "group": "hardware-codecs",
       "kind": "codec",
@@ -1914,22 +2078,21 @@
               "url": "https://www.via-la.com/licensing-2/aac/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "efficiency": null,
         "hardware": null,
         "ingest": {
           "twitch": {
             "value": "yes",
-            "text": "Most likely yes; Twitch's help pages need JavaScript; this follows OBS's services.json, which names no audio codec for Twitch.",
+            "text": "Yes; Twitch's guidelines ask for AAC-LC, stereo or mono.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch Help: broadcasting guidelines",
+                "url": "https://help.twitch.tv/s/article/broadcasting-guidelines"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "yes",
@@ -1940,7 +2103,7 @@
                 "url": "https://support.google.com/youtube/answer/2853702"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "unknown",
@@ -1951,7 +2114,7 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           }
         }
@@ -1959,7 +2122,7 @@
     },
     {
       "id": "opus",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "Opus",
       "group": "hardware-codecs",
       "kind": "codec",
@@ -2005,7 +2168,7 @@
               "url": "https://opus-codec.org/license/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "efficiency": {
           "compared_with": [
@@ -2018,21 +2181,20 @@
               "url": "https://opus-codec.org/comparison/"
             }
           ],
-          "checked_on": "2026-11-15"
+          "checked_on": "2026-12-27"
         },
         "hardware": null,
         "ingest": {
           "twitch": {
-            "value": "unknown",
-            "text": "Twitch's help pages need JavaScript; this follows OBS's services.json, which names no audio codec for Twitch.",
+            "value": "no",
+            "text": "Not listed; Twitch's guidelines ask for AAC-LC.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch Help: broadcasting guidelines",
+                "url": "https://help.twitch.tv/s/article/broadcasting-guidelines"
               }
             ],
-            "checked_on": "2026-11-15",
-            "unverified": true
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
@@ -2043,7 +2205,7 @@
                 "url": "https://support.google.com/youtube/answer/2853702"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "kick": {
             "value": "unknown",
@@ -2054,7 +2216,7 @@
                 "url": "https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com"
               }
             ],
-            "checked_on": "2026-11-15",
+            "checked_on": "2026-12-27",
             "unverified": true
           }
         }
@@ -2094,7 +2256,7 @@
     },
     {
       "id": "hdmi",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "HDMI",
       "group": "hardware-codecs",
       "kind": "interface",
@@ -2219,8 +2381,34 @@
       "notes": "A v0 draft; field names can still change. No app writes or reads it yet."
     },
     {
+      "id": "srtla2",
+      "checked_on": "2026-12-27",
+      "name": "SRTLA version 2: description and tests",
+      "group": "steward-projects",
+      "kind": "data",
+      "status": "proposed",
+      "openness": "open",
+      "licence": "CC BY 4.0 (text); MIT (code)",
+      "maker": "IRL Commons",
+      "url": "https://srtla2.irlcommons.org/",
+      "description": "A description of SRTLA version 2 as current programs use it, a page comparing the implementations, and automated tests of senders and receivers.",
+      "service_ids": [],
+      "other_users": [],
+      "sources": [
+        {
+          "label": "srtla2 README",
+          "url": "https://github.com/irl-commons/srtla2"
+        },
+        {
+          "label": "srtla2-tests README",
+          "url": "https://github.com/irl-commons/srtla2-tests"
+        }
+      ],
+      "notes": "An individual draft, open for comments, with no formal standing in a standards body. SRTLA itself was created by the BELABOX project and has its own entry."
+    },
+    {
       "id": "irl-commons",
-      "checked_on": "2026-11-15",
+      "checked_on": "2026-12-27",
       "name": "irl-commons",
       "group": "steward-projects",
       "kind": "data",
@@ -2238,7 +2426,7 @@
           "url": "https://github.com/irl-commons/irl-commons"
         }
       ],
-      "notes": "A v0 catalogue. No outside users are named yet, and the npm package is not published."
+      "notes": "A v0 catalogue, published on npm as @irl-commons/data. No outside users are named yet."
     }
   ]
 }
