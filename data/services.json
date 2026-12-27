@@ -808,7 +808,7 @@
       "open_source": false,
       "licence": "PolyForm Perimeter 1.0.1 (source-available); the licence-check files are under the Elastic License 2.0",
       "status": null,
-      "description": "A self-hosted relay server that takes SRTLA and SRT in and serves SRT out to OBS. Each stream has its own publish and play keys, managed in OpenIRL Console in the browser, and a stats address that NOALBS 2.14 or newer reads. Version 2 replaces the earlier srtla-receiver stack. Plugins that need a licence key add RTMP, RIST and webhooks. A different project from Halveknots' OpenIRL under Production.",
+      "description": "A self-hosted receiver that takes SRTLA and SRT in and serves SRT out to OBS. Each stream has its own publish and play keys, managed in OpenIRL Console in the browser, and a stats address that NOALBS 2.14 or newer reads. Version 2 replaces the earlier srtla-receiver stack. Plugins that need a licence key add RTMP, RIST and webhooks. A different project from Halveknots' OpenIRL under Production.",
       "platforms": [
         "linux"
       ],
