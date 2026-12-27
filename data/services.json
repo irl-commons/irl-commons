@@ -2382,8 +2382,8 @@
       ],
       "open_source": true,
       "licence": "MIT",
-      "status": null,
-      "description": "A self-hosted RTMP, RTMPS and Enhanced RTMP server for OBS and FFmpeg, with live stats; NOALBS reads it as the OpenRTMP server type. A new project, started in June 2026.",
+      "status": "alpha",
+      "description": "A self-hosted RTMP, RTMPS and Enhanced RTMP server for OBS and FFmpeg, with live stats; NOALBS 2.19.0 and newer reads it as the OpenRTMP server type. No SRT. Started in June 2026; its README calls it alpha.",
       "platforms": [
         "linux"
       ],
@@ -2396,21 +2396,21 @@
           "label": "GitHub issues",
           "url": "https://github.com/OpenRTMP/librtmp2-server/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-21",
           "source": "https://github.com/OpenRTMP/librtmp2-server/issues"
         },
         {
           "label": "OpenRTMP docs",
           "url": "https://openrtmp.org/docs/",
           "kind": "docs",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-21",
           "source": "https://openrtmp.org/"
         },
         {
           "label": "OpenRTMP discussions",
           "url": "https://github.com/OpenRTMP/community/discussions",
           "kind": "forum",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-21",
           "source": "https://openrtmp.org/"
         }
       ],
@@ -2419,7 +2419,7 @@
         "relay",
         "stats-url"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-21"
     },
     {
       "id": "vdo-ninja",
@@ -2801,6 +2801,70 @@
           "note": "Managed OSC plans include production hours. No prices copied into the catalogue; software self-hosting and managed hosting are separate options."
         }
       ]
+    },
+    {
+      "id": "irl-com-de",
+      "name": "IRL.com.de",
+      "kind": "relay",
+      "role": "relay",
+      "class": "bonding",
+      "hosting": "service",
+      "maker": "IRL.com.de",
+      "url": "https://irl.com.de/",
+      "links": [],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Free stream relays over SRT, SRTLA, RTMP and RTMPS, hosted in Germany, with live stats, push to several platforms and a panel in German and English. Sign-in with Twitch or Kick. A private, non-commercial project, and its terms promise no uptime. Its servers are the open-source sls-srtla and librtmp2-server.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "receiver"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "IRL.com.de guides",
+          "url": "https://irl.com.de/guide/",
+          "kind": "docs",
+          "checked_on": "2026-12-21",
+          "source": "https://irl.com.de/"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "relay",
+        "srtla",
+        "stats-url"
+      ],
+      "sources": [
+        {
+          "kind": "public primary",
+          "url": "https://irl.com.de/faq/",
+          "read_on": "2026-12-21",
+          "note": "Protocols, sign-in, default limits, fair use, no recording"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://irl.com.de/terms-of-use/",
+          "read_on": "2026-12-21",
+          "note": "Free, no availability promise"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://changelog.irl.com.de/",
+          "read_on": "2026-12-21",
+          "note": "SRT and SRTLA on sls-srtla since v0.9.5, 18 December 2026"
+        },
+        {
+          "kind": "public primary",
+          "url": "https://irl.com.de/about/",
+          "read_on": "2026-12-21",
+          "note": "Hosting in Germany, private project, librtmp2-server"
+        }
+      ],
+      "checked_on": "2026-12-21"
     }
   ]
 }
