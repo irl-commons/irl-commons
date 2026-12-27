@@ -28,14 +28,14 @@
           "label": "GitHub issues",
           "url": "https://github.com/dimadesu/bond-bunny/issues",
           "kind": "github",
-          "checked_on": "2026-11-14",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/bond-bunny/issues"
         },
         {
           "label": "Developer Discord",
           "url": "https://discord.gg/2UzEkU2AJW",
           "kind": "discord",
-          "checked_on": "2026-11-16",
+          "checked_on": "2026-12-27",
           "source": "https://github.com/dimadesu/bond-bunny"
         }
       ],
@@ -45,7 +45,7 @@
         "srtla",
         "srt"
       ],
-      "checked_on": "2026-11-14"
+      "checked_on": "2026-12-27"
     },
     {
       "id": "brix",
