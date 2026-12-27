@@ -1,9 +1,12 @@
 // Validate ../data with zod, run the cross-reference checks, make sure the
 // committed JSON Schema matches the zod schemas, and invalid fixtures are rejected. Exit 1 on any problem.
 import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { files, guideTitle, planFacts, RolesByKind, wordAliases, type FileName } from "../schema/src/schema.ts";
 import { exported, partsJson } from "./export.ts";
 import { comparisonFacts } from "./stale.ts";
+import { treeFiles } from "./tree.ts";
 
 const here = (p: string) => new URL(p, import.meta.url);
 const problems: string[] = [];
@@ -218,17 +221,12 @@ export const CONTACT_INVITE = "https://disco" + "rd.gg/KChVwU6fjk";
 export const CONTACT_FILES = new Set(["README.md", "CONTRIBUTING.md"]);
 
 // Scan the distributable repository tree as well as the parsed datasets.
-function scanTree(dir: URL): void {
-  for (const entry of readdirSync(dir, {withFileTypes: true})) {
-    if ([".git", "node_modules", "__pycache__", ".catalogue-watch"].includes(entry.name)) continue;
-    const path = new URL(entry.name + (entry.isDirectory() ? "/" : ""), dir);
-    if (entry.isDirectory()) { scanTree(path); continue; }
-    let text = readFileSync(path, "utf8");
-    if (CONTACT_FILES.has(path.href.slice(here("../").href.length))) text = text.replaceAll(CONTACT_INVITE, "");
-    if (FORBIDDEN.test(text)) problems.push(`tree: ${entry.name}: private reference`);
-  }
+const root = fileURLToPath(here("../"));
+for (const path of treeFiles(root)) {
+  let text = readFileSync(join(root, path), "utf8");
+  if (CONTACT_FILES.has(path)) text = text.replaceAll(CONTACT_INVITE, "");
+  if (FORBIDDEN.test(text)) problems.push(`tree: ${path}: private reference`);
 }
-scanTree(here("../"));
 
 const data = {} as Record<FileName, any>;
 for (const name of Object.keys(files) as FileName[]) {
