@@ -234,16 +234,16 @@
           "url": "https://github.com/BELABOX/srtla"
         },
         {
+          "label": "SRTLA version 2, an independent draft by IRL Commons",
+          "url": "https://srtla2.irlcommons.org/"
+        },
+        {
           "label": "go-irl README",
           "url": "https://github.com/e04/go-irl"
         },
         {
           "label": "OpenIRL srtla-receiver README",
           "url": "https://github.com/OpenIRL/srtla-receiver"
-        },
-        {
-          "label": "SRTLA version 2, an independent draft by IRL Commons",
-          "url": "https://srtla2.irlcommons.org/"
         }
       ],
       "notes": "The reference code and its README describe it; BELABOX has no separate spec. IRL Commons publishes an independent draft description of version 2, with a comparison of implementations. srtla2 is incompatible with earlier srtla. BELABOX marks its own receiver (srtla_rec) unsupported and points to BELABOX Cloud; the other receivers are independent implementations. Sender support follows the services.json entries.",
@@ -299,14 +299,14 @@
         "ingest": {
           "twitch": {
             "value": "no",
-            "text": "Not listed; Twitch's help pages need JavaScript; this follows OBS's services.json, whose Twitch servers are all rtmp:// addresses.",
+            "text": "Not listed; Twitch takes streams over RTMP.",
             "sources": [
               {
-                "label": "OBS services.json (Twitch, YouTube entries)",
-                "url": "https://github.com/obsproject/obs-studio/blob/7fc60ea38122e84681767c100d0ef3a82fe2dcf4/plugins/rtmp-services/data/services.json"
+                "label": "Twitch developer docs: video broadcast",
+                "url": "https://dev.twitch.tv/docs/video-broadcast/"
               }
             ],
-            "checked_on": "2026-11-15"
+            "checked_on": "2026-12-27"
           },
           "youtube": {
             "value": "no",
