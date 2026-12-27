@@ -204,7 +204,7 @@
         "cloud-obs",
         "noalbs"
       ],
-      "source": "https://github.com/OpenIRL/srtla-receiver",
+      "source": "https://github.com/OpenIRL/openirl-relay",
       "uncertain": false,
       "checked_on": "2026-11-14",
       "naming": {
