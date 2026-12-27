@@ -1,5 +1,9 @@
 name: Governance review trigger
+# Reports nothing itself: when it completes, governance.yml checks the open PRs from main. The PR events are here
+# because GitHub blocks pull_request_target in public repositories by default.
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, labeled, unlabeled]
   pull_request_review:
     types: [submitted, edited, dismissed]
 permissions: {}
