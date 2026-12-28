@@ -2681,6 +2681,66 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "streamkit",
+      "name": "StreamKit",
+      "kind": "production",
+      "role": "production",
+      "class": "production",
+      "hosting": null,
+      "maker": "saftman",
+      "url": "https://github.com/saftman/streamkit",
+      "links": [
+        {
+          "label": "Releases",
+          "url": "https://github.com/saftman/streamkit/releases"
+        }
+      ],
+      "open_source": true,
+      "licence": "MIT",
+      "status": "alpha",
+      "description": "Generates a MediaMTX relay configuration, tests the OBS WebSocket connection and shows the measured bitrate of a local relay in a dashboard. Live OBS scene switching is not yet available.",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "part": [
+        "obs",
+        "receiver"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "First IRL stream",
+          "url": "https://github.com/saftman/streamkit/blob/v0.3.0-alpha/docs/guides/first-stream.md",
+          "kind": "docs",
+          "checked_on": "2026-12-28",
+          "source": "https://github.com/saftman/streamkit/blob/v0.3.0-alpha/README.md"
+        },
+        {
+          "label": "GitHub issues",
+          "url": "https://github.com/saftman/streamkit/issues",
+          "kind": "github",
+          "checked_on": "2026-12-28",
+          "source": "https://github.com/saftman/streamkit/issues"
+        },
+        {
+          "label": "GitHub discussions",
+          "url": "https://github.com/saftman/streamkit/discussions",
+          "kind": "forum",
+          "checked_on": "2026-12-28",
+          "source": "https://github.com/saftman/streamkit/discussions"
+        }
+      ],
+      "tags": [],
+      "words": [
+        "relay",
+        "bitrate",
+        "scene"
+      ],
+      "checked_on": "2026-12-28"
+    },
+    {
       "id": "belabox-wiki",
       "name": "BELABOX wiki",
       "kind": "community",
