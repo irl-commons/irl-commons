@@ -3122,6 +3122,56 @@
       "checked_on": "2026-12-27"
     },
     {
+      "id": "irlcontrol",
+      "name": "IRLControl",
+      "kind": "production",
+      "role": "production",
+      "class": "cloud",
+      "hosting": "service",
+      "maker": "datagutt",
+      "url": "https://irlcontrol.com/",
+      "links": [],
+      "open_source": false,
+      "licence": null,
+      "status": null,
+      "description": "A hosted dashboard that shows stream health and switches OBS scenes through one browser source, with Twitch and Kick chat commands, limited access for mods and remote control for Moblin and BELABOX. Free with several stream servers; the paid IRLServer relay adds longer history, webhooks and the BELABOX remote.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "obs",
+        "sender"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "IRLControl setup guide",
+          "url": "https://irlserver.com/guides/automatic-scene-switching-irlcontrol",
+          "kind": "docs",
+          "checked_on": "2026-12-30",
+          "source": "https://irlserver.com/guides/automatic-scene-switching-irlcontrol"
+        },
+        {
+          "label": "IRLServer Discord",
+          "url": "https://irlserver.com/discord",
+          "kind": "discord",
+          "checked_on": "2026-12-30",
+          "source": "https://irlserver.com/"
+        }
+      ],
+      "tags": [
+        "scene-control"
+      ],
+      "words": [
+        "noalbs",
+        "brb",
+        "scene",
+        "bitrate",
+        "fix-feed"
+      ],
+      "checked_on": "2026-12-30"
+    },
+    {
       "id": "smooth-media-source",
       "name": "Smooth Media Source",
       "kind": "production",
