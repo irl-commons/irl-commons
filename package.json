@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/irl-commons/irl-commons/issues"
   },
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.5.0",
   "files": [
     "data/*.json",
     "data/README.md",
