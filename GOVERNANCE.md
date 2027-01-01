@@ -1,5 +1,7 @@
 # Governance (draft)
 
+For the short version, read [STEWARDSHIP.md](STEWARDSHIP.md).
+
 ## Principles
 
 - Sources settle facts. Public evidence decides data corrections, not votes.
