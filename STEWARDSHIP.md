@@ -23,7 +23,7 @@ A new steward is added in a public pull request. It's unpaid work, and you can s
 - **With more stewards:** after 90 days without a commit, review or reply, the others can give 14 days' public notice and take over the tasks and the access.
 - **Today:** there is no second steward, so nobody could take over that way. Filling the open seat comes first for that reason.
 - **At any time:** anyone can copy the data and the code and carry on. The [data licence](LICENSE-DATA) asks for credit, and the [code licence](LICENSE) asks you to keep its notice.
-- **How you'd notice:** every entry shows the date it was last checked. If nobody looks after the data, those dates get old.
+- **How you'd notice:** entries show the date they were last checked. If nobody looks after the data, those dates get old.
 
 ## Conflicts of interest
 
