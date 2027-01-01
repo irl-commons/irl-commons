@@ -1,11 +1,11 @@
 # Who looks after IRL Commons
 
-One person does, for now: [`pjeweb`](https://github.com/pjeweb). A second seat is open. The list is in [stewards.json](stewards.json), and the full rules are in [GOVERNANCE.md](GOVERNANCE.md). If this page and the rules differ, the rules count.
+One person does, for now: [`pjeweb`](https://github.com/pjeweb). A second seat is open. The list is in [stewards.json](https://github.com/irl-commons/irl-commons/blob/main/stewards.json), and the full rules are in [GOVERNANCE.md](GOVERNANCE.md). If this page and the rules differ, the rules count.
 
 ## Who decides
 
 - **Facts:** the source decides. If a public source shows that an entry is wrong, the entry changes, whoever reports it.
-- **Everything else:** the steward decides in public pull requests. With only one steward, nobody has to approve a change before it goes in. You can still read every change, question it and ask for a correction. An objection to a rule change holds it until it's settled.
+- **Everything else:** the steward decides in public pull requests. With only one steward, nobody has to approve a change before it goes in. You can still read every change, question it and ask for a correction. A steward can hold up a rule change for up to 14 days, by naming a written rule and suggesting a fix.
 - **Once there are two stewards:** a change to the data needs the approval of a steward with no ties to it. A change to the rules also waits seven days for objections.
 
 Starting the project gives no extra rights.
@@ -14,15 +14,13 @@ Starting the project gives no extra rights.
 
 - **Help with the data:** correct an entry, add one, or confirm that one is still right. You don't need a role for that, or a GitHub account. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 - **Review:** comment on any open pull request. Check the source and say what you found.
-- **Become a steward:** say so in [Discussions](https://github.com/irl-commons/irl-commons/discussions), and name your ties to products in IRL streaming. It helps if you've sent or reviewed a few changes first. Ties don't rule you out. They mean you don't approve changes to those products or their direct competitors.
-
-A new steward is added in a public pull request. It's unpaid work, and you can stop at any time.
+- **Become a steward:** introduce yourself in [Discussions](https://github.com/irl-commons/irl-commons/discussions), and name your ties to products in IRL streaming. The current steward can then propose adding you in a public pull request. Ties don't rule you out. They mean you don't approve changes to those products or their direct competitors.
 
 ## If the maintainer stops
 
 - **With more stewards:** after 90 days without a commit, review or reply, the others can give 14 days' public notice and take over the tasks and the access.
 - **Today:** there is no second steward, so nobody could take over that way. Filling the open seat comes first for that reason.
-- **At any time:** anyone can copy the data and the code and carry on. The [data licence](LICENSE-DATA) asks for credit, and the [code licence](LICENSE) asks you to keep its notice.
+- **At any time:** anyone can copy the data and the code and carry on. If you share the data, keep the credit and the notices, link the [data licence](LICENSE-DATA) and say what you changed. If you share the code, keep the copyright and permission notice from the [code licence](LICENSE).
 - **How you'd notice:** entries show the date they were last checked. If nobody looks after the data, those dates get old.
 
 ## Conflicts of interest
