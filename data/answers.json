@@ -395,6 +395,333 @@
         }
       ],
       "checked_on": "2026-12-27"
+    },
+    {
+      "id": "picture-blocky",
+      "question": "The picture goes blocky when I move",
+      "summary": "Movement needs more data than a still picture. Either the bitrate is too low for your resolution and frame rate, or pieces get lost on the way and can't be sent again in time.",
+      "checks": [
+        {
+          "part": "sender",
+          "text": "Compare your bitrate with the platform's recommendation for your resolution, frame rate and codec."
+        },
+        {
+          "part": "sender",
+          "text": "If your connection can't carry that bitrate, lower the resolution or frame rate. Then test again while you walk."
+        },
+        {
+          "part": "receiver",
+          "text": "Watch the receiver's dropped packets during the test. If they keep rising, raise its latency setting a little."
+        }
+      ],
+      "words": [
+        "bitrate",
+        "packet-loss",
+        "srt-latency",
+        "adaptive-bitrate"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "YouTube Help: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
+        },
+        {
+          "label": "MDN: video codec guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+        },
+        {
+          "label": "SRT: statistics reference",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/API/statistics.md"
+        },
+        {
+          "label": "SRT: live streaming guide",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/features/live-streaming.md"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "picture-judder",
+      "question": "The picture hitches every few seconds",
+      "summary": "Two parts of your setup may run at different frame rates. Even 59.94 and 60 aren't the same, so now and then a frame is repeated or left out.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Look up the exact frame rate your camera sends. 59.94 and 60 are different settings, and so are 29.97 and 30."
+        },
+        {
+          "part": "sender",
+          "text": "Set the capture input and the stream to that same frame rate."
+        },
+        {
+          "part": "sender",
+          "text": "Pan the camera slowly and watch the preview. If it still hitches, try another rate that every part supports."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Apple: HLS authoring specification",
+          "url": "https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html"
+        },
+        {
+          "label": "FFmpeg documentation",
+          "url": "https://ffmpeg.org/ffmpeg.html"
+        },
+        {
+          "label": "OBS: video capture sources",
+          "url": "https://obsproject.com/kb/video-capture-sources"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "colours-washed-out",
+      "question": "The colours look grey or the shadows are black",
+      "summary": "The camera and the capture input may read brightness differently, one as full range and the other as limited. Bright and dark parts then come out wrong.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Check which range the camera's HDMI output uses: limited or full."
+        },
+        {
+          "part": "camera",
+          "text": "Set the capture input to the same range. Then compare the darkest and brightest parts of the picture."
+        },
+        {
+          "part": "camera",
+          "text": "For a normal stream without HDR, use a standard Rec. 709 picture profile on the camera."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Sony: HDMI dynamic range setting",
+          "url": "https://helpguide.sony.net/vpl/phz51/v1/en/contents/TP1000768741.html"
+        },
+        {
+          "label": "OBS: video capture sources",
+          "url": "https://obsproject.com/kb/video-capture-sources"
+        },
+        {
+          "label": "YouTube Help: live encoder settings",
+          "url": "https://support.google.com/youtube/answer/2853702"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "sound-robotic",
+      "question": "The sound turns robotic or crunchy after a dropout",
+      "summary": "When a dropout leaves a long gap in the video, OBS can fail to line up sound and picture again. The sound then stutters or turns robotic.",
+      "checks": [
+        {
+          "part": "obs",
+          "text": "Restart the source that plays your feed, then listen again."
+        },
+        {
+          "part": "receiver",
+          "text": "Look at the receiver's dropped packets. If they keep rising, raise its latency setting a little."
+        },
+        {
+          "part": "obs",
+          "text": "If it keeps happening, use a source made for live feeds over weak connections. Those recover without a restart."
+        }
+      ],
+      "words": [
+        "packet-loss",
+        "srt-latency",
+        "source",
+        "fix-feed"
+      ],
+      "services": [
+        "obs-irl-source",
+        "smooth-media-source"
+      ],
+      "sources": [
+        {
+          "label": "BELABOX: OBS media source audio glitching",
+          "url": "https://belabox.net/obs-audio-glitching.html"
+        },
+        {
+          "label": "SRT: statistics reference",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/API/statistics.md"
+        },
+        {
+          "label": "SRT: live streaming guide",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/features/live-streaming.md"
+        },
+        {
+          "label": "OBS IRL Source: README",
+          "url": "https://github.com/irlserver/obs-irl-source"
+        },
+        {
+          "label": "Smooth Media Source: README",
+          "url": "https://github.com/sniffingpickles/obs-smooth-media"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "sound-out-of-sync",
+      "question": "The sound doesn't match my lips",
+      "summary": "First find out where the delay is. Bluetooth headphones can play sound late while viewers hear it on time. After a dropout, OBS can also lose the timing.",
+      "checks": [
+        {
+          "text": "Watch a recording of the stream with wired headphones or a built-in speaker, not over Bluetooth."
+        },
+        {
+          "part": "camera",
+          "text": "If the sound is only late over Bluetooth, the stream is fine. Leave the mic's timing alone."
+        },
+        {
+          "part": "obs",
+          "text": "If it started after a dropout, restart the source that plays your feed. Then compare again."
+        }
+      ],
+      "words": [
+        "latency",
+        "source",
+        "fix-feed"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Sony: A/V sync setting for Bluetooth sound",
+          "url": "https://helpguide.sony.net/tv/jusltn1/v1/en-003/04-06_02.html"
+        },
+        {
+          "label": "Espressif: Bluetooth audio (A2DP) reference",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/esp_a2dp.html"
+        },
+        {
+          "label": "BELABOX: OBS media source audio glitching",
+          "url": "https://belabox.net/obs-audio-glitching.html"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "alerts-overlay-gone",
+      "question": "My alerts or overlay disappeared",
+      "summary": "Alerts and overlays are often web pages that OBS shows. The page may not have loaded, or OBS may unload it while it's hidden.",
+      "checks": [
+        {
+          "part": "obs",
+          "text": "Check that the overlay's source is in the scene that's live and isn't hidden."
+        },
+        {
+          "part": "obs",
+          "text": "Open the overlay's address in a normal browser and send a test alert. Nothing there either? Check the overlay service."
+        },
+        {
+          "part": "obs",
+          "text": "Refresh the source. If it vanishes after scene changes, turn off the option that shuts it down when not visible."
+        }
+      ],
+      "words": [
+        "browser-source",
+        "scene",
+        "source"
+      ],
+      "services": [
+        "obs-studio"
+      ],
+      "sources": [
+        {
+          "label": "OBS: Browser Source",
+          "url": "https://obsproject.com/kb/browser-source"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "hdmi-black",
+      "question": "The camera works, but the box shows black over HDMI",
+      "summary": "The HDMI input gets no picture it can use. The picture may be copy-protected, or its resolution or frame rate may be one the input can't take.",
+      "checks": [
+        {
+          "part": "camera",
+          "text": "Set the camera's HDMI output to a resolution and frame rate that the capture input supports."
+        },
+        {
+          "part": "camera",
+          "text": "On a console, turn off copy protection (HDCP) in the settings. A capture input can't take a protected picture."
+        },
+        {
+          "part": "camera",
+          "text": "Try another camera or player on the same cable and input. If that works, go through the first camera's settings."
+        }
+      ],
+      "words": [
+        "encoder"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "Blackmagic Design: UltraStudio tech specs",
+          "url": "https://www.blackmagicdesign.com/products/ultrastudiomini/techspecs"
+        },
+        {
+          "label": "PlayStation: PS5 FAQ",
+          "url": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/"
+        },
+        {
+          "label": "OBS: video capture sources",
+          "url": "https://obsproject.com/kb/video-capture-sources"
+        },
+        {
+          "label": "Linux kernel: query DV timings",
+          "url": "https://docs.kernel.org/userspace-api/media/v4l/vidioc-query-dv-timings.html"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "stream-delay-high",
+      "question": "Chat says I'm far behind",
+      "summary": "Each step on the way holds back some video. The viewer's player often holds the most, so start with the platform's settings.",
+      "checks": [
+        {
+          "part": "platform",
+          "text": "Pick the platform's lower-latency setting if it has one. Viewers may see more loading pauses."
+        },
+        {
+          "part": "platform",
+          "text": "Check that no extra delay is switched on for the broadcast."
+        },
+        {
+          "part": "receiver",
+          "text": "Lower the receiver's latency setting step by step. Go back up if the picture starts to break up."
+        }
+      ],
+      "words": [
+        "latency",
+        "srt-latency"
+      ],
+      "services": [],
+      "sources": [
+        {
+          "label": "YouTube Help: live streaming latency",
+          "url": "https://support.google.com/youtube/answer/7444635"
+        },
+        {
+          "label": "YouTube Live API: liveBroadcasts",
+          "url": "https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts"
+        },
+        {
+          "label": "SRT: live streaming guide",
+          "url": "https://github.com/Haivision/srt/blob/master/docs/features/live-streaming.md"
+        }
+      ],
+      "checked_on": "2027-01-01"
     }
   ]
 }
