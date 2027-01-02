@@ -213,3 +213,36 @@ test("keyForms covers the spellings a key takes in output", () => {
   for (const f of ["a b/c+d", "a%20b%2Fc%2Bd", "a%2520b%252Fc%252Bd", "a+b%2Fc%2Bd"]) assert.ok(forms.includes(f), f);
   assert.ok(containsKey("x=a%2520b%252Fc%252Bd", k), "double-encoded (as inside a moblin:// URL)");
 });
+
+test("audit regressions: braced secrets, mid-string userinfo, segmented/prefixed keys, PEM redaction, secret property names", () => {
+  const base = structuredClone(docs.find((d) => d.id === "example-srt-cloud")!) as any;
+  const cases: [string, (d: any) => void, string][] = [
+    ["braced high-entropy in note", (d) => { d.auth.note = "Key: {8fK2xQ9mZ3pL7vB1nR4t}"; }, "8fK2xQ9mZ3pL7vB1nR4t"],
+    ["braced UUID in summary", (d) => { d.summary = "Id {550e8400-e29b-41d4-9716-446655440000}"; }, "550e8400-e29b-41d4-9716-446655440000"],
+    ["braced cred param in docs", (d) => { d.docs = "https://docs.srtcloud.example.org/ingest?token={mySecretToken99}"; }, "mySecretToken99"],
+    ["mid-string userinfo in note", (d) => { d.auth.note = "Use rtmp://alice:hunter22@relay.example.org/live"; }, "hunter22"],
+    ["bare stream_key= in note", (d) => { d.auth.note = "stream_key=abc12345"; }, "abc12345"],
+    ["segmented 4-4-4-4-4 key", (d) => { d.auth.note = "Paste 7f3a-9k2m-p4q8-x1v6-w9z2"; }, "7f3a-9k2m-p4q8-x1v6-w9z2"],
+    ["prefixed live_ key", (d) => { d.auth.note = "live_987654321_AbCdEfGhIjKlMnOpQrSt"; }, "live_987654321_AbCdEfGhIjKlMnOpQrSt"],
+    ["secret inside property name", (d) => { d.x_acme_key_8fK2xQ9mZ3pL7vB1nR4t = "x"; }, "8fK2xQ9mZ3pL7vB1nR4t"],
+  ];
+  for (const [label, mutate, secret] of cases) {
+    const doc = structuredClone(base);
+    mutate(doc);
+    const strict = validateService(doc);
+    const reader = validateService(doc, { mode: "reader" });
+    assert.equal(strict.ok, false, `${label}: strict accepted`);
+    assert.equal(reader.ok, false, `${label}: reader accepted`);
+    for (const e of [...strict.errors, ...reader.errors]) {
+      assert.ok(!e.message.includes(secret), `${label}: message echoed secret: ${e.message}`);
+    }
+  }
+  const pem = "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0B\n-----END PRIVATE KEY-----";
+  const redactedPem = redactText(`leaked ${pem} end`);
+  assert.ok(!redactedPem.includes("MIIEvQIBADANBgkqhkiG9w0B"), redactedPem);
+  assert.ok(!redactedPem.includes("BEGIN PRIVATE KEY"), redactedPem);
+  assert.ok(!redactText("use 7f3a-9k2m-p4q8-x1v6-w9z2 and live_987654321_AbCdEfGhIjKlMnOpQrSt").includes("7f3a-9k2m"));
+  assert.ok(!redactText("use 7f3a-9k2m-p4q8-x1v6-w9z2 and live_987654321_AbCdEfGhIjKlMnOpQrSt").includes("AbCdEfGhIjKlMnOpQrSt"));
+  // Plain English "key=value" in prose stays allowed without false positives.
+  assert.deepEqual(scanForSecrets("Uses #!:: key=value pairs"), []);
+});

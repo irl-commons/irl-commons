@@ -203,3 +203,46 @@ test("loopback and registrable-domain helpers", () => {
   assert.equal(registrableDomain("a.b.provider.co.uk"), "provider.co.uk");
   assert.equal(registrableDomain("edge.provider.net"), "provider.net");
 });
+
+test("isLoopback rejects out-of-range IPv4 octets", () => {
+  assert.equal(isLoopback("127.999.0.1"), false);
+  assert.equal(isLoopback("127.0.0.256"), false);
+});
+
+test("discover enforces maxBytes while streaming chunked responses without Content-Length", async () => {
+  let chunksPulled = 0;
+  let cancelled = false;
+  const stream = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      chunksPulled += 1;
+      controller.enqueue(new Uint8Array(8192).fill(0x20));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  const res = await discover("https://srtcloud.example.org", {
+    maxBytes: 16384,
+    fetch: (async () => new Response(stream, { status: 200, headers: { "content-type": "application/json" } })) as typeof fetch,
+  });
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.includes("limit")));
+  assert.equal(cancelled, true);
+  assert.ok(chunksPulled <= 4, `should stop early, pulled ${chunksPulled} chunks`);
+});
+
+test("discover rejects raw-body userinfo in dropped duplicate key and flags cross-origin outputs", async () => {
+  const valid = JSON.parse(readFileSync(new URL("../well-known/.well-known/stream-service.json", import.meta.url), "utf8"));
+  const dupBody = `{"docs":"https://user:hunter22@srtcloud.example.org/x",${JSON.stringify(valid).slice(1)}`;
+  const r1 = await discover("https://srtcloud.example.org", {
+    fetch: (async () => new Response(dupBody, { status: 200, headers: { "content-type": "application/json" } })) as typeof fetch,
+  });
+  assert.equal(r1.ok, false);
+  assert.ok(r1.errors.some((e) => e.includes("userinfo")));
+
+  const { originBindingWarnings } = await import("../src/discovery.ts");
+  const withCrossOutput = structuredClone(valid);
+  withCrossOutput.outputs = [{ protocol: "hls", url: "https://cdn.other.example.net/live/{key}.m3u8" }];
+  const outWarnings = originBindingWarnings(withCrossOutput, "srtcloud.example.org");
+  assert.ok(outWarnings.some((w) => w.includes("outputs[0]") && w.includes("cdn.other.example.net")));
+});

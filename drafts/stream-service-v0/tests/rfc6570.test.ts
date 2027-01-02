@@ -271,10 +271,23 @@ test("numbers and booleans expand as strings", () => {
 });
 
 test("malformed templates throw TemplateError", () => {
-  for (const bad of ["{", "{var", "var}", "{}", "{=var}", "{!var}", "{var:0}", "{var:10000}", "{va r}", "{var:3*}", "a b{x}", "50%{x}", "{{x}}"]) {
+  for (const bad of ["{", "{var", "var}", "{}", "{=var}", "{!var}", "{var:0}", "{var:10000}", "{va r}", "{var:3*}", "a b{x}", "50%{x}", "{{x}}", "a\x7fb", "a\u0085b", "a\uD800b"]) {
     assert.throws(() => parseTemplate(bad), TemplateError, bad);
   }
   assert.throws(() => expand("{list:3}", { list: ["a"] }), TemplateError, "prefix on composite");
+  assert.throws(() => expand("{v}", { v: "bad\uD800surrogate" }), TemplateError, "lone surrogate in value");
+});
+
+test("matchTemplate handles prototype property names and avoids ReDoS", () => {
+  assert.deepEqual(matchTemplate("x/{toString}/{constructor}", "x/hello/world"), { toString: "hello", constructor: "world" });
+  const protoMatch = matchTemplate("x/{__proto__}", "x/val");
+  assert.ok(protoMatch && Object.prototype.hasOwnProperty.call(protoMatch, "__proto__"));
+  assert.equal(protoMatch!["__proto__"], "val");
+  assert.equal(Object.getPrototypeOf(protoMatch), Object.prototype);
+  const started = performance.now();
+  assert.equal(matchTemplate("{+a}{+b}{+c}{+d}{+e}{+f}!", "a".repeat(80)), null);
+  assert.equal(matchTemplate("{a}{b}{c}{d}{e}{f}!", "a".repeat(80)), null);
+  assert.ok(performance.now() - started < 500, "memoized matchTemplate stays bounded without ReDoS");
 });
 
 test("templateVariables lists names in order", () => {

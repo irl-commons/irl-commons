@@ -186,7 +186,7 @@ export class Validator {
     let node: unknown = this.root;
     for (const raw of ref.slice(1).split("/").slice(1)) {
       const key = decodeURIComponent(raw).replace(/~1/g, "/").replace(/~0/g, "~");
-      if (node === null || typeof node !== "object" || !(key in (node as object))) {
+      if (node === null || typeof node !== "object" || !Object.prototype.hasOwnProperty.call(node, key)) {
         throw new SchemaCompileError(`unresolvable reference '${ref}'`);
       }
       node = (node as Record<string, unknown>)[key];
@@ -283,7 +283,7 @@ export class Validator {
       const obj = v as Record<string, unknown>;
       const keys = Object.keys(obj);
       if (Array.isArray(s.required)) {
-        for (const r of s.required as string[]) if (!(r in obj)) err("required", `${pyRepr(r)} is a required property`);
+        for (const r of s.required as string[]) if (!Object.prototype.hasOwnProperty.call(obj, r)) err("required", `${pyRepr(r)} is a required property`);
       }
       if (typeof s.minProperties === "number" && keys.length < s.minProperties) {
         err("minProperties", `${pyRepr(v)} does not have enough properties`);
@@ -293,8 +293,8 @@ export class Validator {
       }
       if (s.dependentRequired && typeof s.dependentRequired === "object") {
         for (const [k, deps] of Object.entries(s.dependentRequired as Record<string, string[]>)) {
-          if (!(k in obj)) continue;
-          for (const d of deps) if (!(d in obj)) err("dependentRequired", `${pyRepr(d)} is a dependency of ${pyRepr(k)}`);
+          if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+          for (const d of deps) if (!Object.prototype.hasOwnProperty.call(obj, d)) err("dependentRequired", `${pyRepr(d)} is a dependency of ${pyRepr(k)}`);
         }
       }
       const props = (s.properties ?? {}) as Record<string, Schema>;

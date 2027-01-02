@@ -55,7 +55,7 @@ async function bundle(): Promise<string> {
     entrypoints: [join(ROOT, "src/web/app.ts")],
     target: "browser",
     format: "iife",
-    minify: { whitespace: true, syntax: true, identifiers: false },
+    minify: false,
     sourcemap: "none",
   });
   if (!r.success) throw new Error(`bundle failed: ${JSON.stringify(r.logs)}`);

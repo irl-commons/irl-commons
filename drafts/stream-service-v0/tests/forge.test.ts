@@ -167,3 +167,15 @@ test("every format id has a result and NOALBS types cover the schema's shapes", 
   const schema = JSON.parse(readFileSync(`${ROOT}/schema/stream-service-v0.schema.json`, "utf8"));
   assert.deepEqual(Object.keys(NOALBS_TYPES).sort(), [...schema.$defs.stats.properties.shape.anyOf[0].enum].sort());
 });
+
+test("forge rejects invalid IPv4 host, control chars in name, and catches query-form {?name}", () => {
+  const box = load("selfhost-mediamtx");
+  assert.throws(() => forgeLinks(box, { key: KEY, host: "999.999.999.999" }), /not a host name/);
+  assert.throws(() => forgeLinks(box, { key: KEY, host: "box.example.org", name: "bad\nname" }), /control characters/);
+  const queryNameDoc = {
+    ...box,
+    ingest: [{ protocol: "whip" as const, url: "https://{host}/whip{?name}", key_in: "bearer" as const }],
+  };
+  assert.throws(() => forgeLinks(queryNameDoc, { key: KEY, host: "box.example.org" }), /needs a stream name/);
+  assert.ok(forgeLinks(queryNameDoc, { key: KEY, host: "box.example.org", name: "cam1" }).links.generic.ok);
+});

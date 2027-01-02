@@ -67,7 +67,13 @@
         "invalid/39-secret-streamid-pass-field.json",
         "invalid/40-secret-private-key-in-extension.json",
         "invalid/41-secret-hex-key-in-stats-url.json",
-        "invalid/42-secret-literal-whip-path.json"
+        "invalid/42-secret-literal-whip-path.json",
+        "invalid/43-secret-braced-in-note.json",
+        "invalid/44-secret-braced-param-in-docs.json",
+        "invalid/45-secret-userinfo-in-note.json",
+        "invalid/46-secret-segmented-stream-key.json",
+        "invalid/47-secret-twitch-style-key.json",
+        "invalid/48-invalid-port-out-of-range.json"
       ]
     }
   }

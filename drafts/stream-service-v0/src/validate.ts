@@ -126,8 +126,8 @@ function rules(doc: Obj): Problem[] {
       err(`/ingest/${i}/srt/streamid`, "key", `{key} is in the stream ID but key_in is '${keyIn ?? "unset"}'`);
     }
     const url = str(ing.url);
-    if (url && (keyIn === "streamid") && usesVar(url, "key")) {
-      err(`/ingest/${i}/url`, "key", "{key} is in the URL but key_in is 'streamid'");
+    if (url && (keyIn === "streamid" || keyIn === "bearer" || keyIn === "passphrase" || keyIn === "none") && usesVar(url, "key")) {
+      err(`/ingest/${i}/url`, "key", `{key} is in the URL but key_in is '${keyIn}'`);
     }
     for (const range of [isObj(ing.srt) ? ing.srt.latency_ms : undefined, isObj(ing.rist) ? ing.rist.buffer_ms : undefined]) {
       if (!isObj(range)) continue;
@@ -154,6 +154,18 @@ function rules(doc: Obj): Problem[] {
     });
   }
 
+  // URL port bounds: ports must be in 1..65535.
+  for (const site of templateSites(doc)) {
+    if (site.kind !== "url") continue;
+    const pm = /^[a-z][a-z0-9+.-]*:\/\/(?:\{host\}|[^/?#:]+):([0-9]+)(?:[/?]|$)/i.exec(site.template);
+    if (pm) {
+      const port = Number(pm[1]);
+      if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        err(site.path, "port", `port ${pm[1]} is outside 1-65535`);
+      }
+    }
+  }
+
   // Transport security: a hosted service publishes https endpoints only.
   if (hosted) {
     for (const site of templateSites(doc)) {
@@ -176,7 +188,7 @@ export function validateService(doc: unknown, opts: { readonly mode?: ValidateMo
     else errors.push(p);
   }
   if (isObj(doc)) errors.push(...rules(doc).map((p) => ({ ...p, message: redactText(p.message) })));
-  for (const f of scanForSecrets(doc)) errors.push({ path: f.path, layer: "rules", code: "secret", message: f.message });
+  for (const f of scanForSecrets(doc)) errors.push({ path: f.path, layer: "rules", code: "secret", message: redactText(f.message) });
   return { ok: errors.length === 0, errors, warnings };
 }
 

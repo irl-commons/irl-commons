@@ -15,6 +15,7 @@ import { diagnosticExport } from "../redact.ts";
 import { renderWellKnown } from "../discovery.ts";
 import { parseAny } from "../parsers.ts";
 import { containsKey, keyForms, redactText } from "../secrets.ts";
+import { templateVariables } from "../rfc6570.ts";
 import { encodeText, toSvg, QrError } from "../qr.ts";
 import type { Ingest, Need, ServiceDoc } from "../types.ts";
 
@@ -229,7 +230,7 @@ export function choices(doc: ServiceDoc, wantIngest?: string, wantRegion?: strin
     region,
     needsHost: !hosted,
     needsKey: doc.auth.key !== "none",
-    usesName: templates.some((t) => t.includes("{name}")),
+    usesName: templates.some((t) => t !== "" && templateVariables(t).includes("name")),
     passphrase: ingest.key_in === "passphrase" ? "key" : isSrt ? (ingest.srt?.passphrase ?? "none") : undefined,
     latency: range
       ? { min: range.min ?? 0, max: range.max ?? Math.max(range.default * 4, 8000), default: range.default, what: isSrt ? "SRT latency" : "RIST buffer" }

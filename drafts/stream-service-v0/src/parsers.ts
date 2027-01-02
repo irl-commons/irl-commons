@@ -88,8 +88,10 @@ export function parseAccessControl(streamid: string): Record<string, string> {
     const eq = pair.indexOf("=");
     if (eq <= 0) throw new ParseError(`access-control field '${pair}' has no key=value`);
     const k = pair.slice(0, eq);
-    if (k in out) throw new ParseError(`access-control key '${k}' repeats`);
-    out[k] = pair.slice(eq + 1);
+    if (Object.prototype.hasOwnProperty.call(out, k)) throw new ParseError(`access-control key '${k}' repeats`);
+    const v = pair.slice(eq + 1);
+    if (k === "__proto__") Object.defineProperty(out, k, { value: v, enumerable: true, writable: true, configurable: true });
+    else out[k] = v;
   }
   return out;
 }
@@ -248,11 +250,12 @@ export function parseLarixLink(link: string): ParsedLarix {
       other.push([name, value]);
       continue;
     }
-    if (!current || c[1] in current) {
+    if (!current || Object.prototype.hasOwnProperty.call(current, c[1])) {
       current = {};
       connections.push(current);
     }
-    current[c[1]] = value;
+    if (c[1] === "__proto__") Object.defineProperty(current, c[1], { value, enumerable: true, writable: true, configurable: true });
+    else current[c[1]] = value;
   }
   for (const [i, conn] of connections.entries()) {
     if (!conn.url) throw new ParseError(`connection ${i} has no url`);

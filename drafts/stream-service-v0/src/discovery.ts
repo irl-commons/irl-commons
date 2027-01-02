@@ -39,7 +39,9 @@ const LOOPBACK_HOST = ["local", "host"].join("");
 /** True for the loopback name, 127.0.0.0/8 and ::1. */
 export function isLoopback(host: string): boolean {
   const h = host.toLowerCase().replace(/^\[|\]$/g, "");
-  return h === LOOPBACK_HOST || h === "::1" || /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h);
+  if (h === LOOPBACK_HOST || h === "::1") return true;
+  if (!/^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return false;
+  return h.split(".").every((p) => /^(?:0|[1-9]\d{0,2})$/.test(p) && Number(p) <= 255);
 }
 
 /** Accept "provider.example", "https://provider.example" or "https://provider.example/"; nothing else. */
@@ -105,6 +107,8 @@ export function originBindingWarnings(doc: ServiceDoc, originHost: string): stri
     if (registrableDomain(host) !== want) out.push(`origin: ${where} points at ${host}, not ${want}; readers should flag it`);
   };
   doc.regions?.forEach((r) => check(`region ${r.id}`, r.host));
+  doc.ingest.forEach((ing, i) => check(`ingest[${i}]`, hostOf(ing.url)));
+  doc.outputs?.forEach((o, i) => check(`outputs[${i}]`, hostOf(o.url)));
   if (doc.docs) check("docs", hostOf(doc.docs));
   if (doc.auth.get_key) check("auth.get_key", hostOf(doc.auth.get_key));
   doc.sources?.forEach((s, i) => check(`sources[${i}]`, hostOf(s.url)));
@@ -287,8 +291,35 @@ export async function discover(input: string, opts: DiscoveryOptions = {}): Prom
     await res.body?.cancel();
     return fail(200, `size: ${declared} bytes is over the ${maxBytes}-byte limit`);
   }
-  const buf = new Uint8Array(await res.arrayBuffer());
-  if (buf.byteLength > maxBytes) return fail(200, `size: ${buf.byteLength} bytes is over the ${maxBytes}-byte limit`);
+  let buf: Uint8Array;
+  if (res.body) {
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > maxBytes) {
+          await reader.cancel();
+          return fail(200, `size: ${total} bytes is over the ${maxBytes}-byte limit`);
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    buf = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      buf.set(c, offset);
+      offset += c.byteLength;
+    }
+  } else {
+    buf = new Uint8Array(await res.arrayBuffer());
+    if (buf.byteLength > maxBytes) return fail(200, `size: ${buf.byteLength} bytes is over the ${maxBytes}-byte limit`);
+  }
   if (!res.headers.get("access-control-allow-origin")) {
     warnings.push("cors: no Access-Control-Allow-Origin; browser-based link generators can't read this file");
   }
@@ -310,7 +341,7 @@ export async function discover(input: string, opts: DiscoveryOptions = {}): Prom
   // Scan the raw text too: JSON.parse keeps only the last of duplicate keys,
   // and a secret in a dropped duplicate is still published.
   for (const f of scanString(text, "(raw body)")) {
-    if (f.rule === "credential-param" || f.rule === "high-entropy" || f.rule === "jwt" || f.rule === "bearer" || f.rule === "private-key" || f.rule === "uuid") {
+    if (f.rule === "userinfo" || f.rule === "credential-param" || f.rule === "high-entropy" || f.rule === "jwt" || f.rule === "bearer" || f.rule === "private-key" || f.rule === "uuid") {
       errors.push(`${f.message} (in the raw body)`);
     }
   }

@@ -28,12 +28,25 @@ export interface SecretFinding {
 }
 
 const WORDS = CREDENTIAL_PARAM_WORDS.join("|");
-const CRED_PARAM_RE = new RegExp(`(?:[?&;,#]|#!::)([A-Za-z0-9_.-]*(?:${WORDS})s?)=(?!\\{)([^&,#\\s]*)`, "gi");
-const USERINFO_RE = /^[A-Za-z][A-Za-z0-9+.-]*:\/\/[^/?#\s]*@/;
+const VALID_TEMPLATE_VAR = "(?:host|key|name|region)";
+const VALID_TEMPLATE_EXPR_SRC = `\\{[./;?&]?${VALID_TEMPLATE_VAR}(?:,${VALID_TEMPLATE_VAR})*\\}`;
+const VALID_TEMPLATE_EXPR_RE = new RegExp(VALID_TEMPLATE_EXPR_SRC, "g");
+const CRED_PARAM_RE = new RegExp(
+  `(?:[?&;,#]|#!::)([A-Za-z0-9_.-]*(?:${WORDS})s?)=(?!${VALID_TEMPLATE_EXPR_SRC}(?:[&,#;\\s"'}]|$))([^&,#;\\s"']*)`,
+  "gi",
+);
+const BARE_CRED_PARAM_RE = new RegExp(
+  `(?:^|\\s)([A-Za-z0-9_.-]*(?:${WORDS})s?)=(?!${VALID_TEMPLATE_EXPR_SRC}(?:[&,#;\\s"'}]|$))(?!value(?:[\\s,.;:)"']|$))([^&,#;\\s"']+)`,
+  "gi",
+);
+const USERINFO_RE = /(?:^|[^A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*:\/\/[^/?#\s"'{}]*@/;
 const BEARER_RE = /\b(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]{8,}/i;
 const PRIVATE_KEY_RE = /-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+const PRIVATE_KEY_BLOCK_RE = /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g;
 const JWT_RE = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/;
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+const SEGMENTED_KEY_RE = /(?<![A-Za-z0-9])[A-Za-z0-9]{4}(?:-[A-Za-z0-9]{4}){3,4}(?![A-Za-z0-9])/g;
+const PREFIXED_KEY_RE = /(?<![A-Za-z0-9])live_\d{5,}_[A-Za-z0-9]{12,}(?![A-Za-z0-9])/g;
 const NAME_RE = new RegExp(`(?:^|[_-])(?:stream_?key|api_?key|private_?key|${WORDS}|keys|secrets|tokens|passphrases|credentials)(?:[_-]|$)`, "i");
 
 /**
@@ -80,29 +93,60 @@ export function looksLikeKeyToken(token: string): boolean {
   return classes >= 3 || token.length >= 20;
 }
 
-/** Remove template expressions before looking for literal secrets. */
+/** Remove only valid stream-service template expressions before looking for literal secrets. */
 function stripTemplates(s: string): string {
-  return s.replace(/\{[^{}]*\}/g, " ");
+  return s.replace(VALID_TEMPLATE_EXPR_RE, " ");
+}
+
+function isSegmentedKey(group: string): boolean {
+  return looksLikeKeyToken(group.replaceAll("-", ""));
 }
 
 /** Findings for one string value. */
 export function scanString(value: string, path: string): SecretFinding[] {
   const out: SecretFinding[] = [];
   const add = (rule: SecretFinding["rule"], message: string) => out.push({ path, rule, message: `secret: ${message}` });
-  if (USERINFO_RE.test(value)) add("userinfo", "userinfo (user:password@) in URL");
-  CRED_PARAM_RE.lastIndex = 0;
-  for (const m of value.matchAll(CRED_PARAM_RE)) {
-    add("credential-param", `credential-like parameter '${m[1]}' has a literal value; use a template variable like {key}`);
+  if (value.includes("@") && USERINFO_RE.test(value)) add("userinfo", "userinfo (user:password@) in URL");
+  if (value.includes("=")) {
+    CRED_PARAM_RE.lastIndex = 0;
+    for (const m of value.matchAll(CRED_PARAM_RE)) {
+      add("credential-param", `credential-like parameter '${redactText(m[1])}' has a literal value; use a template variable like {key}`);
+    }
+    BARE_CRED_PARAM_RE.lastIndex = 0;
+    for (const m of value.matchAll(BARE_CRED_PARAM_RE)) {
+      add("credential-param", `credential-like parameter '${redactText(m[1])}' has a literal value; use a template variable like {key}`);
+    }
   }
   if (BEARER_RE.test(value)) add("bearer", "authorization header value");
-  if (PRIVATE_KEY_RE.test(value)) add("private-key", "private key block");
-  if (JWT_RE.test(value)) add("jwt", "JSON Web Token");
-  const literal = stripTemplates(value);
-  if (UUID_RE.test(literal)) add("uuid", "UUID-shaped literal looks like a stream key");
-  for (const token of literal.split(/[^A-Za-z0-9]+/)) {
-    if (looksLikeKeyToken(token)) {
-      add("high-entropy", `a ${token.length}-character literal looks like a stream key or token`);
-      break;
+  if (value.includes("-----") && PRIVATE_KEY_RE.test(value)) add("private-key", "private key block");
+  if (value.includes("eyJ") && JWT_RE.test(value)) add("jwt", "JSON Web Token");
+  const literal = value.includes("{") ? stripTemplates(value) : value;
+  const hasDash = literal.includes("-");
+  if (hasDash && UUID_RE.test(literal)) add("uuid", "UUID-shaped literal looks like a stream key");
+  let foundHighEntropy = false;
+  if (literal.includes("live_")) {
+    PREFIXED_KEY_RE.lastIndex = 0;
+    if (PREFIXED_KEY_RE.test(literal)) {
+      add("high-entropy", "a prefixed literal looks like a stream key or token");
+      foundHighEntropy = true;
+    }
+  }
+  if (!foundHighEntropy && hasDash) {
+    SEGMENTED_KEY_RE.lastIndex = 0;
+    for (const m of literal.matchAll(SEGMENTED_KEY_RE)) {
+      if (isSegmentedKey(m[0])) {
+        add("high-entropy", `a ${m[0].length}-character segmented literal looks like a stream key or token`);
+        foundHighEntropy = true;
+        break;
+      }
+    }
+  }
+  if (!foundHighEntropy && literal.length >= 16) {
+    for (const token of literal.split(/[^A-Za-z0-9]+/)) {
+      if (looksLikeKeyToken(token)) {
+        add("high-entropy", `a ${token.length}-character literal looks like a stream key or token`);
+        break;
+      }
     }
   }
   return out;
@@ -113,13 +157,25 @@ export function scanString(value: string, path: string): SecretFinding[] {
  * [redacted], so a validator never echoes the key it just caught.
  */
 export function redactText(text: string): string {
-  let out = text.replace(/(:\/\/)[^/?#\s'"]*@/g, "$1[redacted]@");
-  out = out.replace(new RegExp(JWT_RE.source, "g"), "[redacted]");
-  out = out.replace(new RegExp(UUID_RE.source, "gi"), "[redacted]");
+  let out = text;
+  if (out.includes("-----")) {
+    out = out.replace(PRIVATE_KEY_BLOCK_RE, "[redacted private key]");
+    out = out.replace(new RegExp(PRIVATE_KEY_RE.source, "g"), "[redacted private key]");
+  }
+  if (out.includes("@")) out = out.replace(/(:\/\/)[^/?#\s'"{}]*@/g, "$1[redacted]@");
+  if (out.includes("eyJ")) out = out.replace(new RegExp(JWT_RE.source, "g"), "[redacted]");
+  if (out.includes("-")) out = out.replace(new RegExp(UUID_RE.source, "gi"), "[redacted]");
   out = out.replace(new RegExp(BEARER_RE.source, "gi"), (m) => m.split(/\s+/)[0] + " [redacted]");
-  out = out.replace(CRED_PARAM_RE, (full: string, _name: string, value: string) =>
-    value ? full.slice(0, full.length - value.length) + "[redacted]" : full,
-  );
+  if (out.includes("=")) {
+    out = out.replace(CRED_PARAM_RE, (full: string, _name: string, value: string) =>
+      value ? full.slice(0, full.length - value.length) + "[redacted]" : full,
+    );
+    out = out.replace(BARE_CRED_PARAM_RE, (full: string, _name: string, value: string) =>
+      value ? full.slice(0, full.length - value.length) + "[redacted]" : full,
+    );
+  }
+  if (out.includes("live_")) out = out.replace(PREFIXED_KEY_RE, "[redacted]");
+  if (out.includes("-")) out = out.replace(SEGMENTED_KEY_RE, (grp) => (isSegmentedKey(grp) ? "[redacted]" : grp));
   return out.replace(/[A-Za-z0-9]+/g, (tok) => (looksLikeKeyToken(tok) ? "[redacted]" : tok));
 }
 
@@ -139,7 +195,7 @@ export function scanForSecrets(value: unknown, path = ""): SecretFinding[] {
     for (const [k, v] of Object.entries(value)) {
       const childPath = `${path}/${escapePointer(k)}`;
       if (NAME_RE.test(k) && !ALLOWED_NAMES.some((re) => re.test(childPath))) {
-        out.push({ path: childPath, rule: "credential-name", message: `secret: credential-like property name '${k}'` });
+        out.push({ path: childPath, rule: "credential-name", message: `secret: credential-like property name '${redactText(k)}'` });
       }
       out.push(...scanString(k, childPath).filter((f) => f.rule === "high-entropy" || f.rule === "jwt" || f.rule === "uuid"));
       out.push(...scanForSecrets(v, childPath));
@@ -153,7 +209,11 @@ export function scanForSecrets(value: unknown, path = ""): SecretFinding[] {
  * and twice), JSON-escaped, form-encoded, and RFC 6570 simple-expanded. Used to
  * prove a key is absent from public output.
  */
+const PLAIN_KEY_RE = /^[A-Za-z0-9\-._~]+$/;
+
 export function keyForms(key: string): string[] {
+  if (key.length === 0) return [];
+  if (PLAIN_KEY_RE.test(key)) return [key];
   const forms = new Set<string>([key]);
   const once = encodeURIComponent(key);
   forms.add(once);

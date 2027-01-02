@@ -309,6 +309,24 @@ bad("secret-hex-key-in-stats-url", "A hex key written into the stats URL.", "rul
 bad("secret-literal-whip-path", "A WHIP URL whose path holds a literal token instead of {name}.", "rules", "looks like a stream key", (d) => {
   d.ingest = [{ protocol: "whip", url: "https://{host}/whip/Zx81Qw72Er63Ty54Ui45", key_in: "bearer" }];
 });
+bad("secret-braced-in-note", "A key wrapped in braces inside a note must not bypass the secret scan.", "rules", "looks like a stream key", (d) => {
+  d.auth.note = "Use {8fK2xQ9mZ3pL7vB1nR4t} as your stream key";
+});
+bad("secret-braced-param-in-docs", "A braced non-template secret in a credential query parameter.", "schema", "secret: credential-like parameter 'token'", (d) => {
+  d.docs = "https://relay.example.org/docs?token={mySecretToken99}";
+}, { python_error: "should not be valid under" });
+bad("secret-userinfo-in-note", "Embedded URL userinfo inside a note is caught even mid-string.", "rules", "secret: userinfo", (d) => {
+  d.auth.note = "Connect to rtmp://user:hunter22@relay.example.org/live";
+});
+bad("secret-segmented-stream-key", "A hyphen-segmented stream key (4-4-4-4-4) in a stream ID.", "rules", "looks like a stream key", (d) => {
+  d.ingest[0].srt.streamid = "live_{key}_7f3a-9k2m-p4q8-x1v6-w9z2";
+});
+bad("secret-twitch-style-key", "A prefixed live_<digits>_<random> stream key in a note.", "rules", "looks like a stream key", (d) => {
+  d.auth.note = "Example key: live_123456789_AbCdEfGhIjKlMnOpQrSt";
+});
+bad("invalid-port-out-of-range", "An ingest URL port above 65535 is rejected by the rules layer.", "rules", "outside 1-65535", (d) => {
+  d.ingest[0].url = "srtla://{host}:70000";
+});
 
 // ---------------------------------------------------------------- write
 function pad(n: number) {

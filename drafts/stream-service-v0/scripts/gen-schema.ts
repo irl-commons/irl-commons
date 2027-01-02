@@ -44,8 +44,8 @@ const CRED_WORDS = `(?:${CREDENTIAL_PARAM_WORDS.map(ci).join("|")})`;
  * a parameter whose name ends in a credential word, with a literal value. `?key={key}`
  * is fine, and so are `pbkeylen=` or `keyframe=`, whose names don't end in one.
  */
-const CRED_PARAM = `(?:[?&;,#]|#!::)[A-Za-z0-9_.-]*${CRED_WORDS}[Ss]?=(?!\\{)`;
-const USERINFO = "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*@";
+const CRED_PARAM = `(?:[?&;,#]|#!::)[A-Za-z0-9_.-]*${CRED_WORDS}[Ss]?=(?!${EXPR}(?:[&,#;\\s]|$))`;
+const USERINFO = "[A-Za-z][A-Za-z0-9+.-]*://[^/?#\\s]*@";
 
 const EXT = "^x_[a-z0-9]+_[a-z0-9_]+$";
 const SECRET_EXT =

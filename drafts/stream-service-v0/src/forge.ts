@@ -6,7 +6,7 @@
  * arguments and the returned strings; the caller's document is never modified
  * (the forge works on a frozen copy) and nothing derived from the key is cached.
  */
-import { expand } from "./rfc6570.ts";
+import { expand, templateVariables } from "./rfc6570.ts";
 import { assertService } from "./validate.ts";
 import { MOBLIN_CODECS, moblinLink, type MoblinDnsLookupStrategy, type MoblinSettings, type MoblinStream } from "./moblin.ts";
 import type { Ingest, Region, ServiceDoc, Stats } from "./types.ts";
@@ -110,6 +110,15 @@ export const NOALBS_TYPES: Readonly<Record<string, { readonly type: string; read
 const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
 const HOST_RE = /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/;
 
+function isValidHost(host: string): boolean {
+  if (host.length === 0 || host.length > 253 || !HOST_RE.test(host)) return false;
+  if (/^[0-9.]+$/.test(host)) {
+    const parts = host.split(".");
+    return parts.length === 4 && parts.every((p) => /^(?:0|[1-9]\d{0,2})$/.test(p) && Number(p) <= 255);
+  }
+  return true;
+}
+
 function deepFreeze<T>(v: T): T {
   if (v !== null && typeof v === "object" && !Object.isFrozen(v)) {
     Object.freeze(v);
@@ -198,7 +207,7 @@ export function forgeLinks(serviceDoc: unknown, cfg: UserConfig): ForgeResult {
     if (cfg.host && cfg.host !== region.host) warnings.push(`ignored host '${cfg.host}': hosted services use the region's host`);
   } else {
     if (!cfg.host) throw new ForgeError(`${doc.id} is self-hosted: give your server's host name or IPv4 address`);
-    if (!HOST_RE.test(cfg.host)) throw new ForgeError(`host '${cfg.host}' is not a host name or IPv4 address (no scheme, port or path)`);
+    if (!isValidHost(cfg.host)) throw new ForgeError(`host '${cfg.host}' is not a host name or IPv4 address (no scheme, port or path)`);
     host = cfg.host;
   }
   const [ingest, ingestIndex] = pickIngest(doc, cfg.ingest, region?.id);
@@ -208,6 +217,7 @@ export function forgeLinks(serviceDoc: unknown, cfg: UserConfig): ForgeResult {
   if (needsKey && key.length === 0) throw new ForgeError(`${doc.id} needs a stream key (${doc.auth.key})`);
   if (key.length > 256) throw new ForgeError("stream key is longer than 256 characters");
   if (/[\u0000-\u001f\u007f]/.test(key)) throw new ForgeError("stream key contains control characters");
+  if (/[\u0000-\u001f\u007f]/.test(cfg.name ?? "")) throw new ForgeError("stream name contains control characters");
   for (const [what, v] of [["stream key", key], ["passphrase", cfg.passphrase ?? ""], ["stream name", cfg.name ?? ""]] as const) {
     if (LONE_SURROGATE.test(v)) throw new ForgeError(`${what} is not valid Unicode (lone surrogate)`);
   }
@@ -215,9 +225,12 @@ export function forgeLinks(serviceDoc: unknown, cfg: UserConfig): ForgeResult {
     warnings.push("the key has characters RFC 6570 percent-encodes; the receiver sees the encoded form in the URL or stream ID");
   }
 
-  const templates = [ingest.url, ingest.srt?.streamid ?? ""];
+  const statsCandidate = (doc.stats ?? []).find((s) => NOALBS_TYPES[s.shape] && (!s.regions || !region || s.regions.includes(region.id)));
+  const templates = [ingest.url, ingest.srt?.streamid ?? "", statsCandidate?.url ?? "", statsCandidate?.publisher ?? ""];
   const name = cfg.name ?? "";
-  if (templates.some((t) => t.includes("{name}")) && name.length === 0) throw new ForgeError("this ingest needs a stream name ({name})");
+  if (templates.some((t) => t !== "" && templateVariables(t).includes("name")) && name.length === 0) {
+    throw new ForgeError("this ingest needs a stream name ({name})");
+  }
 
   const vars: Record<string, string> = { host };
   if (needsKey) vars.key = key;

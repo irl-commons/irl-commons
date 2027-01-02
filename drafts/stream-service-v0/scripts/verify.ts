@@ -5,7 +5,7 @@
  *   node scripts/verify.ts
  */
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -21,13 +21,14 @@ const has = (bin: string, args = ["--version"]) => spawnSync(bin, args, { encodi
 const python = has("python3", ["-c", "import jsonschema"]);
 const bun = has("bun");
 const tsc = existsSync(`${ROOT}node_modules/.bin/tsc`);
+const testFiles = readdirSync(`${ROOT}tests`).filter((f) => f.endsWith(".test.ts")).sort().map((f) => `tests/${f}`);
 
 const steps: Step[] = [
   { name: "schema matches its generator", cmd: ["node", "scripts/gen-schema.ts", "--check"] },
   { name: "fixtures match their generator", cmd: ["node", "scripts/gen-fixtures.ts", "--check"] },
   { name: "docs/moblin-compat.md matches its generator", cmd: ["node", "scripts/gen-docs.ts", "--check"] },
   { name: "typecheck (tsc --noEmit)", cmd: [`${ROOT}node_modules/.bin/tsc`, "-p", "tsconfig.json"], skip: !tsc && "run npm install for typescript" },
-  { name: "unit, property and integration tests", cmd: ["node", "--test", "--test-concurrency=3", "tests/*.test.ts"] },
+  { name: "unit, property and integration tests", cmd: ["node", "--test", "--test-concurrency=3", ...testFiles] },
   { name: "fixture runner (CLI)", cmd: ["node", "src/cli.ts", "fixtures", "test"] },
   { name: "catalog validates (CLI)", cmd: ["node", "src/cli.ts", "catalog"] },
   { name: "python-jsonschema cross-check", cmd: ["python3", "-I", "tools/crosscheck.py"], skip: !python && "python3 with jsonschema not available", env: { PYTHONDONTWRITEBYTECODE: "1" } },
@@ -44,7 +45,7 @@ for (const step of steps) {
   const r = spawnSync(step.cmd[0], step.cmd.slice(1), {
     cwd: ROOT,
     encoding: "utf8",
-    shell: step.cmd.some((c) => c.includes("*")),
+    shell: false,
     env: { ...process.env, ...step.env },
     timeout: 300_000,
   });

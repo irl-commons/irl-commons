@@ -73,11 +73,14 @@ export type TemplatePart = Literal | Expression;
 const UNRESERVED = /^[A-Za-z0-9\-._~]$/;
 const RESERVED = /^[:/?#[\]@!$&'()*+,;=]$/;
 const VARNAME = /^(?:[A-Za-z0-9_]|%[0-9A-Fa-f]{2})(?:\.?(?:[A-Za-z0-9_]|%[0-9A-Fa-f]{2}))*$/;
-// Characters RFC 6570 section 2.1 excludes from literals.
-const LITERAL_FORBIDDEN = /[\u0000- "'<>\\^`|]/;
+// Characters RFC 6570 section 2.1 excludes from literals (including DEL 0x7F and C1 controls).
+const LITERAL_FORBIDDEN = /[\u0000- "'<>\\^`|\u007f-\u009f]/;
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
 
 /** Parse a template into literal and expression parts. Throws TemplateError. */
 export function parseTemplate(template: string): TemplatePart[] {
+  const lone = LONE_SURROGATE.exec(template);
+  if (lone) throw new TemplateError("lone surrogate not allowed in template", lone.index);
   const parts: TemplatePart[] = [];
   let i = 0;
   let literalStart = 0;
@@ -154,6 +157,8 @@ function pctEncodeChar(ch: string): string {
 
 /** Encode a value: unreserved characters pass; with allowReserved, reserved characters and existing %XX triplets pass too. */
 export function encodeValue(value: string, allowReserved: boolean): string {
+  const lone = LONE_SURROGATE.exec(value);
+  if (lone) throw new TemplateError("lone surrogate not allowed in template value", lone.index);
   let out = "";
   const chars = Array.from(value);
   for (let i = 0; i < chars.length; i += 1) {
@@ -262,8 +267,36 @@ export function templateVariables(template: string): string[] {
   return seen;
 }
 
-function escapeRegExp(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+function isHex(code: number): boolean {
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 70) || (code >= 97 && code <= 102);
+}
+
+function isSimpleUnreserved(code: number): boolean {
+  return (
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122) ||
+    (code >= 48 && code <= 57) ||
+    code === 45 || code === 46 || code === 95 || code === 126
+  );
+}
+
+/** End offsets reachable from `pos` via zero or more RFC 6570 simple-encoded tokens (unreserved or %XX). */
+function simpleSteps(uri: string, pos: number): number[] {
+  const ends = [pos];
+  let i = pos;
+  while (i < uri.length) {
+    const c = uri.charCodeAt(i);
+    if (isSimpleUnreserved(c)) {
+      i += 1;
+      ends.push(i);
+    } else if (c === 37 && i + 2 < uri.length && isHex(uri.charCodeAt(i + 1)) && isHex(uri.charCodeAt(i + 2))) {
+      i += 3;
+      ends.push(i);
+    } else {
+      break;
+    }
+  }
+  return ends;
 }
 
 /**
@@ -271,13 +304,18 @@ function escapeRegExp(s: string): string {
  * expanded string, recover the variable values, or null when it doesn't match.
  * Repeated variables must expand to the same value. Ambiguous templates (two
  * variables with no literal between them) resolve greedily from the left.
+ *
+ * Uses memoized matching rather than backtracking regexes, so adversarial
+ * templates with adjacent expressions stay bounded in time (no ReDoS).
  */
 export function matchTemplate(template: string, uri: string): Record<string, string> | null {
-  const names: string[] = [];
-  let pattern = "^";
+  type Step =
+    | { readonly kind: "lit"; readonly text: string }
+    | { readonly kind: "var"; readonly name: string; readonly reserved: boolean };
+  const steps: Step[] = [];
   for (const part of parseTemplate(template)) {
     if (part.kind === "literal") {
-      pattern += escapeRegExp(encodeLiteral(part.text));
+      steps.push({ kind: "lit", text: encodeLiteral(part.text) });
       continue;
     }
     if ((part.operator !== "" && part.operator !== "+") || part.vars.length !== 1) {
@@ -285,22 +323,64 @@ export function matchTemplate(template: string, uri: string): Record<string, str
     }
     const spec = part.vars[0];
     if (spec.explode || spec.prefix > 0) throw new TemplateError("matchTemplate does not support modifiers", part.start);
-    names.push(spec.name);
-    pattern += part.operator === "+" ? "(.*)" : "((?:[A-Za-z0-9\\-._~]|%[0-9A-Fa-f]{2})*)";
+    steps.push({ kind: "var", name: spec.name, reserved: part.operator === "+" });
   }
-  pattern += "$";
-  const m = new RegExp(pattern).exec(uri);
-  if (!m) return null;
+
+  const varIndices = steps.flatMap((s, i) => (s.kind === "var" ? [i] : []));
+  const rawCaptures = new Array<string>(steps.length);
+  const failed = new Set<number>();
+  const stride = uri.length + 1;
+
+  // Match structurally with memoization (no exponential backtracking on non-matching strings).
+  function matchAt(si: number, pos: number): boolean {
+    if (si === steps.length) return pos === uri.length;
+    const key = si * stride + pos;
+    if (failed.has(key)) return false;
+    const step = steps[si];
+    if (step.kind === "lit") {
+      if (uri.startsWith(step.text, pos) && matchAt(si + 1, pos + step.text.length)) return true;
+      failed.add(key);
+      return false;
+    }
+    if (step.reserved) {
+      for (let end = uri.length; end >= pos; end -= 1) {
+        if (matchAt(si + 1, end)) {
+          rawCaptures[si] = uri.slice(pos, end);
+          return true;
+        }
+      }
+      failed.add(key);
+      return false;
+    }
+    const ends = simpleSteps(uri, pos);
+    for (let k = ends.length - 1; k >= 0; k -= 1) {
+      const end = ends[k];
+      if (matchAt(si + 1, end)) {
+        rawCaptures[si] = uri.slice(pos, end);
+        return true;
+      }
+    }
+    failed.add(key);
+    return false;
+  }
+
+  if (!matchAt(0, 0)) return null;
   const out: Record<string, string> = {};
-  for (let i = 0; i < names.length; i += 1) {
+  for (const idx of varIndices) {
+    const step = steps[idx] as { readonly kind: "var"; readonly name: string; readonly reserved: boolean };
     let value: string;
     try {
-      value = decodeURIComponent(m[i + 1]);
+      value = decodeURIComponent(rawCaptures[idx]);
     } catch {
       return null;
     }
-    if (names[i] in out && out[names[i]] !== value) return null;
-    out[names[i]] = value;
+    if (Object.prototype.hasOwnProperty.call(out, step.name)) {
+      if (out[step.name] !== value) return null;
+    } else if (step.name === "__proto__") {
+      Object.defineProperty(out, step.name, { value, enumerable: true, writable: true, configurable: true });
+    } else {
+      out[step.name] = value;
+    }
   }
   return out;
 }

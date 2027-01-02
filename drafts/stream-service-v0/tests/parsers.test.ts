@@ -142,3 +142,15 @@ test("parseAny recognises every output the forge produces for the catalog", asyn
   }
   assert.ok(n > 40, `${n} outputs`);
 });
+
+test("access control and Larix: prototype property names do not collide or pollute", () => {
+  assert.deepEqual(parseAccessControl("#!::toString=1,constructor=2"), { toString: "1", constructor: "2" });
+  const acProto = parseAccessControl("#!::__proto__=safe,r=live");
+  assert.equal(Object.getPrototypeOf(acProto), Object.prototype);
+  assert.equal(acProto["__proto__"], "safe");
+
+  const p = parseLarixLink("larix://set/v1?conn[][url]=srt%3A%2F%2Fh.example.org%3A4000&conn[][toString]=ok&conn[][__proto__]=safe");
+  assert.equal(p.connections.length, 1);
+  assert.equal(p.connections[0].toString, "ok");
+  assert.equal(Object.getPrototypeOf(p.connections[0]), Object.prototype);
+});

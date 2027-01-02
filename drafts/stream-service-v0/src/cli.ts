@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { validateService, formatProblems } from "./validate.ts";
 import { forgeLinks, ForgeError, FORMATS, type FormatId, type UserConfig } from "./forge.ts";
 import { diagnosticExport } from "./redact.ts";
+import { redactText } from "./secrets.ts";
 import { parseAny, ParseError } from "./parsers.ts";
 import { discover } from "./discovery.ts";
 import { encodeText, toSvg, type Ecc } from "./qr.ts";
@@ -234,8 +235,8 @@ async function main(argv: string[]): Promise<number> {
 main(process.argv.slice(2)).then(
   (code) => process.exit(code),
   (e) => {
-    if (e instanceof ForgeError || e instanceof ParseError) fail(e.message, 1);
-    if (e instanceof Error && /^invalid stream-service document/.test(e.message)) fail(e.message, 1);
+    if (e instanceof ForgeError || e instanceof ParseError) fail(redactText(e.message), 1);
+    if (e instanceof Error && /^invalid stream-service document/.test(e.message)) fail(redactText(e.message), 1);
     throw e;
   },
 );
