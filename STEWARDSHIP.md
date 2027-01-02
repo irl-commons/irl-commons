@@ -6,7 +6,8 @@ One person does, for now: [`pjeweb`](https://github.com/pjeweb). A second seat i
 
 - **Facts:** the source decides. If a public source shows that an entry is wrong, the entry changes, whoever reports it.
 - **Everything else:** the steward decides in public pull requests. With only one steward, nobody has to approve a change before it goes in. You can still read every change, question it and ask for a correction.
-- **Once there are two stewards:** a change to the data needs the approval of a steward with no ties to it. A change to the rules also waits seven days for objections. A steward can also hold up a rule change for up to 14 days, by naming a written rule and suggesting a fix.
+- **Once there are two stewards:** a change to the data needs the approval of a steward with no ties to it. A change to the rules needs one approval, or two once there are three stewards, and waits seven days for objections.
+- **Already today:** a steward can hold up a change to the rules for up to 14 days, by naming a written rule and suggesting a fix.
 
 Starting the project gives no extra rights.
 
