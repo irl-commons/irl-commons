@@ -8,7 +8,7 @@ Open data for IRL streaming, curated by hand. Part of it is primary data, writte
 
 - **Words:** IRL streaming terms, explained in simple language.
 - **Answers:** quick checks for common problems, from camera to platform.
-- **Plans:** mobile carriers and their data plans. Empty for now.
+- **Plans:** mobile carriers and their data plans. Dated examples from the carriers' own pages, without prices or rankings.
 
 **Directories**
 
