@@ -3061,6 +3061,56 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "psynaps-super-stream-system",
+      "name": "Psynaps Super Stream System",
+      "kind": "hub",
+      "role": "hub",
+      "class": "cloud",
+      "hosting": "service",
+      "maker": "Psynaptic Media LLC",
+      "url": "https://www.superstreamsystem.com/",
+      "links": [
+        {
+          "label": "get started",
+          "url": "https://www.superstreamsystem.com/get-started/"
+        }
+      ],
+      "open_source": null,
+      "licence": null,
+      "status": null,
+      "description": "Your own cloud OBS server with full remote desktop access. Takes RTMP, SRT or SRTLA, switches to a BRB scene when the bitrate drops and back when it returns, and has a web panel to change scenes and start or stop the stream. A version for OBS at home is also available. Paid.",
+      "platforms": [
+        "service"
+      ],
+      "part": [
+        "receiver",
+        "obs",
+        "platform"
+      ],
+      "covers": [],
+      "support": [
+        {
+          "label": "Psynaps contact",
+          "url": "https://www.superstreamsystem.com/contact/",
+          "kind": "contact",
+          "checked_on": "2027-01-01",
+          "source": "https://www.superstreamsystem.com/"
+        }
+      ],
+      "tags": [
+        "multi-camera",
+        "scene-control"
+      ],
+      "words": [
+        "cloud-obs",
+        "drop-protection",
+        "brb",
+        "scene",
+        "srtla"
+      ],
+      "checked_on": "2027-01-01"
+    },
+    {
       "id": "noalbs-cloud",
       "name": "NOALBS Cloud",
       "kind": "production",
