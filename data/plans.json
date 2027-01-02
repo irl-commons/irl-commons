@@ -10,7 +10,7 @@
       "esim": true,
       "official_url": "https://www.telekom.de/",
       "coverage_map_url": "https://www.telekom.de/netz/mobilfunk-netzausbau",
-      "checked_on": "2026-11-16",
+      "checked_on": "2027-01-01",
       "sources": [
         {
           "label": "Network and coverage",
@@ -23,6 +23,10 @@
         {
           "label": "Plan terms",
           "url": "https://www.telekom.de/produktinformationsblatt/magentamobil-l"
+        },
+        {
+          "label": "Current plans",
+          "url": "https://www.telekom.de/shop/tarife/smartphone-tarife"
         }
       ],
       "plans": [
@@ -32,64 +36,270 @@
           "data_cap_gb": {
             "value": 100,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01",
+            "note": "Telekom's page with the current plans says every card gets unlimited data once there is a second card on M or L."
           },
           "max_down_mbps": {
             "value": 300,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
           },
           "max_up_mbps": {
             "value": 50,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
           },
           "throttle_down_kbps": {
             "value": 64,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01"
           },
           "throttle_up_kbps": {
             "value": 16,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01"
           },
           "priority": {
-            "value": null,
-            "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
-            "note": "Not stated in this product information sheet."
+            "value": "In general, all kinds of data traffic are treated alike. At peak times, calls over 4G (VoLTE) go first.",
+            "source": "https://www.telekom.de/agb/downloads/56315.pdf",
+            "checked_on": "2027-01-01",
+            "note": "In exceptional congestion, services that need a lot of bandwidth, such as video streaming, may be limited. The document doesn't say whether some plans go before others."
           },
           "hotspot": {
-            "value": null,
-            "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
-            "note": "Not stated in this product information sheet."
+            "value": "allowed",
+            "source": "https://www.telekom.de/agb/downloads/56808.pdf",
+            "checked_on": "2027-01-01",
+            "note": "For your own private use. Running a hotspot for others as a business needs a separate agreement.",
+            "source_quote": "Die Zulässigkeit der Nutzung der Tarife im Endgerät des Kunden als Modem/persönlichen HotSpot für die eigene und die private Nutzung bleibt davon unberührt."
           },
           "hotspot_gb": {
             "value": null,
-            "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
-            "note": "Not stated in this product information sheet."
+            "source": "https://www.telekom.de/agb/downloads/56808.pdf",
+            "checked_on": "2027-01-01",
+            "note": "No separate hotspot allowance is stated."
           },
           "router_or_modem": {
-            "value": null,
-            "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
-            "note": "Not stated in this product information sheet."
+            "value": "unknown",
+            "source": "https://www.telekom.de/agb/downloads/56315.pdf",
+            "checked_on": "2027-01-01",
+            "note": "The SIM is for use with mobile devices (Mobilfunk-Endgeräte). The document doesn't say whether a separate router counts as one.",
+            "source_quote": "zur Nutzung ausschließlich im Zusammenhang mit Mobilfunk-Endgeräten"
           },
           "continuous_video": {
             "value": null,
-            "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
-            "note": "Not stated in this product information sheet."
+            "source": "https://www.telekom.de/agb/downloads/56699.pdf",
+            "checked_on": "2027-01-01",
+            "note": "Live video isn't mentioned. The terms rule out mass communication services such as fax broadcasts, permanent links between sites, and machine-to-machine use."
           },
           "roaming_routing": {
             "value": null,
             "source": "https://www.telekom.de/produktinformationsblatt/magentamobil-l",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
+            "note": "Not stated in this product information sheet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vodafone-de",
+      "name": "Vodafone",
+      "country": "DE",
+      "network_type": "MNO",
+      "host_network_id": null,
+      "esim": true,
+      "official_url": "https://www.vodafone.de/",
+      "coverage_map_url": "https://www.vodafone.de/hilfe/netzabdeckung.html",
+      "checked_on": "2027-01-01",
+      "sources": [
+        {
+          "label": "Network and coverage",
+          "url": "https://www.vodafone.de/hilfe/netzabdeckung.html"
+        },
+        {
+          "label": "eSIM",
+          "url": "https://www.vodafone.de/hilfe/alles-zur-esim.html"
+        },
+        {
+          "label": "Plan terms",
+          "url": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf"
+        },
+        {
+          "label": "Current plans",
+          "url": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html"
+        }
+      ],
+      "plans": [
+        {
+          "id": "vodafone-mobil-l",
+          "name": "Vodafone Mobil L",
+          "data_cap_gb": {
+            "value": 120,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01"
+          },
+          "max_down_mbps": {
+            "value": 300,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
+          },
+          "max_up_mbps": {
+            "value": 100,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
+          },
+          "throttle_down_kbps": {
+            "value": 64,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01"
+          },
+          "throttle_up_kbps": {
+            "value": 64,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01"
+          },
+          "priority": {
+            "value": null,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01",
+            "note": "Not stated in this product information sheet."
+          },
+          "hotspot": {
+            "value": "allowed",
+            "source": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+            "checked_on": "2027-01-01",
+            "note": "For your own private use. Hotspots for business or public use by others aren't allowed.",
+            "source_quote": "Davon unberührt bleibt die zulässige Nutzung Deines Tarifs mit Deinem Gerät als Hotspot oder Modem für die eigene bzw. private Nutzung."
+          },
+          "hotspot_gb": {
+            "value": null,
+            "source": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+            "checked_on": "2027-01-01",
+            "note": "No separate hotspot allowance is stated."
+          },
+          "router_or_modem": {
+            "value": "unknown",
+            "source": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+            "checked_on": "2027-01-01",
+            "note": "Your own device may work as a modem for private use. The page doesn't say whether the SIM may go into a separate router.",
+            "source_quote": "Davon unberührt bleibt die zulässige Nutzung Deines Tarifs mit Deinem Gerät als Hotspot oder Modem für die eigene bzw. private Nutzung."
+          },
+          "continuous_video": {
+            "value": null,
+            "source": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+            "checked_on": "2027-01-01",
+            "note": "Live video isn't mentioned. The plan is for private persons, not for running commercial services. Vodafone may disconnect after 24 hours and may end the contract over unusual use."
+          },
+          "roaming_routing": {
+            "value": null,
+            "source": "https://www.vodafone.de/media/downloads/pdf/VF-Mobil-L-Juli-2026.pdf",
+            "checked_on": "2027-01-01",
+            "note": "Not stated in this product information sheet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "o2-de",
+      "name": "o2",
+      "country": "DE",
+      "network_type": "MNO",
+      "host_network_id": null,
+      "esim": true,
+      "official_url": "https://www.o2online.de/",
+      "coverage_map_url": "https://www.o2online.de/netz/",
+      "checked_on": "2027-01-01",
+      "sources": [
+        {
+          "label": "Network and coverage",
+          "url": "https://www.o2online.de/netz/"
+        },
+        {
+          "label": "eSIM",
+          "url": "https://www.o2online.de/service/esim/"
+        },
+        {
+          "label": "Plan terms",
+          "url": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/"
+        },
+        {
+          "label": "Price list",
+          "url": "https://www.o2online.de/assets/blobs/tarife/preisliste-mobilfunk-postpaid"
+        }
+      ],
+      "plans": [
+        {
+          "id": "o2-mobile-l",
+          "name": "O2 Mobile L (2026)",
+          "data_cap_gb": {
+            "value": 150,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
+            "note": "The allowance grows by 10 GB every 12 months, up to 350 GB."
+          },
+          "max_down_mbps": {
+            "value": 300,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
+          },
+          "max_up_mbps": {
+            "value": 50,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the estimated maximum rate for domestic data (Geschätzter Maximalwert)."
+          },
+          "throttle_down_kbps": {
+            "value": 32,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the highest speed after the allowance (reduziert auf max.)."
+          },
+          "throttle_up_kbps": {
+            "value": 32,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
+            "note": "The sheet gives this as the highest speed after the allowance (reduziert auf max.)."
+          },
+          "priority": {
+            "value": "Calls over 4G (VoLTE) and the data of people with legal priority can go first, which can slow other data.",
+            "source": "https://www.o2online.de/assets/blobs/agb/agb-leistungsbeschreibung-mobile/",
+            "checked_on": "2027-01-01",
+            "note": "The price list adds lower priority after heavy use for some unlimited plans, not for this plan."
+          },
+          "hotspot": {
+            "value": "limited",
+            "source": "https://www.o2online.de/assets/blobs/agb/agb-postpaid/",
+            "checked_on": "2027-01-01",
+            "note": "Opening a hotspot for other people isn't allowed, paid or free.",
+            "source_quote": "keine WLAN/ WiFi-HotSpots („Tethering“) zur (Mit-) Nutzung durch Dritte öffnen"
+          },
+          "hotspot_gb": {
+            "value": null,
+            "source": "https://www.o2online.de/assets/blobs/agb/agb-postpaid/",
+            "checked_on": "2027-01-01",
+            "note": "No separate hotspot allowance is stated."
+          },
+          "router_or_modem": {
+            "value": null,
+            "source": "https://www.o2online.de/assets/blobs/agb/agb-postpaid/",
+            "checked_on": "2027-01-01",
+            "note": "Not mentioned in the terms, the service description or the price list."
+          },
+          "continuous_video": {
+            "value": "unknown",
+            "source": "https://www.o2online.de/assets/blobs/agb/agb-postpaid/",
+            "checked_on": "2027-01-01",
+            "note": "Permanent data connections used like a leased line aren't allowed. The terms don't say whether a long live stream counts as one.",
+            "source_quote": "nicht zur Herstellung dauerhafter Sprach- oder Datenverbindungen im Sinne einer Standleitung"
+          },
+          "roaming_routing": {
+            "value": null,
+            "source": "https://www.o2online.de/assets/blobs/pdfs/o2-mobile-l-2026-download/",
+            "checked_on": "2027-01-01",
             "note": "Not stated in this product information sheet."
           }
         }
@@ -104,7 +314,7 @@
       "esim": true,
       "official_url": "https://www.verizon.com/",
       "coverage_map_url": "https://www.verizon.com/coverage-map/",
-      "checked_on": "2026-11-16",
+      "checked_on": "2027-01-01",
       "sources": [
         {
           "label": "Network and coverage",
@@ -126,67 +336,265 @@
           "data_cap_gb": {
             "value": "unlimited",
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "Unlimited domestic on-device smartphone data; after 500 GB per month, speeds are reduced to up to 4 Mbps for the rest of the billing cycle. The page does not separate upload and download for that limit."
           },
           "max_down_mbps": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "The page gives up to 25 Mbps on 5G Ultra Wideband only, not a plan-wide ceiling."
           },
           "max_up_mbps": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01"
           },
           "throttle_down_kbps": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "The 4 Mbps after 500 GB limit has no explicit direction, so no download value is inferred."
           },
           "throttle_up_kbps": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "The 4 Mbps after 500 GB limit has no explicit direction, so no upload value is inferred."
           },
           "priority": {
             "value": "During congestion, smartphone and purchased hotspot data on 5G or LTE may be temporarily slower than other traffic.",
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01"
           },
           "hotspot": {
             "value": "limited",
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "Hotspot requires a separate purchase. The page describes a 100 GB add-on with network-dependent speeds after that allowance.",
             "source_quote": "100GB mobile hotspot available for purchase"
           },
           "hotspot_gb": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
+            "checked_on": "2027-01-01",
             "note": "No hotspot data is included; a 100 GB hotspot allowance is sold separately."
           },
           "router_or_modem": {
             "value": "banned",
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
-            "note": "The plan restricts unlimited data to on-device smartphone use.",
-            "source_quote": "Unlimited data is restricted to on-device smartphone usage."
+            "checked_on": "2027-01-01",
+            "note": "Smartphone data may not connect routers or modems. Sharing through the phone's hotspot is allowed up to the plan's hotspot allowance.",
+            "source_quote": "any use of smartphone data meant to be used exclusively on the Smartphone device to provide connectivity, directly or indirectly, to other devices, including but not limited to routers, jetpacks, modems"
           },
           "continuous_video": {
-            "value": null,
+            "value": "allowed",
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16",
-            "note": "Viewing resolution is stated, but continuous uploading or broadcasting permission is not."
+            "checked_on": "2027-01-01",
+            "note": "Listed as a permitted use of data. The page doesn't say how long a stream may run, and Verizon may slow or end use that harms its network.",
+            "source_quote": "uploading, downloading and streaming of audio, video and games (including simulcasting)"
           },
           "roaming_routing": {
             "value": null,
             "source": "https://www.verizon.com/support/important-plan-information/",
-            "checked_on": "2026-11-16"
+            "checked_on": "2027-01-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t-mobile-us",
+      "name": "T-Mobile",
+      "country": "US",
+      "network_type": "MNO",
+      "host_network_id": null,
+      "esim": true,
+      "official_url": "https://www.t-mobile.com/",
+      "coverage_map_url": "https://www.t-mobile.com/coverage/coverage-map",
+      "checked_on": "2027-01-01",
+      "sources": [
+        {
+          "label": "Network and coverage",
+          "url": "https://www.t-mobile.com/coverage/coverage-map"
+        },
+        {
+          "label": "eSIM",
+          "url": "https://www.t-mobile.com/support/devices/sim-esim"
+        },
+        {
+          "label": "Plan terms",
+          "url": "https://www.t-mobile.com/cell-phone-plans"
+        }
+      ],
+      "plans": [
+        {
+          "id": "t-mix-more",
+          "name": "T-Mix More",
+          "data_cap_gb": {
+            "value": "unlimited",
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "source_quote": "Premium data: 50 GB on Standard; unlimited on More and Loaded."
+          },
+          "max_down_mbps": {
+            "value": null,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "The page gives typical 5G speeds of 144 to 561 Mbps, not a ceiling."
+          },
+          "max_up_mbps": {
+            "value": null,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "The page gives typical 5G speeds of 6 to 34 Mbps, not a ceiling."
+          },
+          "throttle_down_kbps": {
+            "value": null,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "No slower on-device speed after a set amount is stated for this plan."
+          },
+          "throttle_up_kbps": {
+            "value": null,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "No slower on-device speed after a set amount is stated for this plan."
+          },
+          "priority": {
+            "value": "At busy times and places, data used on the phone goes ahead of hotspot data.",
+            "source": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service/network-management-practices",
+            "checked_on": "2027-01-01",
+            "note": "On most plans, heavy data users go behind other customers. The page names no amount for this plan."
+          },
+          "hotspot": {
+            "value": "limited",
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "60 GB of high-speed hotspot data is included. The terms rule out heavy use that is mostly hotspot data in 3 billing cycles within 6 months.",
+            "source_quote": "60GB of high-speed mobile hotspot data included"
+          },
+          "hotspot_gb": {
+            "value": 60,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01"
+          },
+          "router_or_modem": {
+            "value": "unknown",
+            "source": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
+            "checked_on": "2027-01-01",
+            "note": "Compatible devices may use the service as long as they don't harm the network. The page doesn't say whether the SIM of a phone plan may go into a router.",
+            "source_quote": "T-Mobile customers may use any compatible GSM, 4G LTE, or 5G device, such as a tablet or smartphone, to access our Broadband Internet Access Services, as long as they do not cause harm to our network."
+          },
+          "continuous_video": {
+            "value": null,
+            "source": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions",
+            "checked_on": "2027-01-01",
+            "note": "Live video isn't mentioned. The terms rule out apps made for unattended use, automatic data feeds and use that degrades the network."
+          },
+          "roaming_routing": {
+            "value": null,
+            "source": "https://www.t-mobile.com/cell-phone-plans",
+            "checked_on": "2027-01-01",
+            "note": "Not stated on this page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "att-us",
+      "name": "AT&T",
+      "country": "US",
+      "network_type": "MNO",
+      "host_network_id": null,
+      "esim": true,
+      "official_url": "https://www.att.com/",
+      "coverage_map_url": "https://www.att.com/maps/wireless-coverage.html",
+      "checked_on": "2027-01-01",
+      "sources": [
+        {
+          "label": "Network and coverage",
+          "url": "https://www.att.com/maps/wireless-coverage.html"
+        },
+        {
+          "label": "eSIM",
+          "url": "https://www.att.com/support/article/wireless/KM1008711/"
+        },
+        {
+          "label": "Plan terms",
+          "url": "https://www.att.com/plans/wireless/"
+        }
+      ],
+      "plans": [
+        {
+          "id": "extra-2-0",
+          "name": "AT&T Extra 2.0",
+          "data_cap_gb": {
+            "value": "unlimited",
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "source_quote": "Choose from our best unlimited data plans: AT&T Value 2.0, AT&T Extra 2.0, AT&T Premium 2.0, and AT&T Elite 2.0."
+          },
+          "max_down_mbps": {
+            "value": null,
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "note": "Not stated on this page."
+          },
+          "max_up_mbps": {
+            "value": null,
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "note": "Not stated on this page."
+          },
+          "throttle_down_kbps": {
+            "value": null,
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "note": "Speeds may drop after 100 GB while the network is busy. No speed is given."
+          },
+          "throttle_up_kbps": {
+            "value": null,
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "note": "Speeds may drop after 100 GB while the network is busy. No speed is given."
+          },
+          "priority": {
+            "value": "After 100 GB, data may temporarily slow down while the network is busy.",
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "source_quote": "After 100GB, AT&T may temporarily slow data speeds if the network is busy"
+          },
+          "hotspot": {
+            "value": "limited",
+            "source": "https://www.att.com/support/article/wireless/KM1009376/",
+            "checked_on": "2027-01-01",
+            "note": "50 GB of hotspot data is included. After that, hotspot speed drops to at most 128 kbps.",
+            "source_quote": "AT&T Extra 2.0SM: 50GB hotspot data"
+          },
+          "hotspot_gb": {
+            "value": 50,
+            "source": "https://www.att.com/support/article/wireless/KM1009376/",
+            "checked_on": "2027-01-01"
+          },
+          "router_or_modem": {
+            "value": "unknown",
+            "source": "https://about.att.com/sites/broadband/network",
+            "checked_on": "2027-01-01",
+            "note": "On plans meant only for a phone, customers may not connect routers by tethering or by moving the SIM. The page doesn't say whether this plan is one of them.",
+            "source_quote": "some data plans are designated for use with only a basic phone or smartphone"
+          },
+          "continuous_video": {
+            "value": "banned",
+            "source": "https://www.att.com/legal/terms.consumerServiceAgreement.html",
+            "checked_on": "2027-01-01",
+            "note": "AT&T names continuous web camera broadcasts and web broadcasting as examples of use that overloads its network. It doesn't mention live video from a phone app.",
+            "source_quote": "server devices or host computer applications such as continuous Web camera posts or broadcasts"
+          },
+          "roaming_routing": {
+            "value": null,
+            "source": "https://www.att.com/plans/wireless/",
+            "checked_on": "2027-01-01",
+            "note": "Not stated on this page."
           }
         }
       ]
