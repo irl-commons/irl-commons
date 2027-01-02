@@ -1,0 +1,68 @@
+{
+  "description": "key_in none while auth.key says per-stream.",
+  "error": "key: key_in is 'none' but auth.key is 'per-stream'",
+  "layer": "rules",
+  "service": {
+    "format": "stream-service",
+    "v": 0,
+    "id": "example-relay",
+    "name": "Example Relay",
+    "published_by": "provider",
+    "updated": "2026-11-23",
+    "docs": "https://relay.example.org/docs",
+    "deployment": "hosted",
+    "regions": [
+      {
+        "id": "fra",
+        "label": "Frankfurt",
+        "host": "fra.relay.example.org"
+      },
+      {
+        "id": "ams",
+        "label": "Amsterdam",
+        "host": "ams.relay.example.org"
+      }
+    ],
+    "ingest": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4001",
+        "key_in": "none",
+        "srt": {
+          "streamid": "test",
+          "latency_ms": {
+            "default": 1500
+          }
+        }
+      },
+      {
+        "protocol": "rtmp",
+        "url": "rtmp://{host}/live/{key}",
+        "key_in": "path"
+      }
+    ],
+    "auth": {
+      "key": "per-stream",
+      "get_key": "https://relay.example.org/account/keys"
+    },
+    "outputs": [
+      {
+        "protocol": "srt",
+        "url": "srt://{host}:4000",
+        "srt": {
+          "streamid": "play_{key}"
+        }
+      }
+    ],
+    "stats": [
+      {
+        "shape": "openirl",
+        "url": "https://{host}/stats/play_{key}"
+      }
+    ],
+    "limits": {
+      "max_bitrate_kbps": 20000,
+      "max_links": 4
+    }
+  }
+}

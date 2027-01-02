@@ -1,0 +1,67 @@
+{
+  "format": "stream-service",
+  "v": 0,
+  "id": "community-test-relay",
+  "name": "Community test relay",
+  "summary": "Synthetic example: a free, best-effort SRTLA test relay in the OpenIRL receiver style. Pick any stream name; nothing is private on it.",
+  "published_by": "irl-commons",
+  "updated": "2026-12-05",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "label": "Synthetic description for the stream-service v0 kit, not a real relay",
+      "url": "https://docs.example.org/stream-service/synthetic/community-test-relay"
+    }
+  ],
+  "docs": "https://test-relay.example.invalid/about",
+  "deployment": "hosted",
+  "regions": [
+    { "id": "eu", "label": "Europe (best effort)", "host": "eu.test-relay.example.invalid" }
+  ],
+  "ingest": [
+    {
+      "id": "srtla",
+      "label": "SRTLA bonded",
+      "protocol": "srtla",
+      "generation": "srtla2",
+      "url": "srtla://{host}:5000",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "live_{key}",
+        "latency_ms": { "min": 1000, "max": 6000, "default": 2000 },
+        "passphrase": "none"
+      },
+      "codecs": ["hevc", "h264", "aac"]
+    },
+    {
+      "id": "srt",
+      "label": "Plain SRT",
+      "protocol": "srt",
+      "url": "srt://{host}:4001",
+      "key_in": "streamid",
+      "srt": {
+        "streamid": "live_{key}",
+        "latency_ms": { "min": 500, "max": 6000, "default": 1500 },
+        "passphrase": "none"
+      }
+    }
+  ],
+  "auth": {
+    "key": "self-chosen",
+    "note": "Any stream name works. Others can watch it if they guess the name: use it for tests only."
+  },
+  "outputs": [
+    {
+      "id": "srt-play",
+      "label": "SRT for OBS",
+      "protocol": "srt",
+      "url": "srt://{host}:4000",
+      "srt": { "streamid": "play_{key}" }
+    }
+  ],
+  "stats": [
+    { "shape": "openirl", "url": "https://{host}/stats/play_{key}", "label": "Receiver stats" }
+  ],
+  "limits": { "max_bitrate_kbps": 8000, "max_links": 4 },
+  "x_example_synthetic": true
+}

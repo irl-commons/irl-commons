@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Link Forge</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#outputs">Skip to outputs</a>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" class="logo-bg"/><path d="M9 21.5 15 10l3 6 2.5-3.5L24 21.5z" class="logo-fg"/><circle cx="22" cy="9.5" r="2.2" class="logo-fg"/></svg>
+    <div>
+      <h1>Link Forge</h1>
+      <p class="sub">stream-service v0 · one-tap ingest workbench</p>
+    </div>
+  </div>
+  <div class="top-tools">
+    <span class="pill pill-offline" title="This page's Content-Security-Policy has connect-src 'none': it cannot send anything anywhere.">Offline · no network</span>
+    <label class="switch" title="Masks every spelling of your key and passphrase on screen. Copy buttons still copy the real value.">
+      <input type="checkbox" id="mask" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span>Hide secrets on screen</span>
+    </label>
+    <div class="seg" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="controls">
+    <section class="card" aria-labelledby="svc-h">
+      <h2 id="svc-h"><span class="step">1</span>Service</h2>
+      <div id="service-list" class="service-list" role="radiogroup" aria-labelledby="svc-h"></div>
+      <details id="json-details" class="json-details">
+        <summary>Paste or edit service JSON</summary>
+        <p class="hint">Edits validate live against the v0 schema and the secret rules. A literal key here is an error: service JSON never carries one.</p>
+        <textarea id="json-editor" spellcheck="false" autocomplete="off" autocapitalize="off" rows="14" aria-describedby="json-status"></textarea>
+        <div id="json-status" class="json-status" role="status" aria-live="polite"></div>
+        <ul id="json-errors" class="problems"></ul>
+        <div class="row">
+          <button type="button" id="json-format">Format</button>
+          <button type="button" id="json-reset">Reset to catalog entry</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="conn-h">
+      <h2 id="conn-h"><span class="step">2</span>Connection</h2>
+      <div class="fields">
+        <label class="field">Ingest<select id="ingest"></select></label>
+        <label class="field" id="region-wrap">Region<select id="region"></select></label>
+        <label class="field" id="host-wrap">Your server's host<input id="host" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="relay.example.org or 192.0.2.10"></label>
+        <label class="field" id="name-wrap">Stream name <code>{name}</code><input id="name" type="text" autocomplete="off" spellcheck="false" placeholder="my-stream"></label>
+        <div class="field" id="latency-wrap">
+          <label for="latency"><span id="latency-what">SRT latency</span> <output id="latency-out" for="latency"></output></label>
+          <input id="latency" type="range" step="50">
+          <div class="range-ends"><span id="latency-min"></span><span id="latency-max"></span></div>
+        </div>
+        <label class="field">Name shown in apps<input id="label" type="text" autocomplete="off" placeholder="(automatic)"></label>
+      </div>
+      <details class="advanced">
+        <summary>Advanced</summary>
+        <div class="fields">
+          <label class="check"><input type="checkbox" id="moblin-abr" checked> Moblin: adaptive bitrate</label>
+          <label class="field">Moblin: DNS lookup<select id="moblin-dns"><option>System</option><option>IPv4</option><option>IPv6</option><option>IPv4 and IPv6</option></select></label>
+          <label class="field">Latency option in plain SRT URL
+            <select id="srt-url-latency">
+              <option value="none">Leave out (default)</option>
+              <option value="ms">latency= in ms (srt-live-transmit)</option>
+              <option value="us">latency= in µs (FFmpeg, OBS)</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card card-secret" aria-labelledby="cred-h">
+      <p class="badge-local"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.2 2.3 5.7 5.5 6.5 3.2-.8 5.5-3.3 5.5-6.5V4z"/></svg>Local only: never written to service JSON</p>
+      <h2 id="cred-h"><span class="step">3</span>Credentials</h2>
+      <form id="cred-form" class="fields" autocomplete="off">
+        <p class="hint">Kept in this tab's memory only: not stored, not sent. Prefilled with random demo values; type your own to forge real links.</p>
+        <div class="field" id="key-wrap">
+          <label for="key">Stream key</label>
+          <div class="input-row">
+            <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+            <button type="button" class="icon-btn" data-reveal="key" aria-pressed="false">Show</button>
+            <button type="button" class="icon-btn" id="key-new">New demo</button>
+          </div>
+        </div>
+        <div class="field" id="pass-wrap">
+          <label for="pass"><span id="pass-what">SRT passphrase</span></label>
+          <div class="input-row">
+            <input id="pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+            <button type="button" class="icon-btn" data-reveal="pass" aria-pressed="false">Show</button>
+            <button type="button" class="icon-btn" id="pass-new">New demo</button>
+          </div>
+        </div>
+        <p class="hint" id="auth-note"></p>
+        <button type="button" id="clear-secrets" class="quiet">Clear credentials</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="outputs" id="outputs" aria-label="Outputs">
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="true">Links</button>
+      <button type="button" role="tab" id="tab-inspect" aria-controls="panel-inspect" aria-selected="false" tabindex="-1">Round trip<span class="tab-long"> inspector</span></button>
+      <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Service JSON<span class="tab-long"> &amp; export</span></button>
+    </div>
+
+    <div role="tabpanel" id="panel-links" aria-labelledby="tab-links" class="panel">
+      <div id="link-cards" class="link-cards"></div>
+    </div>
+
+    <div role="tabpanel" id="panel-inspect" aria-labelledby="tab-inspect" class="panel" hidden>
+      <div class="card">
+        <div id="rt-matrix" class="rt-matrix"></div>
+        <p class="hint">Every output is read back by separate parsers that share no code with the forge, and each recovered field is compared with what you configured. Edit a link below to see which fields survive. While secrets are hidden, the link shows masked until you click into it.</p>
+        <div class="inspect-head">
+          <label class="field">Output<select id="inspect-format"></select></label>
+          <button type="button" id="inspect-reset">Reset to forged value</button>
+        </div>
+        <textarea id="inspect-input" spellcheck="false" autocomplete="off" rows="7" aria-label="Link to inspect"></textarea>
+        <div id="inspect-summary" class="inspect-summary" role="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="rt-table">
+            <thead><tr><th scope="col">Field</th><th scope="col">Configured</th><th scope="col">Recovered</th><th scope="col"><span class="sr">Result</span></th></tr></thead>
+            <tbody id="inspect-rows"></tbody>
+          </table>
+        </div>
+        <details class="parsed">
+          <summary>Parsed structure</summary>
+          <pre id="inspect-parsed" class="code"></pre>
+        </details>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-json" aria-labelledby="tab-json" class="panel" hidden>
+      <div class="card">
+        <h3>Leak checks</h3>
+        <p class="hint">Each public artefact is scanned for every spelling of the key and passphrase you entered: raw, percent-encoded once and twice, JSON-escaped, form-encoded, and any 12-character piece of keys of 16 or more characters.</p>
+        <ul id="leaks" class="leaks"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Service JSON</h3><button type="button" class="copy" data-copy="service">Copy</button></div>
+        <pre id="service-json" class="code code-tall"></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><code>/.well-known/stream-service</code></h3><button type="button" class="copy" data-copy="wellknown">Copy</button></div>
+        <p class="hint" id="wellknown-note"></p>
+        <pre id="wellknown-json" class="code code-tall"></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Diagnostic export</h3><button type="button" class="copy" data-copy="diag">Copy</button></div>
+        <p class="hint">Safe to paste in a support thread: links are forged again with <code>REDACTED-KEY</code> and <code>REDACTED-PASSPHRASE</code>, then scanned; the export is refused if anything still matches.</p>
+        <pre id="diag-json" class="code code-tall"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p>Synthetic catalog: every host is under <code>example.org</code> or <code>example.invalid</code>. Confidence badges say how each output shape was checked. Single file, no external requests.</p>
+</footer>
+<script>__JS__</script>
+</body>
+</html>
