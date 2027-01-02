@@ -26,6 +26,7 @@
     "schema/fixtures/*.json",
     "NPM-PUBLISHING.md",
     "GOVERNANCE.md",
+    "STEWARDSHIP.md",
     "CONTRIBUTING.md",
     ".nvmrc"
   ],
