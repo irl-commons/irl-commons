@@ -10,7 +10,7 @@ from ruleset_drift import project
 ROOT = Path(__file__).parent.parent
 # Each of these says that there is one steward. Update the phrase here if you reword the sentence.
 ONE_STEWARD = {'GOVERNANCE.md': 'One steward is listed', 'CONTRIBUTING.md': 'Right now one steward is listed',
-               'docs/faq.md': 'Right now there is one steward'}
+               'docs/faq.md': 'Right now there is one steward', 'STEWARDSHIP.md': 'One person does, for now'}
 
 
 def text(path):

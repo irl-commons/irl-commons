@@ -64,8 +64,9 @@ shows the imports. You can also use the JSON files directly.
 
 Sources decide facts. Stewards review changes, and anyone can review a pull
 request. Right now there is one steward, so a short bootstrap rule applies
-until a second one joins. [GOVERNANCE.md](../GOVERNANCE.md) has the details,
-including conflicts of interest.
+until a second one joins. [STEWARDSHIP.md](../STEWARDSHIP.md) says who that is,
+how to join and what happens if they stop. [GOVERNANCE.md](../GOVERNANCE.md)
+has the full rules.
 
 ## What are stream-status and stream-session doing in `standards.json`?
 

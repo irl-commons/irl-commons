@@ -44,7 +44,7 @@ gh api 'orgs/irl-commons/members?filter=2fa_disabled' --jq '.[].login'
 One reviewed rule-path PR then adds the consenting steward in `stewards.json`, sets
 CODEOWNERS to `* @irl-commons/stewards`, copies
 `main.steady.json` over `main.json`, and updates the sentences that say there is
-one steward in GOVERNANCE.md, CONTRIBUTING.md and docs/faq.md.
+one steward in GOVERNANCE.md, CONTRIBUTING.md, STEWARDSHIP.md and docs/faq.md.
 `scripts/test_steward_switch.py` fails and names the file if one was forgotten.
 The new steward should approve the PR. Main's previous policy
 (bootstrap) evaluates that addition, so a PR's own steward list never judges it.

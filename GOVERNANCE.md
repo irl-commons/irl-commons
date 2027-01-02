@@ -1,5 +1,7 @@
 # Governance (draft)
 
+For the short version, read [STEWARDSHIP.md](STEWARDSHIP.md).
+
 ## Principles
 
 - Sources settle facts. Public evidence decides data corrections, not votes.
@@ -24,14 +26,14 @@ A steward can block a rule change. A block must cite a written rule and suggest 
 
 ## Stewards and owners
 
-One steward is listed in `stewards.json`: `pjeweb` (affiliation: irl-commons). The second seat is open and gives no access.
+One steward is listed in `stewards.json`: `pjeweb` (affiliations: irl-commons, openstreambox). The second seat is open and gives no access.
 
 - Launch needs two stewards. Prices need three, one seat per company.
 - The GitHub and npm organisations each need at least two owners now, and three before prices, one seat per company. This is a requirement, not a claim that the seats are filled.
 - Owners run the accounts. Stewards review policy and data.
 - After 90 days without a commit, review or reply, the other stewards may give 14 days' public notice and hand over a silent steward's tasks and access. This applies to the founder too.
 
-[STEWARDSHIP.md](STEWARDSHIP.md) says what a steward does, how to review a change and how to join.
+[STEWARD-GUIDE.md](STEWARD-GUIDE.md) says what a steward does, how to review a change and how to join.
 
 Anyone may fork under the licences, keep the attribution and continue the work.
 

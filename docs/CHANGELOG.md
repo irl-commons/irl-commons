@@ -7,6 +7,13 @@ has them, with their sources.
 The data is v0. Fields can still change before the first npm release. Ids
 never change.
 
+## 2 January 2027
+
+- `stewards.json`: `pjeweb` names `openstreambox` again as an affiliation,
+  next to `irl-commons`.
+- `STEWARDSHIP.md`: a new page. It says who looks after the project, who
+  decides, how to join and what happens if the steward stops.
+
 ## 0.4.0 (27 December 2026)
 
 - `services.json`: two optional fields. `port_of` marks a port or fork of a
