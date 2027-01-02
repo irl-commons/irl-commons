@@ -1662,7 +1662,7 @@
       ],
       "open_source": true,
       "licence": "GPL-3.0-or-later (streaming engine and control panel); the other parts have their own licences",
-      "status": "pre-release",
+      "status": "open beta",
       "description": "\"a live-streaming system you build yourself\", from open-source software and a small board such as the ROCK 5B+ or Orange Pi 5+. The streaming engine, control panel, bonding sender, receivers and image builder are public on GitHub.",
       "platforms": [
         "hardware"
@@ -1692,7 +1692,7 @@
         "backpack",
         "encoder"
       ],
-      "checked_on": "2026-12-27"
+      "checked_on": "2027-01-01"
     },
     {
       "id": "dejero-engo",
