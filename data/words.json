@@ -23,8 +23,8 @@
         "bonding"
       ],
       "source": "https://irlhosting.com/guides/what-is-irl-streaming/",
-      "uncertain": true,
-      "checked_on": "2026-12-27"
+      "uncertain": false,
+      "checked_on": "2027-01-01"
     },
     {
       "id": "backpack",
@@ -50,12 +50,12 @@
         "bonding"
       ],
       "source": "https://www.tvunetworks.com/blog/how-to-build-your-own-streaming-backpack/",
-      "uncertain": true,
-      "checked_on": "2026-12-27"
+      "uncertain": false,
+      "checked_on": "2027-01-01"
     },
     {
       "id": "streaming-setup",
-      "checked_on": "2026-11-17",
+      "checked_on": "2027-01-01",
       "term": "Streaming setup",
       "also_called": [
         "setup"
@@ -385,8 +385,8 @@
         "scene"
       ],
       "source": "https://irlhosting.com/",
-      "uncertain": true,
-      "checked_on": "2026-11-14"
+      "uncertain": false,
+      "checked_on": "2027-01-01"
     },
     {
       "id": "brb",
@@ -643,13 +643,14 @@
       "tier": "more",
       "who": "both",
       "heard_when": "Mobile plan terms, carrier texts when you near the limit, 'unlimited' plans that still have limits",
-      "plain": "How much mobile data your phone plan includes. Using more can cost extra. One hour of a typical stream (6 megabits each second) uses about 2.7 GB.",
+      "plain": "How much mobile data your plan includes each month. After that, data gets very slow or costs extra. One hour of a typical stream (6 megabits each second) uses about 2.7 GB.",
       "related": [
+        "data-plan",
         "bitrate"
       ],
-      "source": "https://digital-strategy.ec.europa.eu/en/faqs/roaming-questions-answers",
+      "source": "https://about.att.com/sites/broadband/network",
       "uncertain": false,
-      "checked_on": "2026-11-14"
+      "checked_on": "2027-01-01"
     },
     {
       "id": "upload-speed",
@@ -1391,11 +1392,157 @@
       "heard_when": "Choosing a mobile plan or connecting a phone, modem or router to a mobile network.",
       "plain": "Short for Subscriber Identity Module: what lets a phone, modem or router sign in to a mobile network as your subscription. People often call the small removable card a SIM. The standards separate the card (UICC) from the application on it (USIM); the card can also be built into the device.",
       "related": [
+        "data-plan",
         "data-cap"
       ],
       "source": "https://www.etsi.org/deliver/etsi_tr/121900_121999/121905/19.02.00_60/tr_121905v190200p.pdf",
-      "checked_on": "2026-11-16",
+      "checked_on": "2027-01-01",
       "uncertain": false
+    },
+    {
+      "id": "data-plan",
+      "term": "Data plan",
+      "also_called": [
+        "Mobile data plan"
+      ],
+      "search_terms": [
+        "Data plans",
+        "Phone plan",
+        "Mobile contract",
+        "SIM-only plan"
+      ],
+      "aliases": [
+        "Mobile data plan",
+        "Data plans",
+        "Phone plan",
+        "Mobile contract",
+        "SIM-only plan"
+      ],
+      "tier": "more",
+      "who": "both",
+      "heard_when": "Choosing a SIM for streaming, or comparing what carriers offer.",
+      "plain": "What you agree with a mobile carrier: how much data you get, how fast it may be and what you may use it for. Sharing it as a hotspot or putting the SIM in a router can have rules of its own.",
+      "related": [
+        "data-cap",
+        "sim",
+        "deprioritization"
+      ],
+      "source": "https://www.verizon.com/support/important-plan-information/",
+      "uncertain": false,
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "frame-rate",
+      "term": "Frame rate",
+      "also_called": [
+        "Frames per second"
+      ],
+      "search_terms": [
+        "fps",
+        "CFR",
+        "VFR",
+        "Constant frame rate",
+        "Variable frame rate"
+      ],
+      "aliases": [
+        "Frames per second",
+        "fps",
+        "CFR",
+        "VFR",
+        "Constant frame rate",
+        "Variable frame rate"
+      ],
+      "tier": "more",
+      "who": "both",
+      "heard_when": "Camera, app and OBS settings such as 30 or 60 fps; CFR or VFR in encoder settings.",
+      "plain": "How many pictures your video shows each second. Constant (CFR) means the number stays the same the whole time. Variable (VFR) means it can change along the way.",
+      "related": [
+        "encoder",
+        "bitrate"
+      ],
+      "source": "https://handbrake.fr/docs/en/latest/technical/frame-rates.html",
+      "uncertain": false,
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "transcoding",
+      "term": "Transcoding",
+      "also_called": [],
+      "search_terms": [
+        "Transcode",
+        "Transcodes",
+        "Quality options"
+      ],
+      "aliases": [
+        "Transcode",
+        "Transcodes",
+        "Quality options"
+      ],
+      "tier": "more",
+      "who": "both",
+      "heard_when": "A viewer asks for a lower quality setting, or a platform explains what it does with your stream.",
+      "plain": "Making other versions of a video from the one you send, such as a smaller one for slow connections. A platform can do this so that people on many devices and networks can watch.",
+      "related": [
+        "encoder",
+        "codec",
+        "bitrate"
+      ],
+      "source": "https://support.google.com/youtube/answer/2853702",
+      "uncertain": false,
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "deprioritization",
+      "term": "Deprioritization",
+      "also_called": [],
+      "search_terms": [
+        "Deprioritisation",
+        "Deprioritized",
+        "Priority data",
+        "Premium data"
+      ],
+      "aliases": [
+        "Deprioritisation",
+        "Deprioritized",
+        "Priority data",
+        "Premium data"
+      ],
+      "tier": "more",
+      "who": "both",
+      "heard_when": "The small print of 'unlimited' plans, or a stream that slows down in a crowd although the signal looks good.",
+      "plain": "When too many people use a cell tower at once, the carrier serves some customers first. The others get slower data until it's less busy. On some plans this can happen at any time, on others only after a set amount of data.",
+      "related": [
+        "data-plan",
+        "data-cap",
+        "upload-speed"
+      ],
+      "source": "https://about.att.com/sites/broadband/network",
+      "uncertain": false,
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ttl",
+      "term": "TTL",
+      "also_called": [
+        "Time to live"
+      ],
+      "search_terms": [
+        "Hop limit"
+      ],
+      "aliases": [
+        "Time to live",
+        "Hop limit"
+      ],
+      "tier": "more",
+      "who": "helper",
+      "heard_when": "Router and network settings, or the output of a ping.",
+      "plain": "A number in every packet your device sends. Each router on the way lowers it by at least one. At zero the packet is thrown away, so one that can't be delivered doesn't circle forever.",
+      "related": [
+        "packet-loss"
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc791.txt",
+      "uncertain": false,
+      "checked_on": "2027-01-01"
     }
   ]
 }

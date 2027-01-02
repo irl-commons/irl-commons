@@ -49,21 +49,35 @@ plan freshness uses each fact's date independently (90 days). Rechecking the
 carrier or another fact must not refresh old plan terms. Consumers hide stale
 plan facts and retain their source and date for inspection.
 
-## Initial examples
+## Current examples
 
-The two examples are a small, unranked source sample, not a market survey or
-buying recommendation. Sources were read on 2026-11-16; no prices are recorded.
+The six examples are a small, unranked source sample, not a market survey or
+buying recommendation. Sources were read on 2027-01-01; no prices are recorded.
+For the German networks it is the plan each carrier calls L, for T-Mobile and
+AT&T a plan from the middle of the range, and for Verizon the plan already
+listed. They describe the linked pages, not every promotion or account variant.
 
-- Telekom MagentaMobil L: the linked product sheet is version 2025-04-01 and
-  states 100 GB, estimated maximum rates of 300/50 Mbit/s and post-allowance
-  speeds of 64/16 kbit/s (download/upload). It establishes none of the three use permissions.
-  This describes that sheet, not every promotion or account variant.
-- Verizon Unlimited Welcome: the plan-information page restricts unlimited
-  data to smartphones and offers hotspot separately. Its network-dependent
-  hotspot and 5G Ultra Wideband limits are not plan-wide ceilings. After
-  500 GB/month it states up to 4 Mbps without separating direction; both
-  throttle numbers remain unknown. Video viewing resolution establishes no
-  continuous-broadcast permission. Roaming routing remains unknown.
+How the less obvious values were read:
+
+- **Hotspot:** Telekom and Vodafone allow it for your own private use and rule
+  out hotspots run as a business. o2 rules out a hotspot for other people even
+  for free, so its value is `limited`. Verizon sells hotspot data separately.
+- **Router or modem:** Verizon names routers and modems and rules them out.
+  Telekom, Vodafone, T-Mobile and AT&T write about devices without settling
+  whether the SIM may go into a router, so the value is `unknown`. o2's
+  documents don't mention it, so the value is null.
+- **Continuous video:** Verizon lists uploading and streaming video as a
+  permitted use. AT&T lists continuous web camera broadcasts as a prohibited
+  one. o2 rules out permanent connections used like a leased line and doesn't
+  say whether a long stream counts as one, so the value is `unknown`. Telekom,
+  Vodafone and T-Mobile don't mention live video, so the value is null. Neither
+  `unknown` nor null is a permission.
+- **Speeds:** the German sheets state estimated maximum rates. T-Mobile's
+  typical speeds and Verizon's 5G Ultra Wideband limit are not plan-wide
+  ceilings. After 500 GB a month Verizon states up to 4 Mbps without separating
+  direction, so both throttle values stay null.
+- **Versions:** Telekom's product sheet is dated 2025-04-01, Vodafone's
+  2026-07-16 and o2's June 2026. Verizon's page was last updated on 2026-12-15.
 
 The `sim` word uses 3GPP TR 21.905 V19.2.0: clause 3 distinguishes UICC
 and USIM, and clause 4 expands SIM. The plain explanation preserves that
