@@ -2698,7 +2698,7 @@
       "open_source": true,
       "licence": "MIT",
       "status": "alpha",
-      "description": "Generates a MediaMTX relay configuration, tests the OBS WebSocket connection and shows the measured bitrate of a local relay in a dashboard. Live OBS scene switching is not yet available.",
+      "description": "Generates a MediaMTX receiver configuration, tests the OBS WebSocket connection and shows the measured bitrate of a local receiver in a dashboard. Live OBS scene switching is not yet available.",
       "platforms": [
         "windows",
         "macos",
@@ -3134,7 +3134,7 @@
       "open_source": false,
       "licence": null,
       "status": null,
-      "description": "A hosted dashboard that shows stream health and switches OBS scenes through one browser source, with Twitch and Kick chat commands, limited access for mods and remote control for Moblin and BELABOX. Free with several stream servers; the paid IRLServer relay adds longer history, webhooks and the BELABOX remote.",
+      "description": "A hosted dashboard that shows stream health and switches OBS scenes through one browser source, with Twitch and Kick chat commands, limited access for mods and remote control for Moblin and BELABOX. Free with several stream servers; the paid IRLServer receiver adds longer history, webhooks and the BELABOX remote.",
       "platforms": [
         "service"
       ],
