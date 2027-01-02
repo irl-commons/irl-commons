@@ -1917,13 +1917,13 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Bonded encoders for creators, on LiveU's LRT bonding. Bonding is a subscription ($45/month); one connection works without.",
+      "description": "Bonded encoders for creators, on LiveU's LRT bonding. Bonding needs a subscription. A single connection works without one.",
       "sources": [
         {
           "kind": "public primary",
           "url": "https://solohelp.liveu.tv/hc/en-us/articles/17985402380827-Getting-Started-With-Solo-Stream-Tools",
           "read_on": "2026-11-21",
-          "note": "Solo Stream Tools is a paid plan that includes LRT bonding. With it switched off, the Solo streams RTMP over a single interface. Prices are on the product page: $45 a month or $450 a year."
+          "note": "Solo Stream Tools is a paid plan that includes LRT bonding. With it switched off, the Solo streams RTMP over a single interface."
         }
       ],
       "platforms": [
@@ -2335,7 +2335,7 @@
       "open_source": null,
       "licence": null,
       "status": null,
-      "description": "Cloud production with overlays and drop protection, with more than one input on request on the Advanced plan ($179/month).",
+      "description": "Cloud production with overlays and drop protection, with more than one input on request on the Advanced plan.",
       "platforms": [
         "service"
       ],
