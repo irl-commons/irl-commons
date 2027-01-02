@@ -26,7 +26,7 @@ A steward can block a rule change. A block must cite a written rule and suggest 
 
 ## Stewards and owners
 
-One steward is listed in `stewards.json`: `pjeweb` (affiliation: irl-commons). The second seat is open and gives no access.
+One steward is listed in `stewards.json`: `pjeweb` (affiliations: irl-commons, openstreambox). The second seat is open and gives no access.
 
 - Launch needs two stewards. Prices need three, one seat per company.
 - The GitHub and npm organisations each need at least two owners now, and three before prices, one seat per company. This is a requirement, not a claim that the seats are filled.
