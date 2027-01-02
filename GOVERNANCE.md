@@ -33,6 +33,8 @@ One steward is listed in `stewards.json`: `pjeweb` (affiliations: irl-commons, o
 - Owners run the accounts. Stewards review policy and data.
 - After 90 days without a commit, review or reply, the other stewards may give 14 days' public notice and hand over a silent steward's tasks and access. This applies to the founder too.
 
+[STEWARD-GUIDE.md](STEWARD-GUIDE.md) says what a steward does, how to review a change and how to join.
+
 Anyone may fork under the licences, keep the attribution and continue the work.
 
 ## Bootstrap: while only one steward is listed
